@@ -1,1 +1,438 @@
-aW1wb3J0IHR5cGUgeyBNZXRhZGF0YSB9IGZyb20gIm5leHQiOwppbXBvcnQgTGluayBmcm9tICJuZXh0L2xpbmsiOwppbXBvcnQgeyBub3RGb3VuZCB9IGZyb20gIm5leHQvbmF2aWdhdGlvbiI7CmltcG9ydCBTaWdudXBGb3JtIGZyb20gIkAvY29tcG9uZW50cy9TaWdudXBGb3JtIjsKaW1wb3J0IHsgU0lURV9MSU5LUywgU0lUT19QQUdFUywgZ2V0U2l0b1BhZ2UgfSBmcm9tICJAL2xpYi9wYWdpbmVTaXRvIjsKaW1wb3J0IHsgcGFnaW5hRGFEYiB9IGZyb20gIkAvbGliL3BhZ2luZURiIjsKCmV4cG9ydCBjb25zdCBkeW5hbWljID0gImZvcmNlLWR5bmFtaWMiOwoKY29uc3QgSVNDUklWSVRJID0gImlzY3Jpdml0aSI7CgpleHBvcnQgZnVuY3Rpb24gZ2VuZXJhdGVTdGF0aWNQYXJhbXMoKSB7CiAgcmV0dXJuIFsuLi5TSVRPX1BBR0VTLm1hcCgocCkgPT4gKHsgc2x1ZzogcC5zbHVnIH0pKSwgeyBzbHVnOiBJU0NSSVZJVEkgfV07Cn0KCmV4cG9ydCBhc3luYyBmdW5jdGlvbiBnZW5lcmF0ZU1ldGFkYXRhKHsKICBwYXJhbXMsCn06IHsKICBwYXJhbXM6IFByb21pc2U8eyBzbHVnOiBzdHJpbmcgfT47Cn0pOiBQcm9taXNlPE1ldGFkYXRhPiB7CiAgY29uc3QgeyBzbHVnIH0gPSBhd2FpdCBwYXJhbXM7CiAgaWYgKHNsdWcgPT09IElTQ1JJVklUSSkgewogICAgcmV0dXJuIHsKICAgICAgdGl0bGU6ICJBcmVhIHJpc2VydmF0YSDCtyBWZXJzaWxpYSBXYXR0IiwKICAgICAgZGVzY3JpcHRpb246CiAgICAgICAgIklzY3Jpdml0aSBhbGxhIENvbXVuaXTDoCBFY29sb2dpY2EgZGkgQ2FtYWlvcmU6IGVuZXJnaWEgcmlubm92YWJpbGUgY29uZGl2aXNhLCBzcG9ydGVsbG8gZW5lcmdpYSBlIGFzc2VtYmxlZSBhcGVydGUgYWkgc29jaS4iLAogICAgfTsKICB9CiAgY29uc3QgcGFnZSA9IGF3YWl0IHBhZ2luYURhRGIoc2x1Zyk7CiAgcmV0dXJuIHsKICAgIHRpdGxlOiBwYWdlID8gYCR7cGFnZS5sYWJlbH0gwrcgVmVyc2lsaWEgV2F0dGAgOiAiVmVyc2lsaWEgV2F0dCIsCiAgICBkZXNjcmlwdGlvbjogcGFnZT8uaW50cm8sCiAgfTsKfQoKZXhwb3J0IGRlZmF1bHQgYXN5bmMgZnVuY3Rpb24gU2l0b1BhZ2UoeyBwYXJhbXMgfTogeyBwYXJhbXM6IFByb21pc2U8eyBzbHVnOiBzdHJpbmcgfT4gfSkgewogIGNvbnN0IHsgc2x1ZyB9ID0gYXdhaXQgcGFyYW1zOwogIGNvbnN0IGlzY3JpemlvbmUgPSBzbHVnID09PSBJU0NSSVZJVEk7CiAgY29uc3QgcGFnZSA9IGF3YWl0IHBhZ2luYURhRGIoc2x1Zyk7CgogIGlmICghaXNjcml6aW9uZSAmJiAhcGFnZSkgbm90Rm91bmQoKTsKCiAgcmV0dXJuICgKICAgIDxkaXYgY2xhc3NOYW1lPSJtaW4taC1zY3JlZW4gYmctWyNlNmRkYzZdIj4KICAgICAgPGRpdgogICAgICAgIGNsYXNzTmFtZT0icG9pbnRlci1ldmVudHMtbm9uZSBmaXhlZCBpbnNldC0wIG9wYWNpdHktNTAiCiAgICAgICAgc3R5bGU9e3sKICAgICAgICAgIGJhY2tncm91bmRJbWFnZToKICAgICAgICAgICAgInJhZGlhbC1ncmFkaWVudChlbGxpcHNlIGF0IDUwJSAwJSwgcmdiYSgyNTAsMjQ1LDIzMiwwLjkpLCB0cmFuc3BhcmVudCA2NSUpLCByZXBlYXRpbmctbGluZWFyLWdyYWRpZW50KDkwZGVnLCByZ2JhKDQzLDMzLDI2LDAuMDIpIDAgMXB4LCB0cmFuc3BhcmVudCAxcHggOTBweCkiLAogICAgICAgIH19CiAgICAgIC8+CgogICAgICA8aGVhZGVyIGNsYXNzTmFtZT0icmVsYXRpdmUgei0xMCBib3JkZXItYiBib3JkZXItWyMyYjIxMWFdIGJnLVsjZjJlYWQ2XSI+CiAgICAgICAgPGRpdiBjbGFzc05hbWU9Im14LWF1dG8gZmxleCBtYXgtdy1bMTIwMHB4XSBpdGVtcy1jZW50ZXIganVzdGlmeS1iZXR3ZWVuIGdhcC0zIHB4LTQgcHktMiI+CiAgICAgICAgICA8TGluayBocmVmPSIvIiBjbGFzc05hbWU9Im1hc3RoZWFkIHRleHQtWzE1cHhdIHRyYWNraW5nLVswLjE2ZW1dIHRleHQtWyMyYjIxMWFdIj4KICAgICAgICAgICAgVmVyc2lsaWEgV2F0dAogICAgICAgICAgPC9MaW5rPgogICAgICAgICAgPExpbmsKICAgICAgICAgICAgaHJlZj0iLyNnaW9ybmFsZSIKICAgICAgICAgICAgY2xhc3NOYW1lPSJiZy1bIzJiMjExYV0gcHgtMyBweS0xLjUgdGV4dC1bMTBweF0gZm9udC1zZW1pYm9sZCB0cmFja2luZy1bMC4xNmVtXSB1cHBlcmNhc2UgdGV4dC1bI2ZhZjVlOF0gdHJhbnNpdGlvbi1jb2xvcnMgaG92ZXI6YmctWyM1NjZiM2ZdIgogICAgICAgICAgPgogICAgICAgICAgICDwn5OwIEdhenpldHRpbm8KICAgICAgICAgIDwvTGluaz4KICAgICAgICA8L2Rpdj4KICAgICAgPC9oZWFkZXI+CgogICAgICA8bmF2IGFyaWEtbGFiZWw9IlNlemlvbmkgZGVsIHNpdG8iIGNsYXNzTmFtZT0icmVsYXRpdmUgei0xMCBib3JkZXItYiBib3JkZXItWyMyYjIxMWFdIGJnLVsjZmFmNWU4XSI+CiAgICAgICAgPGRpdiBjbGFzc05hbWU9Im14LWF1dG8gZmxleCBtYXgtdy1bMTIwMHB4XSBmbGV4LXdyYXAgaXRlbXMtY2VudGVyIGp1c3RpZnktY2VudGVyIGdhcC14LTUgZ2FwLXktMSBweC0zIHB5LTIiPgogICAgICAgICAge1NJVEVfTElOS1MubWFwKChsKSA9PiB7CiAgICAgICAgICAgIGNvbnN0IGFjdGl2ZSA9IGwuc2x1ZyA9PT0gc2x1ZzsKICAgICAgICAgICAgcmV0dXJuICgKICAgICAgICAgICAgICA8TGluawogICAgICAgICAgICAgICAga2V5PXtsLnNsdWd9CiAgICAgICAgICAgICAgICBocmVmPXtgLyR7bC5zbHVnfWB9CiAgICAgICAgICAgICAgICBhcmlhLWN1cnJlbnQ9e2FjdGl2ZSA/ICJwYWdlIiA6IHVuZGVmaW5lZH0KICAgICAgICAgICAgICAgIGNsYXNzTmFtZT17YHRleHQtWzExLjVweF0gZm9udC1zZW1pYm9sZCB0cmFja2luZy1bMC4yZW1dIHVwcGVyY2FzZSB0cmFuc2l0aW9uLWNvbG9ycyAkewogICAgICAgICAgICAgICAgICBhY3RpdmUKICAgICAgICAgICAgICAgICAgICA/ICJ0ZXh0LVsjMmIyMTFhXSB1bmRlcmxpbmUgZGVjb3JhdGlvbi1bIzU2NmIzZl0gZGVjb3JhdGlvbi0yIHVuZGVybGluZS1vZmZzZXQtNCIKICAgICAgICAgICAgICAgICAgICA6ICJ0ZXh0LVsjNTc0YTNmXSBob3Zlcjp0ZXh0LVsjMmIyMTFhXSIKICAgICAgICAgICAgICAgIH1gfQogICAgICAgICAgICAgID4KICAgICAgICAgICAgICAgIHtsLmxhYmVsfQogICAgICAgICAgICAgIDwvTGluaz4KICAgICAgICAgICAgKTsKICAgICAgICAgIH0pfQogICAgICAgIDwvZGl2PgogICAgICA8L25hdj4KCiAgICAgIDxtYWluIGNsYXNzTmFtZT0icmVsYXRpdmUgei0xMCBweC00IHB5LTgiPgogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJteC1hdXRvIG1heC13LVsxMjAwcHhdIj4KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJtYi02IHRleHQtY2VudGVyIj4KICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJtYXN0aGVhZCB0ZXh0LVtjbGFtcCgyOHB4LDV2dyw0NHB4KV0gdGV4dC1bIzJiMjExYV0iPlZlcnNpbGlhIFdhdHQ8L3A+CiAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0ibXQtMSB0ZXh0LVsxM3B4XSB0cmFja2luZy1bMC4xMmVtXSB1cHBlcmNhc2UgdGV4dC1bIzU3NGEzZl0iPgogICAgICAgICAgICAgIElsIGdhenpldHRpbm8gZGVsbGEgdHJhbnNpemlvbmUgZW5lcmdldGljYSBkZWwgQ29tdW5lIGRpIENhbWFpb3JlCiAgICAgICAgICAgIDwvcD4KICAgICAgICAgIDwvZGl2PgoKICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJwYXBlci10ZXh0dXJlIHB4LTUgcHktOCBzaGFkb3ctWzBfMThweF80MHB4Xy0yNHB4X3JnYmEoNDMsMzMsMjYsMC41KV0gc206cHgtMTAgc206cHktMTIiPgogICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0icnVsZS1kb3VibGUiIC8+CgogICAgICAgICAgICA8cCBjbGFzc05hbWU9ImV5ZWJyb3cgbXQtNSB0ZXh0LVsxMHB4XSB0ZXh0LVsjNTY2YjNmXSI+CiAgICAgICAgICAgICAge2lzY3JpemlvbmUgPyAiU29jaSIgOiBwYWdlIS5raWNrZXJ9CiAgICAgICAgICAgIDwvcD4KICAgICAgICAgICAgPGgxIGNsYXNzTmFtZT0iaGVhZGxpbmUgbXQtMiB0ZXh0LVtjbGFtcCgzMHB4LDQuNnZ3LDQ2cHgpXSBsZWFkaW5nLVsxLjA1XSBmb250LXNlbWlib2xkIj4KICAgICAgICAgICAgICB7aXNjcml6aW9uZSA/ICJBcmVhIHJpc2VydmF0YSIgOiBwYWdlIS50aXRsZX0KICAgICAgICAgICAgPC9oMT4KICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJtdC00IG1heC13LTN4bCB0ZXh0LVsxOHB4XSBsZWFkaW5nLXJlbGF4ZWQgdGV4dC1bIzNhMmYyN10gaXRhbGljIj4KICAgICAgICAgICAgICB7aXNjcml6aW9uZQogICAgICAgICAgICAgICAgPyAiSW5zZXJpc2NpIGkgdHVvaSBkYXRpIHBlciBlbnRyYXJlIG5lbGwnYXJlYSByaXNlcnZhdGEgZGVpIHNvY2kgZGVsbGEgQ29tdW5pdMOgIEVjb2xvZ2ljYSBkaSBDYW1haW9yZS4iCiAgICAgICAgICAgICAgICA6IHBhZ2UhLmludHJvfQogICAgICAgICAgICA8L3A+CgogICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0icnVsZS10aGluIG10LTYiIC8+CgogICAgICAgICAgICB7IWlzY3JpemlvbmUgJiYgcGFnZSEuaGVybyAmJiAoCiAgICAgICAgICAgICAgPGZpZ3VyZSBjbGFzc05hbWU9Im10LTYiPgogICAgICAgICAgICAgICAgPGltZwogICAgICAgICAgICAgICAgICBzcmM9e3BhZ2UhLmhlcm8uc3JjfQogICAgICAgICAgICAgICAgICBhbHQ9e3BhZ2UhLmhlcm8uYWx0fQogICAgICAgICAgICAgICAgICBjbGFzc05hbWU9Im5wLXBob3RvIGFzcGVjdC1bMTYvOV0gdy1mdWxsIG9iamVjdC1jb3ZlciIKICAgICAgICAgICAgICAgIC8+CiAgICAgICAgICAgICAgICA8ZmlnY2FwdGlvbiBjbGFzc05hbWU9ImV5ZWJyb3cgbXQtMS41IHRleHQtWzlweF0gdGV4dC1bIzU3NGEzZl0iPgogICAgICAgICAgICAgICAgICB7cGFnZSEuaGVyby5jYXB0aW9ufQogICAgICAgICAgICAgICAgPC9maWdjYXB0aW9uPgogICAgICAgICAgICAgIDwvZmlndXJlPgogICAgICAgICAgICApfQoKICAgICAgICAgICAge2lzY3JpemlvbmUgPyAoCiAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9Im10LTYgZ3JpZCBnYXAtOCBzbTpncmlkLWNvbHMtWzFmcl8zMjBweF0iPgogICAgICAgICAgICAgICAgPGRpdj4KICAgICAgICAgICAgICAgICAgPFNpZ251cEZvcm0gLz4KICAgICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgICAgPGFzaWRlIGNsYXNzTmFtZT0iZmxleCBmbGV4LWNvbCBnYXAtNCI+CiAgICAgICAgICAgICAgICB7LyogTWFwcGEgZGVsbGUgY2FiaW5lIHByaW1hcmllIOKAlCBpbiBiYXNzbyBhIGRlc3RyYSAqL30KICAgICAgICAgICAgICAgIDxmaWd1cmUgY2xhc3NOYW1lPSJib3JkZXIgYm9yZGVyLVsjMmIyMTFhXS80MCBwLTMiPgogICAgICAgICAgICAgICAgICA8YQogICAgICAgICAgICAgICAgICAgIGhyZWY9Imh0dHBzOi8vbWFwcGUuZ3NlLml0L3BvcnRhbC9hcHBzL2V4cGVyaWVuY2VidWlsZGVyL2V4cGVyaWVuY2UvP2lkPTdjZGZjNGNmYjBiYjRiZWVhZDI5MmU5MjkwZmRlZWJkIgogICAgICAgICAgICAgICAgICAgIHRhcmdldD0iX2JsYW5rIgogICAgICAgICAgICAgICAgICAgIHJlbD0ibm9vcGVuZXIgbm9yZWZlcnJlciIKICAgICAgICAgICAgICAgICAgICB0aXRsZT0iQXByaSBsYSBtYXBwYSBkZWwgR1NFIgogICAgICAgICAgICAgICAgICAgIGNsYXNzTmFtZT0iYmxvY2siCiAgICAgICAgICAgICAgICAgID4KICAgICAgICAgICAgICAgICAgICA8aW1nCiAgICAgICAgICAgICAgICAgICAgICBzcmM9Ii9pbWFnZXMvbWFwcGEtY2FiaW5lLnN2ZyIKICAgICAgICAgICAgICAgICAgICAgIGFsdD0iTWFwcGEgZGVsbGUgYXJlZSBkaSBjb3BlcnR1cmEgZGVsbGUgY2FiaW5lIHByaW1hcmllIGRlbCBDb211bmUgZGkgQ2FtYWlvcmU6IHpvbmEgbGl0b3JhbGUgZSB6b25hIGNvbGxpbmFyZSwgY29uIGlsIGNvbmZpbmUgdHJhIGxlIGR1ZSBhcmVlIgogICAgICAgICAgICAgICAgICAgICAgY2xhc3NOYW1lPSJ3LWZ1bGwiCiAgICAgICAgICAgICAgICAgICAgICBsb2FkaW5nPSJsYXp5IgogICAgICAgICAgICAgICAgICAgIC8+CiAgICAgICAgICAgICAgICAgIDwvYT4KICAgICAgICAgICAgICAgICAgPGZpZ2NhcHRpb24gY2xhc3NOYW1lPSJtdC0yIHRleHQtWzEycHhdIGxlYWRpbmctc251ZyB0ZXh0LVsjM2EyZjI3XSI+CiAgICAgICAgICAgICAgICAgICAgPHN0cm9uZz5DZXJjYSBsYSB0dWEgY2FiaW5hIHByaW1hcmlhPC9zdHJvbmc+IGUgdmVyaWZpY2EgY2hlIHNpIGNvbGxlZ2hpIGEKICAgICAgICAgICAgICAgICAgICBxdWVzdG8gc2l0by4gTGEgbWFwcGEgaW5kaWNhIGxlIGFyZWUgZGkgY29wZXJ0dXJhOiB6b25hIGxpdG9yYWxlIChMaWRvLAogICAgICAgICAgICAgICAgICAgIENhcGV6emFubykgZSB6b25hIGNvbGxpbmFyZSAoY2VudHJvLCBPcmJpY2NpYW5vKS4KICAgICAgICAgICAgICAgICAgICA8YQogICAgICAgICAgICAgICAgICAgICAgaHJlZj0iaHR0cHM6Ly9tYXBwZS5nc2UuaXQvcG9ydGFsL2FwcHMvZXhwZXJpZW5jZWJ1aWxkZXIvZXhwZXJpZW5jZS8/aWQ9N2NkZmM0Y2ZiMGJiNGJlZWFkMjkyZTkyOTBmZGVlYmQiCiAgICAgICAgICAgICAgICAgICAgICB0YXJnZXQ9Il9ibGFuayIKICAgICAgICAgICAgICAgICAgICAgIHJlbD0ibm9vcGVuZXIgbm9yZWZlcnJlciIKICAgICAgICAgICAgICAgICAgICAgIGNsYXNzTmFtZT0ibXQtMS41IGJsb2NrIHRleHQtWzExcHhdIGZvbnQtc2VtaWJvbGQgdHJhY2tpbmctWzAuMTRlbV0gdXBwZXJjYXNlIHRleHQtWyM1NjZiM2ZdIHVuZGVybGluZSB1bmRlcmxpbmUtb2Zmc2V0LTQgaG92ZXI6dGV4dC1bIzNkNGQyY10iCiAgICAgICAgICAgICAgICAgICAgPgogICAgICAgICAgICAgICAgICAgICAgQXByaSBsYSBtYXBwYSBzdWwgc2l0byBkZWwgR1NFIOKGlwogICAgICAgICAgICAgICAgICAgIDwvYT4KICAgICAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9Im10LTEgYmxvY2sgdGV4dC1bMTBweF0gdGV4dC1bIzU3NGEzZl0iPgogICAgICAgICAgICAgICAgICAgICAgbWFwcGUuZ3NlLml0IMK3IHBvcnRhbGUgdWZmaWNpYWxlCiAgICAgICAgICAgICAgICAgICAgPC9zcGFuPgogICAgICAgICAgICAgICAgICA8L2ZpZ2NhcHRpb24+CiAgICAgICAgICAgICAgICA8L2ZpZ3VyZT4KICAgICAgICAgICAgICAgIDwvYXNpZGU+CiAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICkgOiAoCiAgICAgICAgICAgICAgPD4KICAgICAgICAgICAgICAgIHtwYWdlIS5idWxsZXRzICYmICgKICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9Im10LTYgZ3JpZCBnYXAtNCBzbTpncmlkLWNvbHMtMiBsZzpncmlkLWNvbHMtMyI+CiAgICAgICAgICAgICAgICAgICAge3BhZ2UhLmJ1bGxldHMubWFwKChiKSA9PiAoCiAgICAgICAgICAgICAgICAgICAgICA8ZGl2IGtleT17Yi50aXRsZX0gY2xhc3NOYW1lPSJib3JkZXIgYm9yZGVyLVsjMmIyMTFhXS8zNSBwLTQiPgogICAgICAgICAgICAgICAgICAgICAgICA8aDIgY2xhc3NOYW1lPSJoZWFkbGluZSB0ZXh0LVsxN3B4XSBsZWFkaW5nLXRpZ2h0IGZvbnQtc2VtaWJvbGQgdXBwZXJjYXNlIj4KICAgICAgICAgICAgICAgICAgICAgICAgICB7Yi50aXRsZX0KICAgICAgICAgICAgICAgICAgICAgICAgPC9oMj4KICAgICAgICAgICAgICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJtdC0yIHRleHQtWzE0cHhdIGxlYWRpbmctc251ZyB0ZXh0LVsjM2EyZjI3XSI+e2IudGV4dH08L3A+CiAgICAgICAgICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgICAgICAgICApKX0KICAgICAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgICApfQoKICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJtdC04IHNwYWNlLXktNyI+CiAgICAgICAgICAgICAgICAgIHtwYWdlIS5zZWN0aW9ucy5tYXAoKHMpID0+IHsKICAgICAgICAgICAgICAgICAgICBjb25zdCBudW1lcmF0YSA9IC9eWzEtOV1cLlxzLy50ZXN0KHMuaCk7CiAgICAgICAgICAgICAgICAgICAgcmV0dXJuICgKICAgICAgICAgICAgICAgICAgICAgIDxzZWN0aW9uCiAgICAgICAgICAgICAgICAgICAgICAgIGtleT17cy5ofQogICAgICAgICAgICAgICAgICAgICAgICBjbGFzc05hbWU9ewogICAgICAgICAgICAgICAgICAgICAgICAgIG51bWVyYXRhCiAgICAgICAgICAgICAgICAgICAgICAgICAgICA/ICJib3JkZXItdC0yIGJvcmRlci1bIzJiMjExYV0gcHQtNCBmaXJzdDpib3JkZXItdC0wIGZpcnN0OnB0LTAiCiAgICAgICAgICAgICAgICAgICAgICAgICAgICA6ICIiCiAgICAgICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgICAgICAgID4KICAgICAgICAgICAgICAgICAgICAgICAgPGgyIGNsYXNzTmFtZT0iaGVhZGxpbmUgdGV4dC1bMjZweF0gbGVhZGluZy10aWdodCBmb250LXNlbWlib2xkIj4KICAgICAgICAgICAgICAgICAgICAgICAgICB7cy5ofQogICAgICAgICAgICAgICAgICAgICAgICA8L2gyPgogICAgICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT17bnVtZXJhdGEgPyAibXQtMyBzcGFjZS15LTIuNSIgOiAibXQtMiBzcGFjZS15LTMifT4KICAgICAgICAgICAgICAgICAgICAgICAgICB7cy5wLm1hcCgocGFyLCBpKSA9PiB7CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAvLyBMZSB2b2NpIGNvbiAiRXRpY2hldHRhOiIgZGl2ZW50YW5vIHZvY2kgZGkgZWxlbmNvIGluIGV2aWRlbnphLgogICAgICAgICAgICAgICAgICAgICAgICAgICAgY29uc3Qgdm9jZSA9IG51bWVyYXRhICYmIC9eW0EtWsOIw4ldW146XXszLDYwfTovLnRlc3QocGFyKTsKICAgICAgICAgICAgICAgICAgICAgICAgICAgIGNvbnN0IFt0ZXN0b0ZvcnRlLCAuLi5yZXN0b10gPSBwYXIuc3BsaXQoIjoiKTsKICAgICAgICAgICAgICAgICAgICAgICAgICAgIHJldHVybiB2b2NlID8gKAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8cAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGtleT17aX0KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBjbGFzc05hbWU9ImJvcmRlci1sLTIgYm9yZGVyLVsjNTY2YjNmXSBwbC0zIHRleHQtWzE1LjVweF0gbGVhZGluZy1bMS43XSB0ZXh0LVsjMmIyMTFhXSIKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxzdHJvbmcgY2xhc3NOYW1lPSJoZWFkbGluZSB0ZXh0LVsxN3B4XSBmb250LXNlbWlib2xkIj4KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHt0ZXN0b0ZvcnRlfQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDwvc3Ryb25nPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDxzcGFuPjoge3Jlc3RvLmpvaW4oIjoiKS50cmltKCl9PC9zcGFuPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8L3A+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICApIDogKAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8cCBrZXk9e2l9IGNsYXNzTmFtZT0idGV4dC1bMTcuNXB4XSBsZWFkaW5nLVsxLjc1XSB0ZXh0LVsjMmIyMTFhXSI+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAge3Bhcn0KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPC9wPgogICAgICAgICAgICAgICAgICAgICAgICAgICAgKTsKICAgICAgICAgICAgICAgICAgICAgICAgICB9KX0KICAgICAgICAgICAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgICAgICAgICA8L3NlY3Rpb24+CiAgICAgICAgICAgICAgICAgICAgKTsKICAgICAgICAgICAgICAgICAgfSl9CiAgICAgICAgICAgICAgICA8L2Rpdj4KCiAgICAgICAgICAgICAgICB7cGFnZSEuZG9jdW1lbnRpICYmIHBhZ2UhLmRvY3VtZW50aS5sZW5ndGggPiAwICYmICgKICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9Im10LTcgZ3JpZCBnYXAtNCBzbTpncmlkLWNvbHMtMiI+CiAgICAgICAgICAgICAgICAgICAge3BhZ2UhLmRvY3VtZW50aS5tYXAoKGQpID0+ICgKICAgICAgICAgICAgICAgICAgICAgIDxhCiAgICAgICAgICAgICAgICAgICAgICAgIGtleT17ZC51cmx9CiAgICAgICAgICAgICAgICAgICAgICAgIGhyZWY9e2QudXJsfQogICAgICAgICAgICAgICAgICAgICAgICB0YXJnZXQ9Il9ibGFuayIKICAgICAgICAgICAgICAgICAgICAgICAgcmVsPSJub29wZW5lciBub3JlZmVycmVyIgogICAgICAgICAgICAgICAgICAgICAgICBjbGFzc05hbWU9ImZsZXggaXRlbXMtY2VudGVyIGdhcC00IGJvcmRlciBib3JkZXItWyMyYjIxMWFdLzM1IHAtNCB0cmFuc2l0aW9uLWNvbG9ycyBob3ZlcjpiZy1bIzJiMjExYV0vWzAuMDRdIgogICAgICAgICAgICAgICAgICAgICAgPgogICAgICAgICAgICAgICAgICAgICAgICA8c3ZnIHZpZXdCb3g9IjAgMCA0MCA1MiIgYXJpYS1oaWRkZW49InRydWUiIGNsYXNzTmFtZT0iaC0xNCB3LTExIHNocmluay0wIj4KICAgICAgICAgICAgICAgICAgICAgICAgICA8cGF0aCBkPSJNMiAyaDI0bDEyIDEydjM2SDJaIiBmaWxsPSIjZTNlYWRhIiBzdHJva2U9IiM1MjY5NTciIC8+CiAgICAgICAgICAgICAgICAgICAgICAgICAgPHBhdGggZD0iTTI2IDJ2MTJoMTJNOSAyMmgyMU05IDI5aDIxTTkgMzZoMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzUyNjk1NyIgc3Ryb2tlV2lkdGg9IjIiIC8+CiAgICAgICAgICAgICAgICAgICAgICAgIDwvc3ZnPgogICAgICAgICAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9Im1pbi13LTAiPgogICAgICAgICAgICAgICAgICAgICAgICAgIDxzdHJvbmcgY2xhc3NOYW1lPSJoZWFkbGluZSBibG9jayB0ZXh0LVsxN3B4XSBsZWFkaW5nLXRpZ2h0Ij57ZC50aXRvbG99PC9zdHJvbmc+CiAgICAgICAgICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJtdC0xIGJsb2NrIHRleHQtWzEzLjVweF0gbGVhZGluZy1zbnVnIHRleHQtWyMzYTJmMjddIj57ZC50ZXN0b308L3NwYW4+CiAgICAgICAgICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJleWVicm93IG10LTEuNSBibG9jayB0ZXh0LVs5cHhdIHRleHQtWyM1NjZiM2ZdIj57ZC5ldGljaGV0dGF9IOKGkjwvc3Bhbj4KICAgICAgICAgICAgICAgICAgICAgICAgPC9zcGFuPgogICAgICAgICAgICAgICAgICAgICAgPC9hPgogICAgICAgICAgICAgICAgICAgICkpfQogICAgICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgICAgICl9CgogICAgICAgICAgICAgICAge3BhZ2UhLmxvZ2hpICYmIHBhZ2UhLmxvZ2hpLmxlbmd0aCA+IDAgJiYgKAogICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibXQtNiBncmlkIGdhcC00IHNtOmdyaWQtY29scy0yIGxnOmdyaWQtY29scy0zIj4KICAgICAgICAgICAgICAgICAgICB7cGFnZSEubG9naGkubWFwKChsLCBpKSA9PiAoCiAgICAgICAgICAgICAgICAgICAgICA8ZGl2CiAgICAgICAgICAgICAgICAgICAgICAgIGtleT17aX0KICAgICAgICAgICAgICAgICAgICAgICAgY2xhc3NOYW1lPSJmbGV4IG1pbi1oLVsxNTBweF0gZmxleC1jb2wgaXRlbXMtY2VudGVyIGp1c3RpZnktY2VudGVyIGJvcmRlciBib3JkZXItZGFzaGVkIGJvcmRlci1bIzJiMjExYV0vNDAgcC00IHRleHQtY2VudGVyIgogICAgICAgICAgICAgICAgICAgICAgPgogICAgICAgICAgICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9ImV5ZWJyb3cgdGV4dC1bMTBweF0gdGV4dC1bIzU3NGEzZl0iPntsLm5vbWV9PC9wPgogICAgICAgICAgICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9Im10LTIgdGV4dC1bMTNweF0gbGVhZGluZy1zbnVnIHRleHQtWyMzYTJmMjddIj57bC50ZXN0b308L3A+CiAgICAgICAgICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgICAgICAgICApKX0KICAgICAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgICApfQoKICAgICAgICAgICAgICAgIHtwYWdlIS5kb2N1bWVudG8gJiYgKAogICAgICAgICAgICAgICAgICA8YQogICAgICAgICAgICAgICAgICAgIGhyZWY9e3BhZ2UhLmRvY3VtZW50by51cmx9CiAgICAgICAgICAgICAgICAgICAgY2xhc3NOYW1lPSJtdC03IGZsZXggZmxleC1jb2wgZ2FwLTQgYm9yZGVyLTIgYm9yZGVyLVsjMUI0QjhGXSBiZy13aGl0ZS82MCBwLTQgdHJhbnNpdGlvbi1jb2xvcnMgaG92ZXI6YmctWyMxQjRCOEZdLzUgc206ZmxleC1yb3cgc206aXRlbXMtY2VudGVyIgogICAgICAgICAgICAgICAgICA+CiAgICAgICAgICAgICAgICAgICAgPGltZwogICAgICAgICAgICAgICAgICAgICAgc3JjPXtwYWdlIS5kb2N1bWVudG8uaW1tYWdpbmV9CiAgICAgICAgICAgICAgICAgICAgICBhbHQ9e3BhZ2UhLmRvY3VtZW50by50aXRvbG99CiAgICAgICAgICAgICAgICAgICAgICBjbGFzc05hbWU9ImgtMjggdy0yOCBzaHJpbmstMCBvYmplY3QtY29udGFpbiBzbTpoLTMyIHNtOnctMzIiCiAgICAgICAgICAgICAgICAgICAgLz4KICAgICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibWluLXctMCBmbGV4LTEiPgogICAgICAgICAgICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJleWVicm93IHRleHQtWzlweF0gdGV4dC1bIzFCNEI4Rl0iPkRvY3VtZW50bzwvcD4KICAgICAgICAgICAgICAgICAgICAgIDxoMiBjbGFzc05hbWU9ImhlYWRsaW5lIG10LTEgdGV4dC1bMjJweF0gbGVhZGluZy10aWdodCBmb250LXNlbWlib2xkIj4KICAgICAgICAgICAgICAgICAgICAgICAge3BhZ2UhLmRvY3VtZW50by50aXRvbG99CiAgICAgICAgICAgICAgICAgICAgICA8L2gyPgogICAgICAgICAgICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJtdC0xIHRleHQtWzE0cHhdIGxlYWRpbmctc251ZyB0ZXh0LVsjM2EyZjI3XSI+CiAgICAgICAgICAgICAgICAgICAgICAgIHtwYWdlIS5kb2N1bWVudG8udGVzdG99CiAgICAgICAgICAgICAgICAgICAgICA8L3A+CiAgICAgICAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9Im10LTIgaW5saW5lLWJsb2NrIGJnLVsjMUI0QjhGXSBweC00IHB5LTIgdGV4dC1bMTBweF0gZm9udC1zZW1pYm9sZCB0cmFja2luZy1bMC4xOGVtXSB1cHBlcmNhc2UgdGV4dC13aGl0ZSI+CiAgICAgICAgICAgICAgICAgICAgICAgIHtwYWdlIS5kb2N1bWVudG8uZXRpY2hldHRhfSDihpIKICAgICAgICAgICAgICAgICAgICAgIDwvc3Bhbj4KICAgICAgICAgICAgICAgICAgICAgIHtwYWdlIS5kb2N1bWVudG8ubm90YSAmJiAoCiAgICAgICAgICAgICAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0ibXQtMS41IHRleHQtWzEwcHhdIHRleHQtWyM1NzRhM2ZdIGl0YWxpYyI+CiAgICAgICAgICAgICAgICAgICAgICAgICAge3BhZ2UhLmRvY3VtZW50by5ub3RhfQogICAgICAgICAgICAgICAgICAgICAgICA8L3A+CiAgICAgICAgICAgICAgICAgICAgICApfQogICAgICAgICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgICAgICA8L2E+CiAgICAgICAgICAgICAgICApfQoKICAgICAgICAgICAgICAgIHtwYWdlIS5lbGVuY28gJiYgKAogICAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibXQtNyBib3JkZXItdC0yIGJvcmRlci1bIzJiMjExYV0gcHQtNCI+CiAgICAgICAgICAgICAgICAgICAgPGgyIGNsYXNzTmFtZT0iaGVhZGxpbmUgdGV4dC1bMjJweF0gZm9udC1zZW1pYm9sZCI+e3BhZ2UhLmVsZW5jby50aXRvbG99PC9oMj4KICAgICAgICAgICAgICAgICAgICA8dWwgY2xhc3NOYW1lPSJtdC0yIGdyaWQgZ2FwLXgtNiBnYXAteS0xIHNtOmdyaWQtY29scy0yIj4KICAgICAgICAgICAgICAgICAgICAgIHtwYWdlIS5lbGVuY28udm9jaS5tYXAoKHYpID0+ICgKICAgICAgICAgICAgICAgICAgICAgICAgPGxpIGtleT17dn0gY2xhc3NOYW1lPSJmbGV4IGdhcC0yIHRleHQtWzE2cHhdIGxlYWRpbmctc251ZyI+CiAgICAgICAgICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJ0ZXh0LVsjNTY2YjNmXSI+4pePPC9zcGFuPgogICAgICAgICAgICAgICAgICAgICAgICAgIDxzcGFuPnt2fTwvc3Bhbj4KICAgICAgICAgICAgICAgICAgICAgICAgPC9saT4KICAgICAgICAgICAgICAgICAgICAgICkpfQogICAgICAgICAgICAgICAgICAgIDwvdWw+CiAgICAgICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgICAgKX0KCiAgICAgICAgICAgICAgICB7cGFnZSEuY2l0YXppb25lICYmICgKICAgICAgICAgICAgICAgICAgPGJsb2NrcXVvdGUgY2xhc3NOYW1lPSJtdC03IGJvcmRlci15LTIgYm9yZGVyLVsjMmIyMTFhXSBweS00Ij4KICAgICAgICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9ImhlYWRsaW5lIHRleHQtWzIwcHhdIGxlYWRpbmctc251ZyBpdGFsaWMgc206dGV4dC1bMjNweF0iPgogICAgICAgICAgICAgICAgICAgICAgwqt7cGFnZSEuY2l0YXppb25lLnRlc3RvfcK7CiAgICAgICAgICAgICAgICAgICAgPC9wPgogICAgICAgICAgICAgICAgICAgIDxmb290ZXIgY2xhc3NOYW1lPSJtdC0zIj4KICAgICAgICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0iZXllYnJvdyBibG9jayB0ZXh0LVsxMHB4XSB0ZXh0LVsjMmIyMTFhXSI+CiAgICAgICAgICAgICAgICAgICAgICAgIHtwYWdlIS5jaXRhemlvbmUuYXV0b3JlfQogICAgICAgICAgICAgICAgICAgICAgPC9zcGFuPgogICAgICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJibG9jayB0ZXh0LVsxM3B4XSB0ZXh0LVsjNTc0YTNmXSI+CiAgICAgICAgICAgICAgICAgICAgICAgIHtwYWdlIS5jaXRhemlvbmUucnVvbG99CiAgICAgICAgICAgICAgICAgICAgICA8L3NwYW4+CiAgICAgICAgICAgICAgICAgICAgPC9mb290ZXI+CiAgICAgICAgICAgICAgICAgIDwvYmxvY2txdW90ZT4KICAgICAgICAgICAgICAgICl9CgogICAgICAgICAgICAgICAge3BhZ2UhLnJpcXVhZHJvICYmICgKICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9Im10LTcgYm9yZGVyLTIgYm9yZGVyLVsjMmIyMTFhXSBwLTQgc206cC01Ij4KICAgICAgICAgICAgICAgICAgICA8aDIgY2xhc3NOYW1lPSJoZWFkbGluZSB0ZXh0LVsyMHB4XSBsZWFkaW5nLXRpZ2h0IGZvbnQtc2VtaWJvbGQgdXBwZXJjYXNlIj4KICAgICAgICAgICAgICAgICAgICAgIHtwYWdlIS5yaXF1YWRyby50aXRvbG99CiAgICAgICAgICAgICAgICAgICAgPC9oMj4KICAgICAgICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9Im10LTIgdGV4dC1bMTVweF0gbGVhZGluZy1yZWxheGVkIHRleHQtWyMzYTJmMjddIj4KICAgICAgICAgICAgICAgICAgICAgIHtwYWdlIS5yaXF1YWRyby50ZXN0b30KICAgICAgICAgICAgICAgICAgICA8L3A+CiAgICAgICAgICAgICAgICAgICAge3BhZ2UhLnJpcXVhZHJvLmVtYWlsICYmICgKICAgICAgICAgICAgICAgICAgICAgIDxhCiAgICAgICAgICAgICAgICAgICAgICAgIGhyZWY9e2BtYWlsdG86JHtwYWdlIS5yaXF1YWRyby5lbWFpbH0/c3ViamVjdD1SaWNoaWVzdGEgbW9kdWxvIGFkZXNpb25lIENFUiBDYW1haW9yZWB9CiAgICAgICAgICAgICAgICAgICAgICAgIGNsYXNzTmFtZT0ibXQtMyBpbmxpbmUtZmxleCBmbGV4LXdyYXAgaXRlbXMtY2VudGVyIGdhcC0yIGJnLVsjNTY2YjNmXSBweC00IHB5LTIuNSB0ZXh0LVsxMHB4XSBmb250LXNlbWlib2xkIHRyYWNraW5nLVswLjE4ZW1dIHVwcGVyY2FzZSB0ZXh0LVsjZmFmNWU4XSB0cmFuc2l0aW9uLWNvbG9ycyBob3ZlcjpiZy1bIzNkNGQyY10iCiAgICAgICAgICAgICAgICAgICAgICA+CiAgICAgICAgICAgICAgICAgICAgICAgIHtwYWdlIS5yaXF1YWRyby5lbWFpbExhYmVsID8/ICJTY3JpdmkgdW5hIG1haWwifQogICAgICAgICAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9Im5vcm1hbC1jYXNlIHRyYWNraW5nLW5vcm1hbCB1bmRlcmxpbmUgdW5kZXJsaW5lLW9mZnNldC0yIj4KICAgICAgICAgICAgICAgICAgICAgICAgICB7cGFnZSEucmlxdWFkcm8uZW1haWx9CiAgICAgICAgICAgICAgICAgICAgICAgIDwvc3Bhbj4KICAgICAgICAgICAgICAgICAgICAgIDwvYT4KICAgICAgICAgICAgICAgICAgICApfQogICAgICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgICAgICl9CgogICAgICAgICAgICAgICAge3BhZ2UhLmdhbGxlcnkgJiYgcGFnZSEuZ2FsbGVyeS5sZW5ndGggPiAwICYmICgKICAgICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9Im10LTciPgogICAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJncmlkIGdhcC00IHNtOmdyaWQtY29scy0yIj4KICAgICAgICAgICAgICAgICAgICAgIHtwYWdlIS5nYWxsZXJ5Lm1hcCgoZm90bykgPT4gKAogICAgICAgICAgICAgICAgICAgICAgICA8ZmlndXJlIGtleT17Zm90by5zcmN9PgogICAgICAgICAgICAgICAgICAgICAgICAgIDxpbWcKICAgICAgICAgICAgICAgICAgICAgICAgICAgIHNyYz17Zm90by5zcmN9CiAgICAgICAgICAgICAgICAgICAgICAgICAgICBhbHQ9e2ZvdG8uYWx0fQogICAgICAgICAgICAgICAgICAgICAgICAgICAgY2xhc3NOYW1lPSJucC1waG90byBhc3BlY3QtWzQvM10gdy1mdWxsIG9iamVjdC1jb3ZlciIKICAgICAgICAgICAgICAgICAgICAgICAgICAgIGxvYWRpbmc9ImxhenkiCiAgICAgICAgICAgICAgICAgICAgICAgICAgLz4KICAgICAgICAgICAgICAgICAgICAgICAgICA8ZmlnY2FwdGlvbiBjbGFzc05hbWU9ImV5ZWJyb3cgbXQtMS41IHRleHQtWzlweF0gdGV4dC1bIzU3NGEzZl0iPgogICAgICAgICAgICAgICAgICAgICAgICAgICAge2ZvdG8uY2FwdGlvbn0KICAgICAgICAgICAgICAgICAgICAgICAgICA8L2ZpZ2NhcHRpb24+CiAgICAgICAgICAgICAgICAgICAgICAgIDwvZmlndXJlPgogICAgICAgICAgICAgICAgICAgICAgKSl9CiAgICAgICAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgICAgKX0KCiAgICAgICAgICAgICAgICB7cGFnZSEuY2xvc2luZyAmJiAoCiAgICAgICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJtdC04IGJvcmRlciBib3JkZXItWyMyYjIxMWFdLzQwIGJnLVsjMmIyMTFhXS9bMC4wM10gcC00Ij4KICAgICAgICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9InRleHQtWzE1cHhdIGxlYWRpbmctcmVsYXhlZCB0ZXh0LVsjMmIyMTFhXSBpdGFsaWMiPgogICAgICAgICAgICAgICAgICAgICAge3BhZ2UhLmNsb3Npbmd9CiAgICAgICAgICAgICAgICAgICAgPC9wPgogICAgICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgICAgICl9CgogICAgICAgICAgICAgICAge3BhZ2UhLmZvbnRlICYmICgKICAgICAgICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJtdC01IGJvcmRlci10IGJvcmRlci1bIzJiMjExYV0vMzAgcHQtMyB0ZXh0LVsxMnB4XSBsZWFkaW5nLXNudWcgdGV4dC1bIzU3NGEzZl0iPgogICAgICAgICAgICAgICAgICAgIHtwYWdlIS5mb250ZS50ZXN0b317IiAifQogICAgICAgICAgICAgICAgICAgIDxhCiAgICAgICAgICAgICAgICAgICAgICBocmVmPXtwYWdlIS5mb250ZS51cmx9CiAgICAgICAgICAgICAgICAgICAgICB0YXJnZXQ9Il9ibGFuayIKICAgICAgICAgICAgICAgICAgICAgIHJlbD0ibm9vcGVuZXIgbm9yZWZlcnJlciIKICAgICAgICAgICAgICAgICAgICAgIGNsYXNzTmFtZT0iZm9udC1zZW1pYm9sZCB1bmRlcmxpbmUgdW5kZXJsaW5lLW9mZnNldC00IGhvdmVyOnRleHQtWyMyYjIxMWFdIgogICAgICAgICAgICAgICAgICAgID4KICAgICAgICAgICAgICAgICAgICAgIHtwYWdlIS5mb250ZS5ldGljaGV0dGF9IOKGlwogICAgICAgICAgICAgICAgICAgIDwvYT4KICAgICAgICAgICAgICAgICAgPC9wPgogICAgICAgICAgICAgICAgKX0KCiAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibXQtOCBmbGV4IGZsZXgtd3JhcCBnYXAtMiI+CiAgICAgICAgICAgICAgICAgIHtzbHVnICE9PSAiYnVyb2NyYXppYSIgJiYgKAogICAgICAgICAgICAgICAgICAgIDxMaW5rCiAgICAgICAgICAgICAgICAgICAgICBocmVmPSIvYnVyb2NyYXppYSIKICAgICAgICAgICAgICAgICAgICAgIGNsYXNzTmFtZT0iYmctWyM1NjZiM2ZdIHB4LTUgcHktMi41IHRleHQtWzEwcHhdIGZvbnQtc2VtaWJvbGQgdHJhY2tpbmctWzAuMmVtXSB1cHBlcmNhc2UgdGV4dC1bI2ZhZjVlOF0gdHJhbnNpdGlvbi1jb2xvcnMgaG92ZXI6YmctWyMzZDRkMmNdIgogICAgICAgICAgICAgICAgICAgID4KICAgICAgICAgICAgICAgICAgICAgIElzY3Jpdml0aQogICAgICAgICAgICAgICAgICAgIDwvTGluaz4KICAgICAgICAgICAgICAgICAgKX0KICAgICAgICAgICAgICAgICAgPExpbmsKICAgICAgICAgICAgICAgICAgICBocmVmPSIvY29udGF0dGFjaSIKICAgICAgICAgICAgICAgICAgICBjbGFzc05hbWU9ImJvcmRlciBib3JkZXItWyMyYjIxMWFdLzUwIHB4LTUgcHktMi41IHRleHQtWzEwcHhdIGZvbnQtc2VtaWJvbGQgdHJhY2tpbmctWzAuMmVtXSB1cHBlcmNhc2UgdHJhbnNpdGlvbi1jb2xvcnMgaG92ZXI6Ym9yZGVyLVsjMmIyMTFhXSIKICAgICAgICAgICAgICAgICAgPgogICAgICAgICAgICAgICAgICAgIENvbnRhdHRhY2kKICAgICAgICAgICAgICAgICAgPC9MaW5rPgogICAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgPC8+CiAgICAgICAgICAgICl9CgogICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0icnVsZS1kb3VibGUgbXQtOCIgLz4KICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJtdC0zIHRleHQtY2VudGVyIHRleHQtWzExcHhdIHRyYWNraW5nLVswLjE4ZW1dIHVwcGVyY2FzZSB0ZXh0LVsjNTc0YTNmXSI+CiAgICAgICAgICAgICAgUHJ1ZGljaSDCtyBDb25kaXZpZGkgwrcgUmlzcGFybWlhCiAgICAgICAgICAgIDwvcD4KICAgICAgICAgIDwvZGl2PgoKICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJtdC02IGZsZXggZmxleC13cmFwIGl0ZW1zLWNlbnRlciBqdXN0aWZ5LWNlbnRlciBnYXAteC01IGdhcC15LTIiPgogICAgICAgICAgICB7U0lURV9MSU5LUy5maWx0ZXIoKGwpID0+IGwuc2x1ZyAhPT0gc2x1ZykubWFwKChsKSA9PiAoCiAgICAgICAgICAgICAgPExpbmsKICAgICAgICAgICAgICAgIGtleT17bC5zbHVnfQogICAgICAgICAgICAgICAgaHJlZj17YC8ke2wuc2x1Z31gfQogICAgICAgICAgICAgICAgY2xhc3NOYW1lPSJ0ZXh0LVsxMHB4XSBmb250LXNlbWlib2xkIHRyYWNraW5nLVswLjE4ZW1dIHVwcGVyY2FzZSB0ZXh0LVsjNTc0YTNmXSBob3Zlcjp0ZXh0LVsjMmIyMTFhXSIKICAgICAgICAgICAgICA+CiAgICAgICAgICAgICAgICB7bC5sYWJlbH0KICAgICAgICAgICAgICA8L0xpbms+CiAgICAgICAgICAgICkpfQogICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9kaXY+CiAgICAgIDwvbWFpbj4KCiAgICAgIDxmb290ZXIgY2xhc3NOYW1lPSJyZWxhdGl2ZSB6LTEwIGJvcmRlci10IGJvcmRlci1bIzJiMjExYV0gYmctWyNmMmVhZDZdIHB4LTQgcHktNSB0ZXh0LWNlbnRlciI+CiAgICAgICAgPHAgY2xhc3NOYW1lPSJtYXN0aGVhZCB0ZXh0LVsyMHB4XSB0ZXh0LVsjMmIyMTFhXSI+VmVyc2lsaWEgV2F0dDwvcD4KICAgICAgICA8cCBjbGFzc05hbWU9Im10LTEgdGV4dC1bMTFweF0gdHJhY2tpbmctWzAuMTRlbV0gdXBwZXJjYXNlIHRleHQtWyM1NzRhM2ZdIj4KICAgICAgICAgIENvbXVuaXTDoCBFY29sb2dpY2EgZGkgQ2FtYWlvcmUgwrcgY2VyY2FtYWlvcmVAZ21haWwuY29tCiAgICAgICAgPC9wPgogICAgICAgIDxwIGNsYXNzTmFtZT0ibXQtMSB0ZXh0LVsxMHB4XSB0cmFja2luZy1bMC4xNmVtXSB1cHBlcmNhc2UgdGV4dC1bIzU3NGEzZl0vODAiPgogICAgICAgICAgUHJ1ZGljaSDCtyBDb25kaXZpZGkgwrcgUmlzcGFybWlhCiAgICAgICAgPC9wPgogICAgICA8L2Zvb3Rlcj4KICAgIDwvZGl2PgogICk7Cn0K
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import SignupForm from "@/components/SignupForm";
+import { SITE_LINKS, SITO_PAGES, getSitoPage } from "@/lib/pagineSito";
+import { paginaDaDb } from "@/lib/pagineDb";
+
+export const dynamic = "force-dynamic";
+
+const ISCRIVITI = "iscriviti";
+
+export function generateStaticParams() {
+  return [...SITO_PAGES.map((p) => ({ slug: p.slug })), { slug: ISCRIVITI }];
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  if (slug === ISCRIVITI) {
+    return {
+      title: "Area riservata · Versilia Watt",
+      description:
+        "Iscriviti alla Comunità Ecologica di Camaiore: energia rinnovabile condivisa, sportello energia e assemblee aperte ai soci.",
+    };
+  }
+  const page = await paginaDaDb(slug);
+  return {
+    title: page ? `${page.label} · Versilia Watt` : "Versilia Watt",
+    description: page?.intro,
+  };
+}
+
+export default async function SitoPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const iscrizione = slug === ISCRIVITI;
+  const page = await paginaDaDb(slug);
+
+  if (!iscrizione && !page) notFound();
+
+  return (
+    <div className="min-h-screen bg-[#e6ddc6]">
+      <div
+        className="pointer-events-none fixed inset-0 opacity-50"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse at 50% 0%, rgba(250,245,232,0.9), transparent 65%), repeating-linear-gradient(90deg, rgba(43,33,26,0.02) 0 1px, transparent 1px 90px)",
+        }}
+      />
+
+      <header className="relative z-10 border-b border-[#2b211a] bg-[#f2ead6]">
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-3 px-4 py-2">
+          <Link href="/" className="masthead text-[15px] tracking-[0.16em] text-[#2b211a]">
+            Versilia Watt
+          </Link>
+          <Link
+            href="/#giornale"
+            className="bg-[#2b211a] px-3 py-1.5 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#faf5e8] transition-colors hover:bg-[#566b3f]"
+          >
+            📰 Gazzettino
+          </Link>
+        </div>
+      </header>
+
+      <nav aria-label="Sezioni del sito" className="relative z-10 border-b border-[#2b211a] bg-[#faf5e8]">
+        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-center gap-x-5 gap-y-1 px-3 py-2">
+          {SITE_LINKS.map((l) => {
+            const active = l.slug === slug;
+            return (
+              <Link
+                key={l.slug}
+                href={`/${l.slug}`}
+                aria-current={active ? "page" : undefined}
+                className={`text-[11.5px] font-semibold tracking-[0.2em] uppercase transition-colors ${
+                  active
+                    ? "text-[#2b211a] underline decoration-[#566b3f] decoration-2 underline-offset-4"
+                    : "text-[#574a3f] hover:text-[#2b211a]"
+                }`}
+              >
+                {l.label}
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
+
+      <main className="relative z-10 px-4 py-8">
+        <div className="mx-auto max-w-[1200px]">
+          <div className="mb-6 text-center">
+            <p className="masthead text-[clamp(28px,5vw,44px)] text-[#2b211a]">Versilia Watt</p>
+            <p className="mt-1 text-[13px] tracking-[0.12em] uppercase text-[#574a3f]">
+              Il gazzettino della transizione energetica del Comune di Camaiore
+            </p>
+          </div>
+
+          <div className="paper-texture px-5 py-8 shadow-[0_18px_40px_-24px_rgba(43,33,26,0.5)] sm:px-10 sm:py-12">
+            <div className="rule-double" />
+
+            <p className="eyebrow mt-5 text-[10px] text-[#566b3f]">
+              {iscrizione ? "Soci" : page!.kicker}
+            </p>
+            <h1 className="headline mt-2 text-[clamp(30px,4.6vw,46px)] leading-[1.05] font-semibold">
+              {iscrizione ? "Area riservata" : page!.title}
+            </h1>
+            <p className="mt-4 max-w-3xl text-[18px] leading-relaxed text-[#3a2f27] italic">
+              {iscrizione
+                ? "Inserisci i tuoi dati per entrare nell'area riservata dei soci della Comunità Ecologica di Camaiore."
+                : page!.intro}
+            </p>
+
+            <div className="rule-thin mt-6" />
+
+            {!iscrizione && page!.hero && (
+              <figure className="mt-6">
+                <img
+                  src={page!.hero.src}
+                  alt={page!.hero.alt}
+                  className="np-photo aspect-[16/9] w-full object-cover"
+                />
+                <figcaption className="eyebrow mt-1.5 text-[9px] text-[#574a3f]">
+                  {page!.hero.caption}
+                </figcaption>
+              </figure>
+            )}
+
+            {iscrizione ? (
+              <div className="mt-6 grid gap-8 sm:grid-cols-[1fr_320px]">
+                <div>
+                  <SignupForm />
+                </div>
+                <aside className="flex flex-col gap-4">
+                {/* Mappa delle cabine primarie — in basso a destra */}
+                <figure className="border border-[#2b211a]/40 p-3">
+                  <a
+                    href="https://mappe.gse.it/portal/apps/experiencebuilder/experience/?id=7cdfc4cfb0bb4beead292e9290fdeebd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Apri la mappa del GSE"
+                    className="block"
+                  >
+                    <img
+                      src="/images/mappa-cabine.svg"
+                      alt="Mappa delle aree di copertura delle cabine primarie del Comune di Camaiore: zona litorale e zona collinare, con il confine tra le due aree"
+                      className="w-full"
+                      loading="lazy"
+                    />
+                  </a>
+                  <figcaption className="mt-2 text-[12px] leading-snug text-[#3a2f27]">
+                    <strong>Cerca la tua cabina primaria</strong> e verifica che si colleghi a
+                    questo sito. La mappa indica le aree di copertura: zona litorale (Lido,
+                    Capezzano) e zona collinare (centro, Orbicciano).
+                    <a
+                      href="https://mappe.gse.it/portal/apps/experiencebuilder/experience/?id=7cdfc4cfb0bb4beead292e9290fdeebd"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1.5 block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#566b3f] underline underline-offset-4 hover:text-[#3d4d2c]"
+                    >
+                      Apri la mappa sul sito del GSE ↗
+                    </a>
+                    <span className="mt-1 block text-[10px] text-[#574a3f]">
+                      mappe.gse.it · portale ufficiale
+                    </span>
+                  </figcaption>
+                </figure>
+                </aside>
+              </div>
+            ) : (
+              <>
+                {page!.bullets && (
+                  <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {page!.bullets.map((b) => (
+                      <div key={b.title} className="border border-[#2b211a]/35 p-4">
+                        <h2 className="headline text-[17px] leading-tight font-semibold uppercase">
+                          {b.title}
+                        </h2>
+                        <p className="mt-2 text-[14px] leading-snug text-[#3a2f27]">{b.text}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div className="mt-8 space-y-7">
+                  {page!.sections.map((s) => {
+                    const numerata = /^[1-9]\.\s/.test(s.h);
+                    return (
+                      <section
+                        key={s.h}
+                        className={
+                          numerata
+                            ? "border-t-2 border-[#2b211a] pt-4 first:border-t-0 first:pt-0"
+                            : ""
+                        }
+                      >
+                        <h2 className="headline text-[26px] leading-tight font-semibold">
+                          {s.h}
+                        </h2>
+                        <div className={numerata ? "mt-3 space-y-2.5" : "mt-2 space-y-3"}>
+                          {s.p.map((par, i) => {
+                            // Le voci con "Etichetta:" diventano voci di elenco in evidenza.
+                            const voce = numerata && /^[A-ZÈÉ][^:]{3,60}:/.test(par);
+                            const [testoForte, ...resto] = par.split(":");
+                            return voce ? (
+                              <p
+                                key={i}
+                                className="border-l-2 border-[#566b3f] pl-3 text-[15.5px] leading-[1.7] text-[#2b211a]"
+                              >
+                                <strong className="headline text-[17px] font-semibold">
+                                  {testoForte}
+                                </strong>
+                                <span>: {resto.join(":").trim()}</span>
+                              </p>
+                            ) : (
+                              <p key={i} className="text-[17.5px] leading-[1.75] text-[#2b211a]">
+                                {par}
+                              </p>
+                            );
+                          })}
+                        </div>
+                      </section>
+                    );
+                  })}
+                </div>
+
+                {page!.documenti && page!.documenti.length > 0 && (
+                  <div className="mt-7 grid gap-4 sm:grid-cols-2">
+                    {page!.documenti.map((d) => (
+                      <a
+                        key={d.url}
+                        href={d.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-4 border border-[#2b211a]/35 p-4 transition-colors hover:bg-[#2b211a]/[0.04]"
+                      >
+                        <svg viewBox="0 0 40 52" aria-hidden="true" className="h-14 w-11 shrink-0">
+                          <path d="M2 2h24l12 12v36H2Z" fill="#e3eada" stroke="#526957" />
+                          <path d="M26 2v12h12M9 22h21M9 29h21M9 36h15" fill="none" stroke="#526957" strokeWidth="2" />
+                        </svg>
+                        <span className="min-w-0">
+                          <strong className="headline block text-[17px] leading-tight">{d.titolo}</strong>
+                          <span className="mt-1 block text-[13.5px] leading-snug text-[#3a2f27]">{d.testo}</span>
+                          <span className="eyebrow mt-1.5 block text-[9px] text-[#566b3f]">{d.etichetta} →</span>
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                )}
+
+                {page!.loghi && page!.loghi.length > 0 && (
+                  <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {page!.loghi.map((l, i) => (
+                      <div
+                        key={i}
+                        className="flex min-h-[150px] flex-col items-center justify-center border border-dashed border-[#2b211a]/40 p-4 text-center"
+                      >
+                        <p className="eyebrow text-[10px] text-[#574a3f]">{l.nome}</p>
+                        <p className="mt-2 text-[13px] leading-snug text-[#3a2f27]">{l.testo}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {page!.documento && (
+                  <a
+                    href={page!.documento.url}
+                    className="mt-7 flex flex-col gap-4 border-2 border-[#1B4B8F] bg-white/60 p-4 transition-colors hover:bg-[#1B4B8F]/5 sm:flex-row sm:items-center"
+                  >
+                    <img
+                      src={page!.documento.immagine}
+                      alt={page!.documento.titolo}
+                      className="h-28 w-28 shrink-0 object-contain sm:h-32 sm:w-32"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="eyebrow text-[9px] text-[#1B4B8F]">Documento</p>
+                      <h2 className="headline mt-1 text-[22px] leading-tight font-semibold">
+                        {page!.documento.titolo}
+                      </h2>
+                      <p className="mt-1 text-[14px] leading-snug text-[#3a2f27]">
+                        {page!.documento.testo}
+                      </p>
+                      <span className="mt-2 inline-block bg-[#1B4B8F] px-4 py-2 text-[10px] font-semibold tracking-[0.18em] uppercase text-white">
+                        {page!.documento.etichetta} →
+                      </span>
+                      {page!.documento.nota && (
+                        <p className="mt-1.5 text-[10px] text-[#574a3f] italic">
+                          {page!.documento.nota}
+                        </p>
+                      )}
+                    </div>
+                  </a>
+                )}
+
+                {page!.elenco && (
+                  <div className="mt-7 border-t-2 border-[#2b211a] pt-4">
+                    <h2 className="headline text-[22px] font-semibold">{page!.elenco.titolo}</h2>
+                    <ul className="mt-2 grid gap-x-6 gap-y-1 sm:grid-cols-2">
+                      {page!.elenco.voci.map((v) => (
+                        <li key={v} className="flex gap-2 text-[16px] leading-snug">
+                          <span className="text-[#566b3f]">●</span>
+                          <span>{v}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {page!.citazione && (
+                  <blockquote className="mt-7 border-y-2 border-[#2b211a] py-4">
+                    <p className="headline text-[20px] leading-snug italic sm:text-[23px]">
+                      «{page!.citazione.testo}»
+                    </p>
+                    <footer className="mt-3">
+                      <span className="eyebrow block text-[10px] text-[#2b211a]">
+                        {page!.citazione.autore}
+                      </span>
+                      <span className="block text-[13px] text-[#574a3f]">
+                        {page!.citazione.ruolo}
+                      </span>
+                    </footer>
+                  </blockquote>
+                )}
+
+                {page!.riquadro && (
+                  <div className="mt-7 border-2 border-[#2b211a] p-4 sm:p-5">
+                    <h2 className="headline text-[20px] leading-tight font-semibold uppercase">
+                      {page!.riquadro.titolo}
+                    </h2>
+                    <p className="mt-2 text-[15px] leading-relaxed text-[#3a2f27]">
+                      {page!.riquadro.testo}
+                    </p>
+                    {page!.riquadro.email && (
+                      <a
+                        href={`mailto:${page!.riquadro.email}?subject=Richiesta modulo adesione CER Camaiore`}
+                        className="mt-3 inline-flex flex-wrap items-center gap-2 bg-[#566b3f] px-4 py-2.5 text-[10px] font-semibold tracking-[0.18em] uppercase text-[#faf5e8] transition-colors hover:bg-[#3d4d2c]"
+                      >
+                        {page!.riquadro.emailLabel ?? "Scrivi una mail"}
+                        <span className="normal-case tracking-normal underline underline-offset-2">
+                          {page!.riquadro.email}
+                        </span>
+                      </a>
+                    )}
+                  </div>
+                )}
+
+                {page!.gallery && page!.gallery.length > 0 && (
+                  <div className="mt-7">
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      {page!.gallery.map((foto) => (
+                        <figure key={foto.src}>
+                          <img
+                            src={foto.src}
+                            alt={foto.alt}
+                            className="np-photo aspect-[4/3] w-full object-cover"
+                            loading="lazy"
+                          />
+                          <figcaption className="eyebrow mt-1.5 text-[9px] text-[#574a3f]">
+                            {foto.caption}
+                          </figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {page!.closing && (
+                  <div className="mt-8 border border-[#2b211a]/40 bg-[#2b211a]/[0.03] p-4">
+                    <p className="text-[15px] leading-relaxed text-[#2b211a] italic">
+                      {page!.closing}
+                    </p>
+                  </div>
+                )}
+
+                {page!.fonte && (
+                  <p className="mt-5 border-t border-[#2b211a]/30 pt-3 text-[12px] leading-snug text-[#574a3f]">
+                    {page!.fonte.testo}{" "}
+                    <a
+                      href={page!.fonte.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold underline underline-offset-4 hover:text-[#2b211a]"
+                    >
+                      {page!.fonte.etichetta} ↗
+                    </a>
+                  </p>
+                )}
+
+                <div className="mt-8 flex flex-wrap gap-2">
+                  {slug !== "burocrazia" && (
+                    <Link
+                      href="/burocrazia"
+                      className="bg-[#566b3f] px-5 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#faf5e8] transition-colors hover:bg-[#3d4d2c]"
+                    >
+                      Iscriviti
+                    </Link>
+                  )}
+                  <Link
+                    href="/contattaci"
+                    className="border border-[#2b211a]/50 px-5 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase transition-colors hover:border-[#2b211a]"
+                  >
+                    Contattaci
+                  </Link>
+                </div>
+              </>
+            )}
+
+            <div className="rule-double mt-8" />
+            <p className="mt-3 text-center text-[11px] tracking-[0.18em] uppercase text-[#574a3f]">
+              Prudici · Condividi · Risparmia
+            </p>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            {SITE_LINKS.filter((l) => l.slug !== slug).map((l) => (
+              <Link
+                key={l.slug}
+                href={`/${l.slug}`}
+                className="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#574a3f] hover:text-[#2b211a]"
+              >
+                {l.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </main>
+
+      <footer className="relative z-10 border-t border-[#2b211a] bg-[#f2ead6] px-4 py-5 text-center">
+        <p className="masthead text-[20px] text-[#2b211a]">Versilia Watt</p>
+        <p className="mt-1 text-[11px] tracking-[0.14em] uppercase text-[#574a3f]">
+          Comunità Ecologica di Camaiore · cercamaiore@gmail.com
+        </p>
+        <p className="mt-1 text-[10px] tracking-[0.16em] uppercase text-[#574a3f]/80">
+          Prudici · Condividi · Risparmia
+        </p>
+      </footer>
+    </div>
+  );
+}

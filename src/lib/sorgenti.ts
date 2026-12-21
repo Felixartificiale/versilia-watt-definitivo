@@ -1,1 +1,87 @@
-aW1wb3J0IHsgcmVhZGRpciwgcmVhZEZpbGUsIHN0YXQgfSBmcm9tICJub2RlOmZzL3Byb21pc2VzIjsKaW1wb3J0IHBhdGggZnJvbSAibm9kZTpwYXRoIjsKCi8vIExlZ2dlIGkgZmlsZSBkaSBjb2RpY2UgZGFsIHByb2dldHRvIHBlciBpbmNvcnBvcmFybGkgaW4gdW5hIHBhZ2luYToKLy8gY29zw6wgaWwgYnJvd3NlciBwdcOyIGNvc3RydWlyZSBsbyBaSVAgZGEgc29sbywgc2VuemEgc2NhcmljYXJlIG51bGxhCi8vIGRhbCBzZXJ2ZXIgKGNoZSDDqCBwcm90ZXR0byBkYSB0b2tlbikuCgpleHBvcnQgdHlwZSBGaWxlU29yZ2VudGUgPSB7IHBlcmNvcnNvOiBzdHJpbmc7IGNvbnRlbnV0bzogc3RyaW5nIH07CmV4cG9ydCB0eXBlIEZpbGVCaW5hcmlvID0geyBwZXJjb3Jzbzogc3RyaW5nOyBiYXNlNjQ6IHN0cmluZyB9OwoKY29uc3QgQ0FSVEVMTEUgPSBbInNyYyJdOwpjb25zdCBGSUxFX1JBRElDRSA9IFsKICAicGFja2FnZS5qc29uIiwKICAicGFja2FnZS1sb2NrLmpzb24iLAogICJ0c2NvbmZpZy5qc29uIiwKICAibmV4dC5jb25maWcudHMiLAogICJwb3N0Y3NzLmNvbmZpZy5tanMiLAogICJlc2xpbnQuY29uZmlnLm1qcyIsCiAgImRyaXp6bGUuY29uZmlnLmpzb24iLAogICJ2ZXJjZWwuanNvbiIsCiAgIlJFQURNRS5tZCIsCiAgIkRFUExPWS5tZCIsCiAgIlBVQkJMSUNBWklPTkUubWQiLAogICJEb2NrZXJmaWxlIiwKICAiZG9ja2VyLWNvbXBvc2UueW1sIiwKICAiLmdpdGlnbm9yZSIsCl07CmNvbnN0IEVTVEVOU0lPTkkgPSBuZXcgU2V0KFsiLnRzIiwgIi50c3giLCAiLmNzcyIsICIubWpzIiwgIi5qc29uIiwgIi5zdmciLCAiLm1kIl0pOwoKYXN5bmMgZnVuY3Rpb24gcmFjY29nbGkoY2FydGVsbGE6IHN0cmluZywgcmVsYXRpdm86IHN0cmluZyk6IFByb21pc2U8RmlsZVNvcmdlbnRlW10+IHsKICBjb25zdCB2b2NpID0gYXdhaXQgcmVhZGRpcihjYXJ0ZWxsYSwgeyB3aXRoRmlsZVR5cGVzOiB0cnVlIH0pLmNhdGNoKCgpID0+IFtdKTsKICBjb25zdCBvdXQ6IEZpbGVTb3JnZW50ZVtdID0gW107CgogIGZvciAoY29uc3QgdiBvZiB2b2NpKSB7CiAgICBpZiAodi5uYW1lLnN0YXJ0c1dpdGgoIi4iKSAmJiB2Lm5hbWUgIT09ICIuZ2l0aWdub3JlIikgY29udGludWU7CiAgICBjb25zdCBhc3NvbHV0byA9IHBhdGguam9pbihjYXJ0ZWxsYSwgdi5uYW1lKTsKICAgIGNvbnN0IHBlcmNvcnNvID0gcGF0aC5wb3NpeC5qb2luKHJlbGF0aXZvLCB2Lm5hbWUpOwoKICAgIGlmICh2LmlzRGlyZWN0b3J5KCkpIHsKICAgICAgaWYgKHYubmFtZSA9PT0gIm5vZGVfbW9kdWxlcyIgfHwgdi5uYW1lID09PSAiLm5leHQiKSBjb250aW51ZTsKICAgICAgb3V0LnB1c2goLi4uKGF3YWl0IHJhY2NvZ2xpKGFzc29sdXRvLCBwZXJjb3JzbykpKTsKICAgICAgY29udGludWU7CiAgICB9CiAgICBpZiAoIUVTVEVOU0lPTkkuaGFzKHBhdGguZXh0bmFtZSh2Lm5hbWUpKSkgY29udGludWU7CiAgICBjb25zdCBpbmZvID0gYXdhaXQgc3RhdChhc3NvbHV0bykuY2F0Y2goKCkgPT4gbnVsbCk7CiAgICBpZiAoIWluZm8gfHwgaW5mby5zaXplID4gNTAwICogMTAyNCkgY29udGludWU7CiAgICBvdXQucHVzaCh7IHBlcmNvcnNvLCBjb250ZW51dG86IGF3YWl0IHJlYWRGaWxlKGFzc29sdXRvLCAidXRmOCIpIH0pOwogIH0KICByZXR1cm4gb3V0Owp9CgpleHBvcnQgYXN5bmMgZnVuY3Rpb24gbGVnZ2lTb3JnZW50aSgpOiBQcm9taXNlPHsKICBmaWxlOiBGaWxlU29yZ2VudGVbXTsKICBpbW1hZ2luaTogRmlsZUJpbmFyaW9bXTsKICB0b3RhbGU6IG51bWJlcjsKfT4gewogIGNvbnN0IHJhZGljZSA9IHByb2Nlc3MuY3dkKCk7CiAgY29uc3QgZmlsZTogRmlsZVNvcmdlbnRlW10gPSBbXTsKCiAgZm9yIChjb25zdCBjYXJ0ZWxsYSBvZiBDQVJURUxMRSkgewogICAgZmlsZS5wdXNoKAogICAgICAuLi4oYXdhaXQgcmFjY29nbGkoCiAgICAgICAgcGF0aC5qb2luKC8qIHR1cmJvcGFja0lnbm9yZTogdHJ1ZSAqLyByYWRpY2UsIGNhcnRlbGxhKSwKICAgICAgICBjYXJ0ZWxsYQogICAgICApKQogICAgKTsKICB9CiAgZm9yIChjb25zdCBub21lIG9mIEZJTEVfUkFESUNFKSB7CiAgICBjb25zdCBjb250ZW51dG8gPSBhd2FpdCByZWFkRmlsZSgKICAgICAgcGF0aC5qb2luKC8qIHR1cmJvcGFja0lnbm9yZTogdHJ1ZSAqLyByYWRpY2UsIG5vbWUpLAogICAgICAidXRmOCIKICAgICkuY2F0Y2goKCkgPT4gbnVsbCk7CiAgICBpZiAoY29udGVudXRvKSBmaWxlLnB1c2goeyBwZXJjb3Jzbzogbm9tZSwgY29udGVudXRvIH0pOwogIH0KCiAgLy8gU29sbyBsZSBpbW1hZ2luaSB2ZXR0b3JpYWxpIChsZWdnZXJlKTogY29wZXJ0aW5hIGUgZm90byByZXN0YW5vIGZ1b3JpLgogIGNvbnN0IGltbWFnaW5pOiBGaWxlQmluYXJpb1tdID0gW107CiAgZm9yIChjb25zdCBub21lIG9mIFsibG9nby1jZXItY2FtYWlvcmUuc3ZnIiwgInN0YXR1dG8tY2VyLnN2ZyIsICJtYXBwYS1jYWJpbmUuc3ZnIl0pIHsKICAgIGNvbnN0IGJ1ZiA9IGF3YWl0IHJlYWRGaWxlKAogICAgICBwYXRoLmpvaW4oLyogdHVyYm9wYWNrSWdub3JlOiB0cnVlICovIHJhZGljZSwgInB1YmxpYy9pbWFnZXMiLCBub21lKQogICAgKS5jYXRjaCgoKSA9PiBudWxsKTsKICAgIGlmIChidWYpIGltbWFnaW5pLnB1c2goeyBwZXJjb3JzbzogYHB1YmxpYy9pbWFnZXMvJHtub21lfWAsIGJhc2U2NDogYnVmLnRvU3RyaW5nKCJiYXNlNjQiKSB9KTsKICB9CgogIGNvbnN0IHRvdGFsZSA9IGZpbGUucmVkdWNlKCh0LCBmKSA9PiB0ICsgZi5jb250ZW51dG8ubGVuZ3RoLCAwKTsKICByZXR1cm4geyBmaWxlOiBmaWxlLnNvcnQoKGEsIGIpID0+IGEucGVyY29yc28ubG9jYWxlQ29tcGFyZShiLnBlcmNvcnNvKSksIGltbWFnaW5pLCB0b3RhbGUgfTsKfQo=
+import { readdir, readFile, stat } from "node:fs/promises";
+import path from "node:path";
+
+// Legge i file di codice dal progetto per incorporarli in una pagina:
+// così il browser può costruire lo ZIP da solo, senza scaricare nulla
+// dal server (che è protetto da token).
+
+export type FileSorgente = { percorso: string; contenuto: string };
+export type FileBinario = { percorso: string; base64: string };
+
+const CARTELLE = ["src"];
+const FILE_RADICE = [
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  "next.config.ts",
+  "postcss.config.mjs",
+  "eslint.config.mjs",
+  "drizzle.config.json",
+  "vercel.json",
+  "README.md",
+  "DEPLOY.md",
+  "PUBBLICAZIONE.md",
+  "Dockerfile",
+  "docker-compose.yml",
+  ".gitignore",
+];
+const ESTENSIONI = new Set([".ts", ".tsx", ".css", ".mjs", ".json", ".svg", ".md"]);
+
+async function raccogli(cartella: string, relativo: string): Promise<FileSorgente[]> {
+  const voci = await readdir(cartella, { withFileTypes: true }).catch(() => []);
+  const out: FileSorgente[] = [];
+
+  for (const v of voci) {
+    if (v.name.startsWith(".") && v.name !== ".gitignore") continue;
+    const assoluto = path.join(cartella, v.name);
+    const percorso = path.posix.join(relativo, v.name);
+
+    if (v.isDirectory()) {
+      if (v.name === "node_modules" || v.name === ".next") continue;
+      out.push(...(await raccogli(assoluto, percorso)));
+      continue;
+    }
+    if (!ESTENSIONI.has(path.extname(v.name))) continue;
+    const info = await stat(assoluto).catch(() => null);
+    if (!info || info.size > 500 * 1024) continue;
+    out.push({ percorso, contenuto: await readFile(assoluto, "utf8") });
+  }
+  return out;
+}
+
+export async function leggiSorgenti(): Promise<{
+  file: FileSorgente[];
+  immagini: FileBinario[];
+  totale: number;
+}> {
+  const radice = process.cwd();
+  const file: FileSorgente[] = [];
+
+  for (const cartella of CARTELLE) {
+    file.push(
+      ...(await raccogli(
+        path.join(/* turbopackIgnore: true */ radice, cartella),
+        cartella
+      ))
+    );
+  }
+  for (const nome of FILE_RADICE) {
+    const contenuto = await readFile(
+      path.join(/* turbopackIgnore: true */ radice, nome),
+      "utf8"
+    ).catch(() => null);
+    if (contenuto) file.push({ percorso: nome, contenuto });
+  }
+
+  // Solo le immagini vettoriali (leggere): copertina e foto restano fuori.
+  const immagini: FileBinario[] = [];
+  for (const nome of ["logo-cer-camaiore.svg", "statuto-cer.svg", "mappa-cabine.svg"]) {
+    const buf = await readFile(
+      path.join(/* turbopackIgnore: true */ radice, "public/images", nome)
+    ).catch(() => null);
+    if (buf) immagini.push({ percorso: `public/images/${nome}`, base64: buf.toString("base64") });
+  }
+
+  const totale = file.reduce((t, f) => t + f.contenuto.length, 0);
+  return { file: file.sort((a, b) => a.percorso.localeCompare(b.percorso)), immagini, totale };
+}

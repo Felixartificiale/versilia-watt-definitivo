@@ -1,1 +1,564 @@
-InVzZSBjbGllbnQiOwoKaW1wb3J0IHsgdXNlQ2FsbGJhY2ssIHVzZUVmZmVjdCwgdXNlTWVtbywgdXNlU3RhdGUgfSBmcm9tICJyZWFjdCI7CmltcG9ydCBMaW5rIGZyb20gIm5leHQvbGluayI7CmltcG9ydCB0eXBlIHsgQXJ0aWNsZSB9IGZyb20gIkAvbGliL3R5cGVzIjsKaW1wb3J0IHsgZm9ybWF0RGF0ZUl0LCBmb3JtYXREYXRlU2hvcnQsIGlzc3VlTnVtYmVyIH0gZnJvbSAiQC9saWIvdHlwZXMiOwppbXBvcnQgQm9vayBmcm9tICJAL2NvbXBvbmVudHMvQm9vayI7CmltcG9ydCBUaWNrZXIgZnJvbSAiQC9jb21wb25lbnRzL1RpY2tlciI7CmltcG9ydCBBcnRpY2xlTW9kYWwgZnJvbSAiQC9jb21wb25lbnRzL0FydGljbGVNb2RhbCI7CmltcG9ydCBBZG1pblBhbmVsIGZyb20gIkAvY29tcG9uZW50cy9BZG1pblBhbmVsIjsKaW1wb3J0IEF1dGhNb2RhbCBmcm9tICJAL2NvbXBvbmVudHMvQXV0aE1vZGFsIjsKaW1wb3J0IFJlZGF6aW9uZUxvZ2luIGZyb20gIkAvY29tcG9uZW50cy9SZWRhemlvbmVMb2dpbiI7CmltcG9ydCB0eXBlIHsgU2Vzc2lvbk1lbWJlciB9IGZyb20gIkAvbGliL2F1dGgiOwoKY29uc3QgQk9PS01BUktfS0VZID0gInZlcnNpbGlhd2F0dC1ib29rbWFya3MiOwoKZXhwb3J0IGRlZmF1bHQgZnVuY3Rpb24gSG9tZSgpIHsKICBjb25zdCBbYWxsQXJ0aWNsZXMsIHNldEFsbEFydGljbGVzXSA9IHVzZVN0YXRlPEFydGljbGVbXT4oW10pOwogIGNvbnN0IFttZW1iZXIsIHNldE1lbWJlcl0gPSB1c2VTdGF0ZTxTZXNzaW9uTWVtYmVyIHwgbnVsbD4obnVsbCk7CiAgY29uc3QgW2F1dGhUYWIsIHNldEF1dGhUYWJdID0gdXNlU3RhdGU8InNpZ251cCIgfCAibG9naW4iIHwgbnVsbD4obnVsbCk7CiAgY29uc3QgW2VkaXRJZCwgc2V0RWRpdElkXSA9IHVzZVN0YXRlPG51bWJlciB8IG51bGw+KG51bGwpOwogIGNvbnN0IFtjaGllZGlQYXNzd29yZCwgc2V0Q2hpZWRpUGFzc3dvcmRdID0gdXNlU3RhdGUoZmFsc2UpOwogIGNvbnN0IFtsb2FkaW5nLCBzZXRMb2FkaW5nXSA9IHVzZVN0YXRlKHRydWUpOwogIGNvbnN0IFtvcGVuQXJ0aWNsZSwgc2V0T3BlbkFydGljbGVdID0gdXNlU3RhdGU8QXJ0aWNsZSB8IG51bGw+KG51bGwpOwogIGNvbnN0IFtzaG93QWRtaW4sIHNldFNob3dBZG1pbl0gPSB1c2VTdGF0ZShmYWxzZSk7CiAgY29uc3QgW2Jvb2ttYXJrcywgc2V0Qm9va21hcmtzXSA9IHVzZVN0YXRlPG51bWJlcltdPihbXSk7CiAgY29uc3QgW3Nob3dCb29rbWFya3MsIHNldFNob3dCb29rbWFya3NdID0gdXNlU3RhdGUoZmFsc2UpOwogIGNvbnN0IFtxdWVyeSwgc2V0UXVlcnldID0gdXNlU3RhdGUoIiIpOwogIGNvbnN0IFtyZXN1bHRzLCBzZXRSZXN1bHRzXSA9IHVzZVN0YXRlPEFydGljbGVbXSB8IG51bGw+KG51bGwpOwogIGNvbnN0IFtzZWFyY2hpbmcsIHNldFNlYXJjaGluZ10gPSB1c2VTdGF0ZShmYWxzZSk7CgogIGNvbnN0IGVkaXRpb25EYXRlID0gdXNlTWVtbygoKSA9PiBuZXcgRGF0ZSgpLCBbXSk7CiAgY29uc3QgZWRpdGlvbk51bWJlciA9IHVzZU1lbW8oKCkgPT4gaXNzdWVOdW1iZXIoZWRpdGlvbkRhdGUpLCBbZWRpdGlvbkRhdGVdKTsKCiAgY29uc3QgbG9hZEFydGljbGVzID0gdXNlQ2FsbGJhY2soYXN5bmMgKCkgPT4gewogICAgdHJ5IHsKICAgICAgY29uc3QgcmVzID0gYXdhaXQgZmV0Y2goIi9hcGkvYXJ0aWNsZXM/YWxsPTEiKTsKICAgICAgaWYgKHJlcy5vaykgc2V0QWxsQXJ0aWNsZXMoYXdhaXQgcmVzLmpzb24oKSk7CiAgICB9IGNhdGNoIHsKICAgICAgLyogaWdub3JlICovCiAgICB9IGZpbmFsbHkgewogICAgICBzZXRMb2FkaW5nKGZhbHNlKTsKICAgIH0KICB9LCBbXSk7CgogIHVzZUVmZmVjdCgoKSA9PiB7CiAgICAvLyA/ZWRpdD0xMiBhcHJlIGRpcmV0dGFtZW50ZSBxdWVsbCdhcnRpY29sbyBuZWxsYSByZWRhemlvbmUuCiAgICBjb25zdCByaWNoaWVzdG8gPSBOdW1iZXIobmV3IFVSTFNlYXJjaFBhcmFtcyh3aW5kb3cubG9jYXRpb24uc2VhcmNoKS5nZXQoImVkaXQiKSk7CiAgICBpZiAoTnVtYmVyLmlzSW50ZWdlcihyaWNoaWVzdG8pICYmIHJpY2hpZXN0byA+IDApIHsKICAgICAgc2V0RWRpdElkKHJpY2hpZXN0byk7CiAgICAgIHNldFNob3dBZG1pbih0cnVlKTsKICAgIH0KICB9LCBbXSk7CgogIHVzZUVmZmVjdCgoKSA9PiB7CiAgICBsb2FkQXJ0aWNsZXMoKTsKICAgIGZldGNoKCIvYXBpL2F1dGgvbWUiKQogICAgICAudGhlbigocikgPT4gKHIub2sgPyByLmpzb24oKSA6IHsgbWVtYmVyOiBudWxsIH0pKQogICAgICAudGhlbigoZCkgPT4gc2V0TWVtYmVyKGQubWVtYmVyID8/IG51bGwpKQogICAgICAuY2F0Y2goKCkgPT4gc2V0TWVtYmVyKG51bGwpKTsKICB9LCBbbG9hZEFydGljbGVzXSk7CgogIHVzZUVmZmVjdCgoKSA9PiB7CiAgICB0cnkgewogICAgICBjb25zdCByYXcgPSBsb2NhbFN0b3JhZ2UuZ2V0SXRlbShCT09LTUFSS19LRVkpOwogICAgICBpZiAocmF3KSBzZXRCb29rbWFya3MoSlNPTi5wYXJzZShyYXcpKTsKICAgIH0gY2F0Y2ggewogICAgICAvKiBpZ25vcmUgKi8KICAgIH0KICB9LCBbXSk7CgogIGNvbnN0IHRvZ2dsZUJvb2ttYXJrID0gdXNlQ2FsbGJhY2soKGlkOiBudW1iZXIpID0+IHsKICAgIHNldEJvb2ttYXJrcygocHJldikgPT4gewogICAgICBjb25zdCBuZXh0ID0gcHJldi5pbmNsdWRlcyhpZCkKICAgICAgICA/IHByZXYuZmlsdGVyKChiKSA9PiBiICE9PSBpZCkKICAgICAgICA6IFsuLi5wcmV2LCBpZF07CiAgICAgIHRyeSB7CiAgICAgICAgbG9jYWxTdG9yYWdlLnNldEl0ZW0oQk9PS01BUktfS0VZLCBKU09OLnN0cmluZ2lmeShuZXh0KSk7CiAgICAgIH0gY2F0Y2ggewogICAgICAgIC8qIGlnbm9yZSAqLwogICAgICB9CiAgICAgIHJldHVybiBuZXh0OwogICAgfSk7CiAgfSwgW10pOwoKICBjb25zdCBvcGVuQXJ0aWNsZUhhbmRsZXIgPSB1c2VDYWxsYmFjayhhc3luYyAoYTogQXJ0aWNsZSkgPT4gewogICAgc2V0T3BlbkFydGljbGUoYSk7CiAgICB0cnkgewogICAgICBjb25zdCByZXMgPSBhd2FpdCBmZXRjaChgL2FwaS9hcnRpY2xlcy8ke2EuaWR9YCk7CiAgICAgIGlmIChyZXMub2spIHsKICAgICAgICBjb25zdCB1cGRhdGVkID0gYXdhaXQgcmVzLmpzb24oKTsKICAgICAgICBzZXRPcGVuQXJ0aWNsZSh1cGRhdGVkKTsKICAgICAgICBzZXRBbGxBcnRpY2xlcygocHJldikgPT4KICAgICAgICAgIHByZXYubWFwKCh4KSA9PiAoeC5pZCA9PT0gdXBkYXRlZC5pZCA/IHVwZGF0ZWQgOiB4KSkKICAgICAgICApOwogICAgICB9CiAgICB9IGNhdGNoIHsKICAgICAgLyogaWdub3JlICovCiAgICB9CiAgfSwgW10pOwoKICBjb25zdCBkb1NlYXJjaCA9IGFzeW5jIChlOiBSZWFjdC5Gb3JtRXZlbnQpID0+IHsKICAgIGUucHJldmVudERlZmF1bHQoKTsKICAgIGNvbnN0IHEgPSBxdWVyeS50cmltKCk7CiAgICBpZiAoIXEpIHsKICAgICAgc2V0UmVzdWx0cyhudWxsKTsKICAgICAgcmV0dXJuOwogICAgfQogICAgc2V0U2VhcmNoaW5nKHRydWUpOwogICAgdHJ5IHsKICAgICAgY29uc3QgcmVzID0gYXdhaXQgZmV0Y2goYC9hcGkvYXJ0aWNsZXM/cT0ke2VuY29kZVVSSUNvbXBvbmVudChxKX1gKTsKICAgICAgaWYgKHJlcy5vaykgc2V0UmVzdWx0cyhhd2FpdCByZXMuanNvbigpKTsKICAgIH0gY2F0Y2ggewogICAgICAvKiBpZ25vcmUgKi8KICAgIH0gZmluYWxseSB7CiAgICAgIHNldFNlYXJjaGluZyhmYWxzZSk7CiAgICB9CiAgfTsKCiAgY29uc3QgYXJ0aWNsZXMgPSB1c2VNZW1vKAogICAgKCkgPT4gYWxsQXJ0aWNsZXMuZmlsdGVyKChhKSA9PiBhLnN0YXR1cyAhPT0gImRyYWZ0IiksCiAgICBbYWxsQXJ0aWNsZXNdCiAgKTsKCiAgY29uc3QgYm9va21hcmtlZEFydGljbGVzID0gdXNlTWVtbygKICAgICgpID0+IGFydGljbGVzLmZpbHRlcigoYSkgPT4gYm9va21hcmtzLmluY2x1ZGVzKGEuaWQpKSwKICAgIFthcnRpY2xlcywgYm9va21hcmtzXQogICk7CgogIGNvbnN0IHRvdGFsVmlld3MgPSB1c2VNZW1vKAogICAgKCkgPT4gYXJ0aWNsZXMucmVkdWNlKChzLCBhKSA9PiBzICsgKGEudmlld3MgPz8gMCksIDApLAogICAgW2FydGljbGVzXQogICk7CgogIHJldHVybiAoCiAgICA8ZGl2IGNsYXNzTmFtZT0ibWluLWgtc2NyZWVuIGJnLVsjZTZkZGM2XSI+CiAgICAgIDxkaXYKICAgICAgICBjbGFzc05hbWU9InBvaW50ZXItZXZlbnRzLW5vbmUgZml4ZWQgaW5zZXQtMCBvcGFjaXR5LTUwIgogICAgICAgIHN0eWxlPXt7CiAgICAgICAgICBiYWNrZ3JvdW5kSW1hZ2U6CiAgICAgICAgICAgICJyYWRpYWwtZ3JhZGllbnQoZWxsaXBzZSBhdCA1MCUgMCUsIHJnYmEoMjUwLDI0NSwyMzIsMC45KSwgdHJhbnNwYXJlbnQgNjUlKSwgcmVwZWF0aW5nLWxpbmVhci1ncmFkaWVudCg5MGRlZywgcmdiYSg0MywzMywyNiwwLjAyKSAwIDFweCwgdHJhbnNwYXJlbnQgMXB4IDkwcHgpIiwKICAgICAgICB9fQogICAgICAvPgoKICAgICAgey8qIFRvcCBiYXIgKi99CiAgICAgIDxkaXYgY2xhc3NOYW1lPSJyZWxhdGl2ZSB6LTIwIGJvcmRlci1iIGJvcmRlci1bIzJiMjExYV0gYmctWyNmMmVhZDZdIj4KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibXgtYXV0byBmbGV4IG1heC13LVsxMjQwcHhdIGZsZXgtd3JhcCBpdGVtcy1jZW50ZXIganVzdGlmeS1iZXR3ZWVuIGdhcC0yIHB4LTQgcHktMiI+CiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZmxleCBpdGVtcy1iYXNlbGluZSBnYXAtMyI+CiAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0ibWFzdGhlYWQgdGV4dC1bMTVweF0gdHJhY2tpbmctWzAuMTZlbV0gdGV4dC1bIzJiMjExYV0iPgogICAgICAgICAgICAgIFZlcnNpbGlhIFdhdHQKICAgICAgICAgICAgPC9zcGFuPgogICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImhpZGRlbiB0ZXh0LVsxMHB4XSB0cmFja2luZy1bMC4yZW1dIHVwcGVyY2FzZSB0ZXh0LVsjNTc0YTNmXSBzbTppbmxpbmUiPgogICAgICAgICAgICAgIHtmb3JtYXREYXRlSXQoZWRpdGlvbkRhdGUpfSDCtyBOLiB7ZWRpdGlvbk51bWJlcn0KICAgICAgICAgICAgPC9zcGFuPgogICAgICAgICAgPC9kaXY+CiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTIiPgogICAgICAgICAgICA8Zm9ybSBvblN1Ym1pdD17ZG9TZWFyY2h9IGNsYXNzTmFtZT0icmVsYXRpdmUiPgogICAgICAgICAgICAgIDxpbnB1dAogICAgICAgICAgICAgICAgdmFsdWU9e3F1ZXJ5fQogICAgICAgICAgICAgICAgb25DaGFuZ2U9eyhlKSA9PiB7CiAgICAgICAgICAgICAgICAgIHNldFF1ZXJ5KGUudGFyZ2V0LnZhbHVlKTsKICAgICAgICAgICAgICAgICAgaWYgKCFlLnRhcmdldC52YWx1ZS50cmltKCkpIHNldFJlc3VsdHMobnVsbCk7CiAgICAgICAgICAgICAgICB9fQogICAgICAgICAgICAgICAgcGxhY2Vob2xkZXI9IkNlcmNhIG5lbCBnYXp6ZXR0aW5vLi4uIgogICAgICAgICAgICAgICAgY2xhc3NOYW1lPSJ3LTQwIGJvcmRlciBib3JkZXItWyMyYjIxMWFdLzQwIGJnLXRyYW5zcGFyZW50IHB5LTEgcHItNyBwbC0yIHRleHQtWzExcHhdIHRyYWNraW5nLXdpZGVyIG91dGxpbmUtbm9uZSBwbGFjZWhvbGRlcjp0ZXh0LVsjNTc0YTNmXS82MCBmb2N1czpib3JkZXItWyMyYjIxMWFdIHNtOnctNTIiCiAgICAgICAgICAgICAgLz4KICAgICAgICAgICAgICA8YnV0dG9uCiAgICAgICAgICAgICAgICB0eXBlPSJzdWJtaXQiCiAgICAgICAgICAgICAgICBjbGFzc05hbWU9ImFic29sdXRlIHRvcC0xLzIgcmlnaHQtMiAtdHJhbnNsYXRlLXktMS8yIHRleHQtWyM1NzRhM2ZdIGhvdmVyOnRleHQtWyMyYjIxMWFdIgogICAgICAgICAgICAgICAgYXJpYS1sYWJlbD0iQ2VyY2EiCiAgICAgICAgICAgICAgPgogICAgICAgICAgICAgICAg4oyVCiAgICAgICAgICAgICAgPC9idXR0b24+CiAgICAgICAgICAgIDwvZm9ybT4KICAgICAgICAgICAgPGJ1dHRvbgogICAgICAgICAgICAgIG9uQ2xpY2s9eygpID0+IHNldFNob3dCb29rbWFya3MoKHYpID0+ICF2KX0KICAgICAgICAgICAgICBjbGFzc05hbWU9e2Bib3JkZXIgcHgtMi41IHB5LTEgdGV4dC1bMTBweF0gZm9udC1zZW1pYm9sZCB0cmFja2luZy1bMC4xNmVtXSB1cHBlcmNhc2UgdHJhbnNpdGlvbi1jb2xvcnMgJHsKICAgICAgICAgICAgICAgIHNob3dCb29rbWFya3MKICAgICAgICAgICAgICAgICAgPyAiYm9yZGVyLVsjMmIyMTFhXSBiZy1bIzJiMjExYV0gdGV4dC1bI2ZhZjVlOF0iCiAgICAgICAgICAgICAgICAgIDogImJvcmRlci1bIzJiMjExYV0vNDAgdGV4dC1bIzJiMjExYV0gaG92ZXI6Ym9yZGVyLVsjMmIyMTFhXSIKICAgICAgICAgICAgICB9YH0KICAgICAgICAgICAgPgogICAgICAgICAgICAgIOKYhSB7Ym9va21hcmtzLmxlbmd0aH0KICAgICAgICAgICAgPC9idXR0b24+CiAgICAgICAgICAgIHttZW1iZXIgPyAoCiAgICAgICAgICAgICAgPGJ1dHRvbgogICAgICAgICAgICAgICAgb25DbGljaz17KCkgPT4gc2V0QXV0aFRhYigic2lnbnVwIil9CiAgICAgICAgICAgICAgICBjbGFzc05hbWU9Im1heC13LVsxMzBweF0gdHJ1bmNhdGUgYm9yZGVyIGJvcmRlci1bIzU2NmIzZl0gYmctWyM1NjZiM2ZdIHB4LTIuNSBweS0xIHRleHQtWzEwcHhdIGZvbnQtc2VtaWJvbGQgdHJhY2tpbmctWzAuMTZlbV0gdXBwZXJjYXNlIHRleHQtWyNmYWY1ZThdIgogICAgICAgICAgICAgICAgdGl0bGU9e21lbWJlci5lbWFpbH0KICAgICAgICAgICAgICA+CiAgICAgICAgICAgICAgICB7bWVtYmVyLm5hbWUuc3BsaXQoIiAiKVswXX0KICAgICAgICAgICAgICA8L2J1dHRvbj4KICAgICAgICAgICAgKSA6ICgKICAgICAgICAgICAgICA8PgogICAgICAgICAgICAgICAgPGJ1dHRvbgogICAgICAgICAgICAgICAgICBvbkNsaWNrPXsoKSA9PiBzZXRBdXRoVGFiKCJsb2dpbiIpfQogICAgICAgICAgICAgICAgICBjbGFzc05hbWU9ImJvcmRlciBib3JkZXItWyMyYjIxMWFdLzQwIHB4LTIuNSBweS0xIHRleHQtWzEwcHhdIGZvbnQtc2VtaWJvbGQgdHJhY2tpbmctWzAuMTZlbV0gdXBwZXJjYXNlIHRleHQtWyMyYjIxMWFdIHRyYW5zaXRpb24tY29sb3JzIGhvdmVyOmJvcmRlci1bIzJiMjExYV0iCiAgICAgICAgICAgICAgICA+CiAgICAgICAgICAgICAgICAgIEFjY2VkaQogICAgICAgICAgICAgICAgPC9idXR0b24+CiAgICAgICAgICAgICAgICA8TGluawogICAgICAgICAgICAgICAgICBocmVmPSIvaXNjcml2aXRpIgogICAgICAgICAgICAgICAgICBjbGFzc05hbWU9ImJvcmRlciBib3JkZXItWyM1NjZiM2ZdIGJnLVsjNTY2YjNmXSBweC0yLjUgcHktMSB0ZXh0LVsxMHB4XSBmb250LXNlbWlib2xkIHRyYWNraW5nLVswLjE2ZW1dIHVwcGVyY2FzZSB0ZXh0LVsjZmFmNWU4XSB0cmFuc2l0aW9uLWNvbG9ycyBob3ZlcjpiZy1bIzNkNGQyY10iCiAgICAgICAgICAgICAgICA+CiAgICAgICAgICAgICAgICAgIElzY3Jpdml0aQogICAgICAgICAgICAgICAgPC9MaW5rPgogICAgICAgICAgICAgIDwvPgogICAgICAgICAgICApfQogICAgICAgICAgICA8TGluawogICAgICAgICAgICAgIGhyZWY9Ii9jYXJpY2EiCiAgICAgICAgICAgICAgY2xhc3NOYW1lPSJib3JkZXIgYm9yZGVyLVsjMmIyMTFhXS80MCBweC0yLjUgcHktMSB0ZXh0LVsxMHB4XSBmb250LXNlbWlib2xkIHRyYWNraW5nLVswLjE2ZW1dIHVwcGVyY2FzZSB0ZXh0LVsjMmIyMTFhXSB0cmFuc2l0aW9uLWNvbG9ycyBob3Zlcjpib3JkZXItWyMyYjIxMWFdIgogICAgICAgICAgICA+CiAgICAgICAgICAgICAg4oenIENhcmljYQogICAgICAgICAgICA8L0xpbms+CiAgICAgICAgICAgIDxidXR0b24KICAgICAgICAgICAgICBvbkNsaWNrPXsoKSA9PiBzZXRDaGllZGlQYXNzd29yZCh0cnVlKX0KICAgICAgICAgICAgICBjbGFzc05hbWU9ImJvcmRlciBib3JkZXItWyMyYjIxMWFdLzQwIHB4LTIuNSBweS0xIHRleHQtWzEwcHhdIGZvbnQtc2VtaWJvbGQgdHJhY2tpbmctWzAuMTZlbV0gdXBwZXJjYXNlIHRleHQtWyMyYjIxMWFdIHRyYW5zaXRpb24tY29sb3JzIGhvdmVyOmJvcmRlci1bIzJiMjExYV0iCiAgICAgICAgICAgID4KICAgICAgICAgICAgICDinI4gUmVkYXppb25lCiAgICAgICAgICAgIDwvYnV0dG9uPgogICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9kaXY+CiAgICAgICAgPFRpY2tlciAvPgogICAgICA8L2Rpdj4KCiAgICAgIHsvKiBNYXN0aGVhZCAqL30KICAgICAgPGhlYWRlciBjbGFzc05hbWU9InJlbGF0aXZlIHotMTAgcHgtNCBwdC03IHBiLTMgdGV4dC1jZW50ZXIiPgogICAgICAgIDxoMSBjbGFzc05hbWU9Im1hc3RoZWFkIHRleHQtW2NsYW1wKDM4cHgsOC4ydncsODZweCldIHRleHQtWyMyYjIxMWFdIj4KICAgICAgICAgIFZlcnNpbGlhIFdhdHQKICAgICAgICA8L2gxPgogICAgICAgIDxwIGNsYXNzTmFtZT0ibXQtMyB0ZXh0LVtjbGFtcCgxNXB4LDJ2dywyMnB4KV0gbGVhZGluZy10aWdodCB0ZXh0LVsjMmIyMTFhXSI+CiAgICAgICAgICBJbCBnYXp6ZXR0aW5vIGRlbGxhIHRyYW5zaXppb25lIGVuZXJnZXRpY2EgZGVsIENvbXVuZSBkaSBDYW1haW9yZQogICAgICAgIDwvcD4KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibXgtYXV0byBtdC00IG1heC13LVsxMjQwcHhdIHB4LTIiPgogICAgICAgICAgPGRpdiBjbGFzc05hbWU9InJ1bGUtZG91YmxlIiAvPgogICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImZsZXggaXRlbXMtY2VudGVyIGp1c3RpZnktYmV0d2VlbiBweC1bNCVdIHB5LTIiPgogICAgICAgICAgICB7WyJQcnVkaWNpIiwgIkNvbmRpdmlkaSIsICJSaXNwYXJtaWEiXS5tYXAoKHQsIGkpID0+ICgKICAgICAgICAgICAgICA8c3BhbiBrZXk9e3R9IGNsYXNzTmFtZT0iZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTMiPgogICAgICAgICAgICAgICAge2kgPiAwICYmIDxzcGFuIGNsYXNzTmFtZT0idGV4dC1bMTBweF0iPuKXjzwvc3Bhbj59CiAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImV5ZWJyb3cgdGV4dC1bY2xhbXAoOXB4LDEuMnZ3LDEzcHgpXSB0ZXh0LVsjMmIyMTFhXSI+CiAgICAgICAgICAgICAgICAgIHt0fQogICAgICAgICAgICAgICAgPC9zcGFuPgogICAgICAgICAgICAgIDwvc3Bhbj4KICAgICAgICAgICAgKSl9CiAgICAgICAgICA8L2Rpdj4KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJoLXB4IGJnLVsjMmIyMTFhXSIgLz4KICAgICAgICA8L2Rpdj4KICAgICAgPC9oZWFkZXI+CgogICAgICB7LyogTWFpbiAqL30KICAgICAgPG1haW4gaWQ9Imdpb3JuYWxlIiBjbGFzc05hbWU9InJlbGF0aXZlIHotMTAgcHgtMiBwdC00IHBiLTggc206cHgtNCI+CiAgICAgICAge2xvYWRpbmcgPyAoCiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZmxleCBtaW4taC1bNTB2aF0gZmxleC1jb2wgaXRlbXMtY2VudGVyIGp1c3RpZnktY2VudGVyIGdhcC0zIj4KICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9Im1hc3RoZWFkIGFuaW1hdGUtcHVsc2UgdGV4dC00eGwgdGV4dC1bIzJiMjExYV0iPgogICAgICAgICAgICAgIFZlcnNpbGlhIFdhdHQKICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0idGV4dC1zbSB0ZXh0LVsjNTc0YTNmXSBpdGFsaWMiPgogICAgICAgICAgICAgIExhIHJlZGF6aW9uZSBzdGEgcHJlcGFyYW5kbyBpbCBib2xsZXR0aW5vLi4uCiAgICAgICAgICAgIDwvcD4KICAgICAgICAgIDwvZGl2PgogICAgICAgICkgOiBzaG93Qm9va21hcmtzID8gKAogICAgICAgICAgPEJvb2ttYXJrc1ZpZXcKICAgICAgICAgICAgYXJ0aWNsZXM9e2Jvb2ttYXJrZWRBcnRpY2xlc30KICAgICAgICAgICAgb25PcGVuPXtvcGVuQXJ0aWNsZUhhbmRsZXJ9CiAgICAgICAgICAgIG9uQmFjaz17KCkgPT4gc2V0U2hvd0Jvb2ttYXJrcyhmYWxzZSl9CiAgICAgICAgICAgIG9uUmVtb3ZlPXt0b2dnbGVCb29rbWFya30KICAgICAgICAgIC8+CiAgICAgICAgKSA6ICgKICAgICAgICAgIDxCb29rCiAgICAgICAgICAgIGFydGljbGVzPXthcnRpY2xlc30KICAgICAgICAgICAgZWRpdGlvbkRhdGU9e2VkaXRpb25EYXRlfQogICAgICAgICAgICBlZGl0aW9uTnVtYmVyPXtlZGl0aW9uTnVtYmVyfQogICAgICAgICAgICBvbk9wZW5BcnRpY2xlPXtvcGVuQXJ0aWNsZUhhbmRsZXJ9CiAgICAgICAgICAgIG9uU2lnbnVwPXsoKSA9PiBzZXRBdXRoVGFiKCJzaWdudXAiKX0KICAgICAgICAgICAgb25Mb2dpbj17KCkgPT4gc2V0QXV0aFRhYigibG9naW4iKX0KICAgICAgICAgICAgbWVtYmVyTmFtZT17bWVtYmVyPy5uYW1lID8/IG51bGx9CiAgICAgICAgICAvPgogICAgICAgICl9CgogICAgICAgIHshc2hvd0Jvb2ttYXJrcyAmJiAoCiAgICAgICAgICA8cCBjbGFzc05hbWU9Im10LTYgdGV4dC1jZW50ZXIgdGV4dC1bMTBweF0gdHJhY2tpbmctWzAuMjJlbV0gdXBwZXJjYXNlIHRleHQtWyM1NzRhM2ZdIj4KICAgICAgICAgICAgVXNhIGxlIGZyZWNjZSDihpAg4oaSIMK3IHNjb3JyaSBjb24gaWwgZGl0byDCtyB0b2NjYSBpIGJvcmRpIGRlbGxlIHBhZ2luZQogICAgICAgICAgPC9wPgogICAgICAgICl9CiAgICAgIDwvbWFpbj4KCiAgICAgIHsvKiBEYWwgQ29tdW5lIGRpIENhbWFpb3JlICovfQogICAgICA8c2VjdGlvbiBjbGFzc05hbWU9InJlbGF0aXZlIHotMTAgcHgtNCBwYi0yIj4KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibXgtYXV0byBtYXgtdy1bMTE4MHB4XSI+CiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iYm9yZGVyLTIgYm9yZGVyLVsjMmIyMTFhXSBiZy1bI2YyZWFkNl0gcC00IHNtOnAtNSI+CiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJmbGV4IGZsZXgtY29sIGdhcC00IHNtOmZsZXgtcm93IHNtOml0ZW1zLWNlbnRlciI+CiAgICAgICAgICAgICAgPGltZwogICAgICAgICAgICAgICAgc3JjPSIvaW1hZ2VzL2Nlci1jYW1haW9yZS1sb2dvLmpwZyIKICAgICAgICAgICAgICAgIGFsdD0iTG9nbyBkZWxsYSBDRVIgQ2FtYWlvcmUiCiAgICAgICAgICAgICAgICBjbGFzc05hbWU9ImgtMjQgdy0yNCBzaHJpbmstMCBib3JkZXIgYm9yZGVyLVsjMmIyMTFhXS8yNSBvYmplY3QtY292ZXIiCiAgICAgICAgICAgICAgLz4KICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibWluLXctMCBmbGV4LTEiPgogICAgICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJleWVicm93IHRleHQtWzlweF0gdGV4dC1bIzU2NmIzZl0iPgogICAgICAgICAgICAgICAgICBEYWwgQ29tdW5lIGRpIENhbWFpb3JlIMK3IDcgbm92ZW1icmUgMjAyNQogICAgICAgICAgICAgICAgPC9wPgogICAgICAgICAgICAgICAgPGgyIGNsYXNzTmFtZT0iaGVhZGxpbmUgbXQtMSB0ZXh0LVsyMnB4XSBsZWFkaW5nLXRpZ2h0IGZvbnQtc2VtaWJvbGQiPgogICAgICAgICAgICAgICAgICBOYXNjZSB1ZmZpY2lhbG1lbnRlIGxhIENvbXVuaXTDoCBFbmVyZ2V0aWNhIFJpbm5vdmFiaWxlIGRpIENhbWFpb3JlCiAgICAgICAgICAgICAgICA8L2gyPgogICAgICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJtdC0xIHRleHQtWzE0cHhdIGxlYWRpbmctc251ZyB0ZXh0LVsjM2EyZjI3XSI+CiAgICAgICAgICAgICAgICAgIFNvdHRvc2NyaXR0byBsJmFwb3M7YXR0byBkYWkgc29jaSBmb25kYXRvcmkuIFJlc3Rhbm8gYXBlcnRlIGxlIGFkZXNpb25pCiAgICAgICAgICAgICAgICAgIGdyYXR1aXRlOiBnacOgIG9sdHJlIDUwIGRvbWFuZGUgcHJvdG9jb2xsYXRlLgogICAgICAgICAgICAgICAgPC9wPgogICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJmbGV4IHNocmluay0wIGZsZXgtY29sIGdhcC0yIHNlbGYtc3RhcnQgc206c2VsZi1hdXRvIj4KICAgICAgICAgICAgICAgIDxMaW5rCiAgICAgICAgICAgICAgICAgIGhyZWY9Ii9uYXNjZS1sYS1jZXIiCiAgICAgICAgICAgICAgICAgIGNsYXNzTmFtZT0iYm9yZGVyIGJvcmRlci1bIzJiMjExYV0gYmctWyMyYjIxMWFdIHB4LTQgcHktMi41IHRleHQtY2VudGVyIHRleHQtWzEwcHhdIGZvbnQtc2VtaWJvbGQgdHJhY2tpbmctWzAuMThlbV0gdXBwZXJjYXNlIHRleHQtWyNmYWY1ZThdIHRyYW5zaXRpb24tY29sb3JzIGhvdmVyOmJnLVsjNTY2YjNmXSIKICAgICAgICAgICAgICAgID4KICAgICAgICAgICAgICAgICAgTGVnZ2kgaWwgY29tdW5pY2F0bwogICAgICAgICAgICAgICAgPC9MaW5rPgogICAgICAgICAgICAgICAgPExpbmsKICAgICAgICAgICAgICAgICAgaHJlZj0iL2ZvdG92b2x0YWljbyIKICAgICAgICAgICAgICAgICAgY2xhc3NOYW1lPSJib3JkZXIgYm9yZGVyLVsjMmIyMTFhXS81MCBweC00IHB5LTIuNSB0ZXh0LWNlbnRlciB0ZXh0LVsxMHB4XSBmb250LXNlbWlib2xkIHRyYWNraW5nLVswLjE4ZW1dIHVwcGVyY2FzZSB0ZXh0LVsjMmIyMTFhXSB0cmFuc2l0aW9uLWNvbG9ycyBob3Zlcjpib3JkZXItWyMyYjIxMWFdIgogICAgICAgICAgICAgICAgPgogICAgICAgICAgICAgICAgICBHdWlkYSBhbCBmb3Rvdm9sdGFpY28KICAgICAgICAgICAgICAgIDwvTGluaz4KICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICA8L2Rpdj4KICAgICAgPC9zZWN0aW9uPgoKICAgICAgey8qIEVudHJhIGNvbiBub2kgKi99CiAgICAgIDxzZWN0aW9uIGNsYXNzTmFtZT0icmVsYXRpdmUgei0xMCBweC00IHBiLTEwIj4KICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibXgtYXV0byBtYXgtdy1bMTE4MHB4XSI+CiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0icnVsZS1kb3VibGUgbWItNiIgLz4KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJncmlkIGdhcC01IHNtOmdyaWQtY29scy0zIj4KICAgICAgICAgICAge1sKICAgICAgICAgICAgICB7CiAgICAgICAgICAgICAgICB0aXRsZTogIkhhaSB1biBpbXBpYW50byBmb3Rvdm9sdGFpY28/IiwKICAgICAgICAgICAgICAgIHRleHQ6ICJTZSBwcm9kdWNpIHBpw7kgZGkgcXVhbnRvIGNvbnN1bWksIGxlIGVjY2VkZW56ZSBwb3Nzb25vIGRpdmVudGFyZSBlbmVyZ2lhIGNvbmRpdmlzYSBwZXIgbGEgY29tdW5pdMOgLiIsCiAgICAgICAgICAgICAgICBjdGE6ICJFbnRyYSBjb24gbm9pIiwKICAgICAgICAgICAgICAgIHBhZ2U6IDEwLAogICAgICAgICAgICAgIH0sCiAgICAgICAgICAgICAgewogICAgICAgICAgICAgICAgdGl0bGU6ICJWdW9pIGVuZXJnaWEgcHVsaXRhIGEgY29zdGkgcmlkb3R0aT8iLAogICAgICAgICAgICAgICAgdGV4dDogIkFuY2hlIHNlbnphIGltcGlhbnRvIHB1b2kgYWRlcmlyZSBjb21lIGNvbnN1bWF0b3JlIGUgcmljZXZlcmUgbGEgcXVvdGEgZGkgaW5jZW50aXZpIHByZXZpc3RhIGRhbCByZWdvbGFtZW50by4iLAogICAgICAgICAgICAgICAgY3RhOiAiU2NvcHJpIGNvbWUiLAogICAgICAgICAgICAgICAgcGFnZTogMiwKICAgICAgICAgICAgICB9LAogICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIHRpdGxlOiAiU3BvcnRlbGxvIGVuZXJnaWEiLAogICAgICAgICAgICAgICAgdGV4dDogIk11bmljaXBpbyBkaSBDYW1haW9yZSwgbWFydGVkw6wgZSBnaW92ZWTDrCAxNeKAkzE4LiBHYXplYm8gaW4gcGlhenphIGlsIHNhYmF0byBtYXR0aW5hLCA54oCTMTIuIiwKICAgICAgICAgICAgICAgIGN0YTogIkNvbnRhdHRpIiwKICAgICAgICAgICAgICAgIHBhZ2U6IDEwLAogICAgICAgICAgICAgIH0sCiAgICAgICAgICAgIF0ubWFwKChjKSA9PiAoCiAgICAgICAgICAgICAgPGRpdiBrZXk9e2MudGl0bGV9IGNsYXNzTmFtZT0iYm9yZGVyIGJvcmRlci1bIzJiMjExYV0vNTAgcC00Ij4KICAgICAgICAgICAgICAgIDxoMyBjbGFzc05hbWU9ImhlYWRsaW5lIHRleHQtWzE5cHhdIGxlYWRpbmctdGlnaHQgZm9udC1zZW1pYm9sZCB1cHBlcmNhc2UiPgogICAgICAgICAgICAgICAgICB7Yy50aXRsZX0KICAgICAgICAgICAgICAgIDwvaDM+CiAgICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9Im10LTIgdGV4dC1bMTRweF0gbGVhZGluZy1zbnVnIHRleHQtWyM1NzRhM2ZdIj4KICAgICAgICAgICAgICAgICAge2MudGV4dH0KICAgICAgICAgICAgICAgIDwvcD4KICAgICAgICAgICAgICAgIDxhCiAgICAgICAgICAgICAgICAgIGhyZWY9IiNnaW9ybmFsZSIKICAgICAgICAgICAgICAgICAgb25DbGljaz17KCkgPT4gewogICAgICAgICAgICAgICAgICAgIGNvbnN0IGVsID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoImdpb3JuYWxlIik7CiAgICAgICAgICAgICAgICAgICAgZWw/LnNjcm9sbEludG9WaWV3KHsgYmVoYXZpb3I6ICJzbW9vdGgiIH0pOwogICAgICAgICAgICAgICAgICB9fQogICAgICAgICAgICAgICAgICBjbGFzc05hbWU9Im10LTMgaW5saW5lLWJsb2NrIHRleHQtWzExcHhdIGZvbnQtc2VtaWJvbGQgdHJhY2tpbmctWzAuMmVtXSB1cHBlcmNhc2UgdW5kZXJsaW5lIHVuZGVybGluZS1vZmZzZXQtNCBob3ZlcjpvcGFjaXR5LTYwIgogICAgICAgICAgICAgICAgPgogICAgICAgICAgICAgICAgICB7Yy5jdGF9CiAgICAgICAgICAgICAgICA8L2E+CiAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICkpfQogICAgICAgICAgPC9kaXY+CiAgICAgICAgICA8cCBjbGFzc05hbWU9Im10LTUgdGV4dC1jZW50ZXIgdGV4dC1bMTNweF0gdGV4dC1bIzU3NGEzZl0gaXRhbGljIj4KICAgICAgICAgICAgQXNzb2NpYXppb25lIHNlbnphIHNjb3BvIGRpIGx1Y3JvIMK3IGNlcmNhbWFpb3JlQGdtYWlsLmNvbSDCt3siICJ9CiAgICAgICAgICAgIHthcnRpY2xlcy5sZW5ndGh9IGFydGljb2xpIMK3IHt0b3RhbFZpZXdzLnRvTG9jYWxlU3RyaW5nKCJpdC1JVCIpfXsiICJ9CiAgICAgICAgICAgIGxldHR1cmUKICAgICAgICAgIDwvcD4KICAgICAgICA8L2Rpdj4KICAgICAgPC9zZWN0aW9uPgoKICAgICAgey8qIEZvb3RlciAqL30KICAgICAgPGZvb3RlciBjbGFzc05hbWU9InJlbGF0aXZlIHotMTAgYm9yZGVyLXQgYm9yZGVyLVsjMmIyMTFhXSBiZy1bI2YyZWFkNl0gcHgtNCBweS02IHRleHQtY2VudGVyIj4KICAgICAgICA8cCBjbGFzc05hbWU9Im1hc3RoZWFkIHRleHQtWzIycHhdIHRleHQtWyMyYjIxMWFdIj5WZXJzaWxpYSBXYXR0PC9wPgogICAgICAgIDxwIGNsYXNzTmFtZT0ibXQtMiB0ZXh0LVsxMnB4XSB0cmFja2luZy1bMC4xNGVtXSB1cHBlcmNhc2UgdGV4dC1bIzU3NGEzZl0iPgogICAgICAgICAgQ29tdW5pdMOgIEVjb2xvZ2ljYSBkaSBDYW1haW9yZSDCtyB7Zm9ybWF0RGF0ZVNob3J0KGVkaXRpb25EYXRlKX0KICAgICAgICA8L3A+CiAgICAgICAgPHAgY2xhc3NOYW1lPSJtdC0xIHRleHQtWzEycHhdIHRleHQtWyM1NzRhM2ZdIGl0YWxpYyI+CiAgICAgICAgICBQcnVkaWNpLCBjb25kaXZpZGksIHJpc3Bhcm1pYS4gTmVzc3VuYSBwcm9tZXNzYSBkaSBndWFkYWdubzogZW5lcmdpYQogICAgICAgICAgY29uZGl2aXNhLCBtaXN1cmF0YSBlIHJlbmRpY29udGF0YS4KICAgICAgICA8L3A+CiAgICAgICAgPHAgY2xhc3NOYW1lPSJtdC0yIHRleHQtWzExcHhdIGZvbnQtc2VtaWJvbGQgdHJhY2tpbmctWzAuMmVtXSB1cHBlcmNhc2UgdGV4dC1bIzU2NmIzZl0iPgogICAgICAgICAgdmVyc2lvbmUgNgogICAgICAgIDwvcD4KICAgICAgPC9mb290ZXI+CgogICAgICB7LyogU2VhcmNoIHJlc3VsdHMgKi99CiAgICAgIHtyZXN1bHRzICE9PSBudWxsICYmICgKICAgICAgICA8ZGl2CiAgICAgICAgICBjbGFzc05hbWU9ImZpeGVkIGluc2V0LTAgei1bOTBdIGZsZXggaXRlbXMtc3RhcnQganVzdGlmeS1jZW50ZXIgYmctWyMyYjIxMWFdLzc1IHAtNCBwdC0xNiBiYWNrZHJvcC1ibHVyLXNtIgogICAgICAgICAgb25DbGljaz17KCkgPT4gc2V0UmVzdWx0cyhudWxsKX0KICAgICAgICA+CiAgICAgICAgICA8ZGl2CiAgICAgICAgICAgIGNsYXNzTmFtZT0iYW5pbWF0ZS1tb2RhbC1pbiBwYXBlci10ZXh0dXJlIG1heC1oLVs3MHZoXSB3LWZ1bGwgbWF4LXcteGwgb3ZlcmZsb3cteS1hdXRvIHNoYWRvdy0yeGwiCiAgICAgICAgICAgIG9uQ2xpY2s9eyhlKSA9PiBlLnN0b3BQcm9wYWdhdGlvbigpfQogICAgICAgICAgPgogICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ic3RpY2t5IHRvcC0wIGZsZXggaXRlbXMtY2VudGVyIGp1c3RpZnktYmV0d2VlbiBib3JkZXItYiBib3JkZXItWyMyYjIxMWFdLzMwIGJnLVsjZmFmNWU4XSBweC01IHB5LTMiPgogICAgICAgICAgICAgIDxoMyBjbGFzc05hbWU9ImhlYWRsaW5lIHRleHQteGwgZm9udC1zZW1pYm9sZCI+CiAgICAgICAgICAgICAgICBSaXN1bHRhdGkgcGVyIMKre3F1ZXJ5fcK7CiAgICAgICAgICAgICAgPC9oMz4KICAgICAgICAgICAgICA8YnV0dG9uCiAgICAgICAgICAgICAgICBvbkNsaWNrPXsoKSA9PiBzZXRSZXN1bHRzKG51bGwpfQogICAgICAgICAgICAgICAgY2xhc3NOYW1lPSJib3JkZXIgYm9yZGVyLVsjMmIyMTFhXSBweC0yIHB5LTAuNSB0ZXh0LXNtIgogICAgICAgICAgICAgICAgYXJpYS1sYWJlbD0iQ2hpdWRpIHJpY2VyY2EiCiAgICAgICAgICAgICAgPgogICAgICAgICAgICAgICAgw5cKICAgICAgICAgICAgICA8L2J1dHRvbj4KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJweC01IHB5LTQiPgogICAgICAgICAgICAgIHtzZWFyY2hpbmcgPyAoCiAgICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9InRleHQtc20gdGV4dC1bIzU3NGEzZl0gaXRhbGljIj5SaWNlcmNhIGluIGNvcnNvLi4uPC9wPgogICAgICAgICAgICAgICkgOiByZXN1bHRzLmxlbmd0aCA9PT0gMCA/ICgKICAgICAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0idGV4dC1zbSB0ZXh0LVsjNTc0YTNmXSBpdGFsaWMiPgogICAgICAgICAgICAgICAgICBOZXNzdW4gYXJ0aWNvbG8gdHJvdmF0by4gUHJvdmEgY29uIHVuJmFwb3M7YWx0cmEgcGFyb2xhLgogICAgICAgICAgICAgICAgPC9wPgogICAgICAgICAgICAgICkgOiAoCiAgICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ic3BhY2UteS0zIj4KICAgICAgICAgICAgICAgICAge3Jlc3VsdHMubWFwKChhKSA9PiAoCiAgICAgICAgICAgICAgICAgICAgPGJ1dHRvbgogICAgICAgICAgICAgICAgICAgICAga2V5PXthLmlkfQogICAgICAgICAgICAgICAgICAgICAgb25DbGljaz17KCkgPT4gewogICAgICAgICAgICAgICAgICAgICAgICBzZXRSZXN1bHRzKG51bGwpOwogICAgICAgICAgICAgICAgICAgICAgICBvcGVuQXJ0aWNsZUhhbmRsZXIoYSk7CiAgICAgICAgICAgICAgICAgICAgICB9fQogICAgICAgICAgICAgICAgICAgICAgY2xhc3NOYW1lPSJncm91cCBibG9jayB3LWZ1bGwgYm9yZGVyLWIgYm9yZGVyLVsjMmIyMTFhXS8xNSBwYi0zIHRleHQtbGVmdCIKICAgICAgICAgICAgICAgICAgICA+CiAgICAgICAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImV5ZWJyb3cgdGV4dC1bOXB4XSB0ZXh0LVsjNTc0YTNmXSI+CiAgICAgICAgICAgICAgICAgICAgICAgIHthLmNhdGVnb3J5fSDCtyBQYWcuIHthLnBhZ2VOdW1iZXJ9CiAgICAgICAgICAgICAgICAgICAgICA8L3NwYW4+CiAgICAgICAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImhlYWRsaW5lIGJsb2NrIHRleHQtbGcgbGVhZGluZy10aWdodCBmb250LXNlbWlib2xkIGdyb3VwLWhvdmVyOnVuZGVybGluZSI+CiAgICAgICAgICAgICAgICAgICAgICAgIHthLnRpdGxlfQogICAgICAgICAgICAgICAgICAgICAgPC9zcGFuPgogICAgICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJtdC0wLjUgYmxvY2sgdGV4dC1bMTNweF0gdGV4dC1bIzU3NGEzZl0iPgogICAgICAgICAgICAgICAgICAgICAgICB7YS5zdWJ0aXRsZX0KICAgICAgICAgICAgICAgICAgICAgIDwvc3Bhbj4KICAgICAgICAgICAgICAgICAgICA8L2J1dHRvbj4KICAgICAgICAgICAgICAgICAgKSl9CiAgICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgICApfQogICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgIDwvZGl2PgogICAgICAgIDwvZGl2PgogICAgICApfQoKICAgICAge29wZW5BcnRpY2xlICYmICgKICAgICAgICA8QXJ0aWNsZU1vZGFsCiAgICAgICAgICBhcnRpY2xlPXtvcGVuQXJ0aWNsZX0KICAgICAgICAgIGJvb2ttYXJrZWQ9e2Jvb2ttYXJrcy5pbmNsdWRlcyhvcGVuQXJ0aWNsZS5pZCl9CiAgICAgICAgICBvblRvZ2dsZUJvb2ttYXJrPXt0b2dnbGVCb29rbWFya30KICAgICAgICAgIG9uQ2xvc2U9eygpID0+IHNldE9wZW5BcnRpY2xlKG51bGwpfQogICAgICAgIC8+CiAgICAgICl9CgogICAgICB7YXV0aFRhYiAmJiAoCiAgICAgICAgPEF1dGhNb2RhbAogICAgICAgICAgaW5pdGlhbFRhYj17YXV0aFRhYn0KICAgICAgICAgIG1lbWJlcj17bWVtYmVyfQogICAgICAgICAgb25BdXRoZW50aWNhdGVkPXsobSkgPT4gc2V0TWVtYmVyKG0pfQogICAgICAgICAgb25Mb2dvdXQ9eygpID0+IHNldE1lbWJlcihudWxsKX0KICAgICAgICAgIG9uQ2xvc2U9eygpID0+IHNldEF1dGhUYWIobnVsbCl9CiAgICAgICAgLz4KICAgICAgKX0KCiAgICAgIHtjaGllZGlQYXNzd29yZCAmJiAoCiAgICAgICAgPFJlZGF6aW9uZUxvZ2luCiAgICAgICAgICBvbkF1dGVudGljYXRvPXsoKSA9PiB7CiAgICAgICAgICAgIHNldENoaWVkaVBhc3N3b3JkKGZhbHNlKTsKICAgICAgICAgICAgc2V0U2hvd0FkbWluKHRydWUpOwogICAgICAgICAgfX0KICAgICAgICAgIG9uQ2xvc2U9eygpID0+IHNldENoaWVkaVBhc3N3b3JkKGZhbHNlKX0KICAgICAgICAvPgogICAgICApfQoKICAgICAge3Nob3dBZG1pbiAmJiAoCiAgICAgICAgPEFkbWluUGFuZWwKICAgICAgICAgIGFydGljbGVzPXthbGxBcnRpY2xlc30KICAgICAgICAgIGluaXRpYWxFZGl0SWQ9e2VkaXRJZH0KICAgICAgICAgIG9uQ2xvc2U9eygpID0+IHNldFNob3dBZG1pbihmYWxzZSl9CiAgICAgICAgICBvbkNoYW5nZWQ9e2xvYWRBcnRpY2xlc30KICAgICAgICAvPgogICAgICApfQogICAgPC9kaXY+CiAgKTsKfQoKZnVuY3Rpb24gQm9va21hcmtzVmlldyh7CiAgYXJ0aWNsZXMsCiAgb25PcGVuLAogIG9uQmFjaywKICBvblJlbW92ZSwKfTogewogIGFydGljbGVzOiBBcnRpY2xlW107CiAgb25PcGVuOiAoYTogQXJ0aWNsZSkgPT4gdm9pZDsKICBvbkJhY2s6ICgpID0+IHZvaWQ7CiAgb25SZW1vdmU6IChpZDogbnVtYmVyKSA9PiB2b2lkOwp9KSB7CiAgcmV0dXJuICgKICAgIDxkaXYgY2xhc3NOYW1lPSJhbmltYXRlLWZhZGUtdXAgbXgtYXV0byBtYXgtdy0zeGwiPgogICAgICA8ZGl2IGNsYXNzTmFtZT0iZmxleCBpdGVtcy1jZW50ZXIganVzdGlmeS1iZXR3ZWVuIj4KICAgICAgICA8aDIgY2xhc3NOYW1lPSJoZWFkbGluZSB0ZXh0LTN4bCBmb250LXNlbWlib2xkIj5JIHR1b2kgc2VnbmFsaWJyaTwvaDI+CiAgICAgICAgPGJ1dHRvbgogICAgICAgICAgb25DbGljaz17b25CYWNrfQogICAgICAgICAgY2xhc3NOYW1lPSJib3JkZXIgYm9yZGVyLVsjMmIyMTFhXS81MCBweC00IHB5LTEuNSB0ZXh0LVsxMHB4XSBmb250LXNlbWlib2xkIHRyYWNraW5nLVswLjE4ZW1dIHVwcGVyY2FzZSB0cmFuc2l0aW9uLWNvbG9ycyBob3Zlcjpib3JkZXItWyMyYjIxMWFdIgogICAgICAgID4KICAgICAgICAgIOKGkCBUb3JuYSBhbCBnYXp6ZXR0aW5vCiAgICAgICAgPC9idXR0b24+CiAgICAgIDwvZGl2PgogICAgICB7YXJ0aWNsZXMubGVuZ3RoID09PSAwID8gKAogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJwYXBlci10ZXh0dXJlIG10LTUgcC04IHRleHQtY2VudGVyIHNoYWRvdy14bCI+CiAgICAgICAgICA8cCBjbGFzc05hbWU9ImhlYWRsaW5lIHRleHQteGwgZm9udC1zZW1pYm9sZCBpdGFsaWMiPgogICAgICAgICAgICBOZXNzdW4gc2VnbmFsaWJybyBhbmNvcmEKICAgICAgICAgIDwvcD4KICAgICAgICAgIDxwIGNsYXNzTmFtZT0ibXQtMiB0ZXh0LXNtIHRleHQtWyM1NzRhM2ZdIj4KICAgICAgICAgICAgQXByaSB1biBhcnRpY29sbyBlIHRvY2NhIMKrU2VnbmFsaWJyb8K7IHBlciBzYWx2YXJsbyBxdWkuCiAgICAgICAgICA8L3A+CiAgICAgICAgPC9kaXY+CiAgICAgICkgOiAoCiAgICAgICAgPGRpdiBjbGFzc05hbWU9Im10LTUgc3BhY2UteS0zIj4KICAgICAgICAgIHthcnRpY2xlcy5tYXAoKGEpID0+ICgKICAgICAgICAgICAgPGRpdgogICAgICAgICAgICAgIGtleT17YS5pZH0KICAgICAgICAgICAgICBjbGFzc05hbWU9InBhcGVyLXRleHR1cmUgZ3JvdXAgZmxleCBpdGVtcy1zdGFydCBnYXAtNCBwLTQgc2hhZG93LXhsIgogICAgICAgICAgICA+CiAgICAgICAgICAgICAge2EuaW1hZ2VVcmwgJiYgKAogICAgICAgICAgICAgICAgPGltZwogICAgICAgICAgICAgICAgICBzcmM9e2EuaW1hZ2VVcmx9CiAgICAgICAgICAgICAgICAgIGFsdD17YS50aXRsZX0KICAgICAgICAgICAgICAgICAgY2xhc3NOYW1lPSJucC1waG90byBoaWRkZW4gaC0yMCB3LTI4IHNocmluay0wIG9iamVjdC1jb3ZlciBzbTpibG9jayIKICAgICAgICAgICAgICAgIC8+CiAgICAgICAgICAgICAgKX0KICAgICAgICAgICAgICA8YnV0dG9uIG9uQ2xpY2s9eygpID0+IG9uT3BlbihhKX0gY2xhc3NOYW1lPSJmbGV4LTEgdGV4dC1sZWZ0Ij4KICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0iZXllYnJvdyB0ZXh0LVs5cHhdIHRleHQtWyM1NzRhM2ZdIj4KICAgICAgICAgICAgICAgICAge2EuY2F0ZWdvcnl9IMK3IFBhZy4ge2EucGFnZU51bWJlcn0KICAgICAgICAgICAgICAgIDwvc3Bhbj4KICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0iaGVhZGxpbmUgYmxvY2sgdGV4dC14bCBsZWFkaW5nLXRpZ2h0IGZvbnQtc2VtaWJvbGQgZ3JvdXAtaG92ZXI6dW5kZXJsaW5lIj4KICAgICAgICAgICAgICAgICAge2EudGl0bGV9CiAgICAgICAgICAgICAgICA8L3NwYW4+CiAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9Im10LTEgYmxvY2sgdGV4dC1bMTNweF0gdGV4dC1bIzU3NGEzZl0iPgogICAgICAgICAgICAgICAgICB7YS5zdWJ0aXRsZX0KICAgICAgICAgICAgICAgIDwvc3Bhbj4KICAgICAgICAgICAgICA8L2J1dHRvbj4KICAgICAgICAgICAgICA8YnV0dG9uCiAgICAgICAgICAgICAgICBvbkNsaWNrPXsoKSA9PiBvblJlbW92ZShhLmlkKX0KICAgICAgICAgICAgICAgIGNsYXNzTmFtZT0ic2hyaW5rLTAgdGV4dC14cyB0ZXh0LVsjNTc0YTNmXSB0cmFuc2l0aW9uLWNvbG9ycyBob3Zlcjp0ZXh0LVsjMmIyMTFhXSIKICAgICAgICAgICAgICAgIGFyaWEtbGFiZWw9IlJpbXVvdmkgc2VnbmFsaWJybyIKICAgICAgICAgICAgICA+CiAgICAgICAgICAgICAgICDinJUKICAgICAgICAgICAgICA8L2J1dHRvbj4KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICApKX0KICAgICAgICA8L2Rpdj4KICAgICAgKX0KICAgIDwvZGl2PgogICk7Cn0K
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import type { Article } from "@/lib/types";
+import { formatDateIt, formatDateShort, issueNumber } from "@/lib/types";
+import Book from "@/components/Book";
+import Ticker from "@/components/Ticker";
+import ArticleModal from "@/components/ArticleModal";
+import AdminPanel from "@/components/AdminPanel";
+import AuthModal from "@/components/AuthModal";
+import RedazioneLogin from "@/components/RedazioneLogin";
+import type { SessionMember } from "@/lib/auth";
+
+const BOOKMARK_KEY = "versiliawatt-bookmarks";
+
+export default function Home() {
+  const [allArticles, setAllArticles] = useState<Article[]>([]);
+  const [member, setMember] = useState<SessionMember | null>(null);
+  const [authTab, setAuthTab] = useState<"signup" | "login" | null>(null);
+  const [editId, setEditId] = useState<number | null>(null);
+  const [chiediPassword, setChiediPassword] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [openArticle, setOpenArticle] = useState<Article | null>(null);
+  const [showAdmin, setShowAdmin] = useState(false);
+  const [bookmarks, setBookmarks] = useState<number[]>([]);
+  const [showBookmarks, setShowBookmarks] = useState(false);
+  const [query, setQuery] = useState("");
+  const [results, setResults] = useState<Article[] | null>(null);
+  const [searching, setSearching] = useState(false);
+
+  const editionDate = useMemo(() => new Date(), []);
+  const editionNumber = useMemo(() => issueNumber(editionDate), [editionDate]);
+
+  const loadArticles = useCallback(async () => {
+    try {
+      const res = await fetch("/api/articles?all=1");
+      if (res.ok) setAllArticles(await res.json());
+    } catch {
+      /* ignore */
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    // ?edit=12 apre direttamente quell'articolo nella redazione.
+    const richiesto = Number(new URLSearchParams(window.location.search).get("edit"));
+    if (Number.isInteger(richiesto) && richiesto > 0) {
+      setEditId(richiesto);
+      setShowAdmin(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadArticles();
+    fetch("/api/auth/me")
+      .then((r) => (r.ok ? r.json() : { member: null }))
+      .then((d) => setMember(d.member ?? null))
+      .catch(() => setMember(null));
+  }, [loadArticles]);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(BOOKMARK_KEY);
+      if (raw) setBookmarks(JSON.parse(raw));
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  const toggleBookmark = useCallback((id: number) => {
+    setBookmarks((prev) => {
+      const next = prev.includes(id)
+        ? prev.filter((b) => b !== id)
+        : [...prev, id];
+      try {
+        localStorage.setItem(BOOKMARK_KEY, JSON.stringify(next));
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+  }, []);
+
+  const openArticleHandler = useCallback(async (a: Article) => {
+    setOpenArticle(a);
+    try {
+      const res = await fetch(`/api/articles/${a.id}`);
+      if (res.ok) {
+        const updated = await res.json();
+        setOpenArticle(updated);
+        setAllArticles((prev) =>
+          prev.map((x) => (x.id === updated.id ? updated : x))
+        );
+      }
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  const doSearch = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = query.trim();
+    if (!q) {
+      setResults(null);
+      return;
+    }
+    setSearching(true);
+    try {
+      const res = await fetch(`/api/articles?q=${encodeURIComponent(q)}`);
+      if (res.ok) setResults(await res.json());
+    } catch {
+      /* ignore */
+    } finally {
+      setSearching(false);
+    }
+  };
+
+  const articles = useMemo(
+    () => allArticles.filter((a) => a.status !== "draft"),
+    [allArticles]
+  );
+
+  const bookmarkedArticles = useMemo(
+    () => articles.filter((a) => bookmarks.includes(a.id)),
+    [articles, bookmarks]
+  );
+
+  const totalViews = useMemo(
+    () => articles.reduce((s, a) => s + (a.views ?? 0), 0),
+    [articles]
+  );
+
+  return (
+    <div className="min-h-screen bg-[#e6ddc6]">
+      <div
+        className="pointer-events-none fixed inset-0 opacity-50"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse at 50% 0%, rgba(250,245,232,0.9), transparent 65%), repeating-linear-gradient(90deg, rgba(43,33,26,0.02) 0 1px, transparent 1px 90px)",
+        }}
+      />
+
+      {/* Top bar */}
+      <div className="relative z-20 border-b border-[#2b211a] bg-[#f2ead6]">
+        <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-2 px-4 py-2">
+          <div className="flex items-baseline gap-3">
+            <span className="masthead text-[15px] tracking-[0.16em] text-[#2b211a]">
+              Versilia Watt
+            </span>
+            <span className="hidden text-[10px] tracking-[0.2em] uppercase text-[#574a3f] sm:inline">
+              {formatDateIt(editionDate)} · N. {editionNumber}
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <form onSubmit={doSearch} className="relative">
+              <input
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  if (!e.target.value.trim()) setResults(null);
+                }}
+                placeholder="Cerca nel gazzettino..."
+                className="w-40 border border-[#2b211a]/40 bg-transparent py-1 pr-7 pl-2 text-[11px] tracking-wider outline-none placeholder:text-[#574a3f]/60 focus:border-[#2b211a] sm:w-52"
+              />
+              <button
+                type="submit"
+                className="absolute top-1/2 right-2 -translate-y-1/2 text-[#574a3f] hover:text-[#2b211a]"
+                aria-label="Cerca"
+              >
+                ⌕
+              </button>
+            </form>
+            <button
+              onClick={() => setShowBookmarks((v) => !v)}
+              className={`border px-2.5 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors ${
+                showBookmarks
+                  ? "border-[#2b211a] bg-[#2b211a] text-[#faf5e8]"
+                  : "border-[#2b211a]/40 text-[#2b211a] hover:border-[#2b211a]"
+              }`}
+            >
+              ★ {bookmarks.length}
+            </button>
+            {member ? (
+              <button
+                onClick={() => setAuthTab("signup")}
+                className="max-w-[130px] truncate border border-[#566b3f] bg-[#566b3f] px-2.5 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#faf5e8]"
+                title={member.email}
+              >
+                {member.name.split(" ")[0]}
+              </button>
+            ) : (
+              <>
+                <button
+                  onClick={() => setAuthTab("login")}
+                  className="border border-[#2b211a]/40 px-2.5 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#2b211a] transition-colors hover:border-[#2b211a]"
+                >
+                  Accedi
+                </button>
+                <Link
+                  href="/iscriviti"
+                  className="border border-[#566b3f] bg-[#566b3f] px-2.5 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#faf5e8] transition-colors hover:bg-[#3d4d2c]"
+                >
+                  Iscriviti
+                </Link>
+              </>
+            )}
+            <Link
+              href="/carica"
+              className="border border-[#2b211a]/40 px-2.5 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#2b211a] transition-colors hover:border-[#2b211a]"
+            >
+              ⇧ Carica
+            </Link>
+            <button
+              onClick={() => setChiediPassword(true)}
+              className="border border-[#2b211a]/40 px-2.5 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#2b211a] transition-colors hover:border-[#2b211a]"
+            >
+              ✎ Redazione
+            </button>
+          </div>
+        </div>
+        <Ticker />
+      </div>
+
+      {/* Masthead */}
+      <header className="relative z-10 px-4 pt-7 pb-3 text-center">
+        <h1 className="masthead text-[clamp(38px,8.2vw,86px)] text-[#2b211a]">
+          Versilia Watt
+        </h1>
+        <p className="mt-3 text-[clamp(15px,2vw,22px)] leading-tight text-[#2b211a]">
+          Il gazzettino della transizione energetica del Comune di Camaiore
+        </p>
+        <div className="mx-auto mt-4 max-w-[1240px] px-2">
+          <div className="rule-double" />
+          <div className="flex items-center justify-between px-[4%] py-2">
+            {["Prudici", "Condividi", "Risparmia"].map((t, i) => (
+              <span key={t} className="flex items-center gap-3">
+                {i > 0 && <span className="text-[10px]">●</span>}
+                <span className="eyebrow text-[clamp(9px,1.2vw,13px)] text-[#2b211a]">
+                  {t}
+                </span>
+              </span>
+            ))}
+          </div>
+          <div className="h-px bg-[#2b211a]" />
+        </div>
+      </header>
+
+      {/* Main */}
+      <main id="giornale" className="relative z-10 px-2 pt-4 pb-8 sm:px-4">
+        {loading ? (
+          <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3">
+            <div className="masthead animate-pulse text-4xl text-[#2b211a]">
+              Versilia Watt
+            </div>
+            <p className="text-sm text-[#574a3f] italic">
+              La redazione sta preparando il bollettino...
+            </p>
+          </div>
+        ) : showBookmarks ? (
+          <BookmarksView
+            articles={bookmarkedArticles}
+            onOpen={openArticleHandler}
+            onBack={() => setShowBookmarks(false)}
+            onRemove={toggleBookmark}
+          />
+        ) : (
+          <Book
+            articles={articles}
+            editionDate={editionDate}
+            editionNumber={editionNumber}
+            onOpenArticle={openArticleHandler}
+            onSignup={() => setAuthTab("signup")}
+            onLogin={() => setAuthTab("login")}
+            memberName={member?.name ?? null}
+          />
+        )}
+
+        {!showBookmarks && (
+          <p className="mt-6 text-center text-[10px] tracking-[0.22em] uppercase text-[#574a3f]">
+            Usa le frecce ← → · scorri con il dito · tocca i bordi delle pagine
+          </p>
+        )}
+      </main>
+
+      {/* Dal Comune di Camaiore */}
+      <section className="relative z-10 px-4 pb-2">
+        <div className="mx-auto max-w-[1180px]">
+          <div className="border-2 border-[#2b211a] bg-[#f2ead6] p-4 sm:p-5">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+              <img
+                src="/images/cer-camaiore-logo.jpg"
+                alt="Logo della CER Camaiore"
+                className="h-24 w-24 shrink-0 border border-[#2b211a]/25 object-cover"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="eyebrow text-[9px] text-[#566b3f]">
+                  Dal Comune di Camaiore · 7 novembre 2025
+                </p>
+                <h2 className="headline mt-1 text-[22px] leading-tight font-semibold">
+                  Nasce ufficialmente la Comunità Energetica Rinnovabile di Camaiore
+                </h2>
+                <p className="mt-1 text-[14px] leading-snug text-[#3a2f27]">
+                  Sottoscritto l&apos;atto dai soci fondatori. Restano aperte le adesioni
+                  gratuite: già oltre 50 domande protocollate.
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-col gap-2 self-start sm:self-auto">
+                <Link
+                  href="/nasce-la-cer"
+                  className="border border-[#2b211a] bg-[#2b211a] px-4 py-2.5 text-center text-[10px] font-semibold tracking-[0.18em] uppercase text-[#faf5e8] transition-colors hover:bg-[#566b3f]"
+                >
+                  Leggi il comunicato
+                </Link>
+                <Link
+                  href="/fotovoltaico"
+                  className="border border-[#2b211a]/50 px-4 py-2.5 text-center text-[10px] font-semibold tracking-[0.18em] uppercase text-[#2b211a] transition-colors hover:border-[#2b211a]"
+                >
+                  Guida al fotovoltaico
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Entra con noi */}
+      <section className="relative z-10 px-4 pb-10">
+        <div className="mx-auto max-w-[1180px]">
+          <div className="rule-double mb-6" />
+          <div className="grid gap-5 sm:grid-cols-3">
+            {[
+              {
+                title: "Hai un impianto fotovoltaico?",
+                text: "Se produci più di quanto consumi, le eccedenze possono diventare energia condivisa per la comunità.",
+                cta: "Entra con noi",
+                page: 10,
+              },
+              {
+                title: "Vuoi energia pulita a costi ridotti?",
+                text: "Anche senza impianto puoi aderire come consumatore e ricevere la quota di incentivi prevista dal regolamento.",
+                cta: "Scopri come",
+                page: 2,
+              },
+              {
+                title: "Sportello energia",
+                text: "Municipio di Camaiore, martedì e giovedì 15–18. Gazebo in piazza il sabato mattina, 9–12.",
+                cta: "Contatti",
+                page: 10,
+              },
+            ].map((c) => (
+              <div key={c.title} className="border border-[#2b211a]/50 p-4">
+                <h3 className="headline text-[19px] leading-tight font-semibold uppercase">
+                  {c.title}
+                </h3>
+                <p className="mt-2 text-[14px] leading-snug text-[#574a3f]">
+                  {c.text}
+                </p>
+                <a
+                  href="#giornale"
+                  onClick={() => {
+                    const el = document.getElementById("giornale");
+                    el?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                  className="mt-3 inline-block text-[11px] font-semibold tracking-[0.2em] uppercase underline underline-offset-4 hover:opacity-60"
+                >
+                  {c.cta}
+                </a>
+              </div>
+            ))}
+          </div>
+          <p className="mt-5 text-center text-[13px] text-[#574a3f] italic">
+            Associazione senza scopo di lucro · cercamaiore@gmail.com ·{" "}
+            {articles.length} articoli · {totalViews.toLocaleString("it-IT")}{" "}
+            letture
+          </p>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="relative z-10 border-t border-[#2b211a] bg-[#f2ead6] px-4 py-6 text-center">
+        <p className="masthead text-[22px] text-[#2b211a]">Versilia Watt</p>
+        <p className="mt-2 text-[12px] tracking-[0.14em] uppercase text-[#574a3f]">
+          Comunità Ecologica di Camaiore · {formatDateShort(editionDate)}
+        </p>
+        <p className="mt-1 text-[12px] text-[#574a3f] italic">
+          Prudici, condividi, risparmia. Nessuna promessa di guadagno: energia
+          condivisa, misurata e rendicontata.
+        </p>
+        <p className="mt-2 text-[11px] font-semibold tracking-[0.2em] uppercase text-[#566b3f]">
+          versione 6
+        </p>
+      </footer>
+
+      {/* Search results */}
+      {results !== null && (
+        <div
+          className="fixed inset-0 z-[90] flex items-start justify-center bg-[#2b211a]/75 p-4 pt-16 backdrop-blur-sm"
+          onClick={() => setResults(null)}
+        >
+          <div
+            className="animate-modal-in paper-texture max-h-[70vh] w-full max-w-xl overflow-y-auto shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="sticky top-0 flex items-center justify-between border-b border-[#2b211a]/30 bg-[#faf5e8] px-5 py-3">
+              <h3 className="headline text-xl font-semibold">
+                Risultati per «{query}»
+              </h3>
+              <button
+                onClick={() => setResults(null)}
+                className="border border-[#2b211a] px-2 py-0.5 text-sm"
+                aria-label="Chiudi ricerca"
+              >
+                ×
+              </button>
+            </div>
+            <div className="px-5 py-4">
+              {searching ? (
+                <p className="text-sm text-[#574a3f] italic">Ricerca in corso...</p>
+              ) : results.length === 0 ? (
+                <p className="text-sm text-[#574a3f] italic">
+                  Nessun articolo trovato. Prova con un&apos;altra parola.
+                </p>
+              ) : (
+                <div className="space-y-3">
+                  {results.map((a) => (
+                    <button
+                      key={a.id}
+                      onClick={() => {
+                        setResults(null);
+                        openArticleHandler(a);
+                      }}
+                      className="group block w-full border-b border-[#2b211a]/15 pb-3 text-left"
+                    >
+                      <span className="eyebrow text-[9px] text-[#574a3f]">
+                        {a.category} · Pag. {a.pageNumber}
+                      </span>
+                      <span className="headline block text-lg leading-tight font-semibold group-hover:underline">
+                        {a.title}
+                      </span>
+                      <span className="mt-0.5 block text-[13px] text-[#574a3f]">
+                        {a.subtitle}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {openArticle && (
+        <ArticleModal
+          article={openArticle}
+          bookmarked={bookmarks.includes(openArticle.id)}
+          onToggleBookmark={toggleBookmark}
+          onClose={() => setOpenArticle(null)}
+        />
+      )}
+
+      {authTab && (
+        <AuthModal
+          initialTab={authTab}
+          member={member}
+          onAuthenticated={(m) => setMember(m)}
+          onLogout={() => setMember(null)}
+          onClose={() => setAuthTab(null)}
+        />
+      )}
+
+      {chiediPassword && (
+        <RedazioneLogin
+          onAutenticato={() => {
+            setChiediPassword(false);
+            setShowAdmin(true);
+          }}
+          onClose={() => setChiediPassword(false)}
+        />
+      )}
+
+      {showAdmin && (
+        <AdminPanel
+          articles={allArticles}
+          initialEditId={editId}
+          onClose={() => setShowAdmin(false)}
+          onChanged={loadArticles}
+        />
+      )}
+    </div>
+  );
+}
+
+function BookmarksView({
+  articles,
+  onOpen,
+  onBack,
+  onRemove,
+}: {
+  articles: Article[];
+  onOpen: (a: Article) => void;
+  onBack: () => void;
+  onRemove: (id: number) => void;
+}) {
+  return (
+    <div className="animate-fade-up mx-auto max-w-3xl">
+      <div className="flex items-center justify-between">
+        <h2 className="headline text-3xl font-semibold">I tuoi segnalibri</h2>
+        <button
+          onClick={onBack}
+          className="border border-[#2b211a]/50 px-4 py-1.5 text-[10px] font-semibold tracking-[0.18em] uppercase transition-colors hover:border-[#2b211a]"
+        >
+          ← Torna al gazzettino
+        </button>
+      </div>
+      {articles.length === 0 ? (
+        <div className="paper-texture mt-5 p-8 text-center shadow-xl">
+          <p className="headline text-xl font-semibold italic">
+            Nessun segnalibro ancora
+          </p>
+          <p className="mt-2 text-sm text-[#574a3f]">
+            Apri un articolo e tocca «Segnalibro» per salvarlo qui.
+          </p>
+        </div>
+      ) : (
+        <div className="mt-5 space-y-3">
+          {articles.map((a) => (
+            <div
+              key={a.id}
+              className="paper-texture group flex items-start gap-4 p-4 shadow-xl"
+            >
+              {a.imageUrl && (
+                <img
+                  src={a.imageUrl}
+                  alt={a.title}
+                  className="np-photo hidden h-20 w-28 shrink-0 object-cover sm:block"
+                />
+              )}
+              <button onClick={() => onOpen(a)} className="flex-1 text-left">
+                <span className="eyebrow text-[9px] text-[#574a3f]">
+                  {a.category} · Pag. {a.pageNumber}
+                </span>
+                <span className="headline block text-xl leading-tight font-semibold group-hover:underline">
+                  {a.title}
+                </span>
+                <span className="mt-1 block text-[13px] text-[#574a3f]">
+                  {a.subtitle}
+                </span>
+              </button>
+              <button
+                onClick={() => onRemove(a.id)}
+                className="shrink-0 text-xs text-[#574a3f] transition-colors hover:text-[#2b211a]"
+                aria-label="Rimuovi segnalibro"
+              >
+                ✕
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

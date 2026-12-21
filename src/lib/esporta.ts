@@ -1,1 +1,139 @@
-aW1wb3J0IHsgYXNjLCBkZXNjIH0gZnJvbSAiZHJpenpsZS1vcm0iOwppbXBvcnQgeyBkYiB9IGZyb20gIkAvZGIiOwppbXBvcnQgeyBhcnRpY2xlcywgY29tbWVudHMsIG1lbWJlcnMgfSBmcm9tICJAL2RiL3NjaGVtYSI7CgpleHBvcnQgY29uc3QgVEVTVEFUQSA9IHsKICBub21lOiAiVmVyc2lsaWEgV2F0dCIsCiAgc290dG90aXRvbG86ICJJbCBnYXp6ZXR0aW5vIGRlbGxhIHRyYW5zaXppb25lIGVuZXJnZXRpY2EgZGVsIENvbXVuZSBkaSBDYW1haW9yZSIsCiAgYXNzb2NpYXppb25lOiAiQ29tdW5pdMOgIEVjb2xvZ2ljYSBkaSBDYW1haW9yZSIsCiAgZW1haWw6ICJjZXJjYW1haW9yZUBnbWFpbC5jb20iLAp9OwoKZXhwb3J0IGFzeW5jIGZ1bmN0aW9uIHJhY2NvZ2xpRGF0aSgpIHsKICBjb25zdCBbYXJ0aWNvbGksIGNvbW1lbnRpLCBzb2NpXSA9IGF3YWl0IFByb21pc2UuYWxsKFsKICAgIGRiLnNlbGVjdCgpLmZyb20oYXJ0aWNsZXMpLm9yZGVyQnkoYXNjKGFydGljbGVzLnBhZ2VOdW1iZXIpLCBhc2MoYXJ0aWNsZXMuaWQpKSwKICAgIGRiLnNlbGVjdCgpLmZyb20oY29tbWVudHMpLm9yZGVyQnkoZGVzYyhjb21tZW50cy5pZCkpLAogICAgZGIKICAgICAgLnNlbGVjdCh7CiAgICAgICAgaWQ6IG1lbWJlcnMuaWQsCiAgICAgICAgbm9tZTogbWVtYmVycy5uYW1lLAogICAgICAgIGVtYWlsOiBtZW1iZXJzLmVtYWlsLAogICAgICAgIHJ1b2xvOiBtZW1iZXJzLnJvbGUsCiAgICAgICAgaXNjcml0dG9JbDogbWVtYmVycy5jcmVhdGVkQXQsCiAgICAgIH0pCiAgICAgIC5mcm9tKG1lbWJlcnMpCiAgICAgIC5vcmRlckJ5KGFzYyhtZW1iZXJzLmlkKSksCiAgXSk7CgogIHJldHVybiB7CiAgICB0ZXN0YXRhOiBURVNUQVRBLAogICAgZXNwb3J0YXRvSWw6IG5ldyBEYXRlKCkudG9JU09TdHJpbmcoKSwKICAgIHN0YXRpc3RpY2hlOiB7CiAgICAgIGFydGljb2xpOiBhcnRpY29saS5sZW5ndGgsCiAgICAgIGFydGljb2xpUHViYmxpY2F0aTogYXJ0aWNvbGkuZmlsdGVyKChhKSA9PiBhLnN0YXR1cyAhPT0gImRyYWZ0IikubGVuZ3RoLAogICAgICBib3p6ZTogYXJ0aWNvbGkuZmlsdGVyKChhKSA9PiBhLnN0YXR1cyA9PT0gImRyYWZ0IikubGVuZ3RoLAogICAgICBjb21tZW50aTogY29tbWVudGkubGVuZ3RoLAogICAgICBzb2NpOiBzb2NpLmxlbmd0aCwKICAgICAgbGV0dHVyZTogYXJ0aWNvbGkucmVkdWNlKCh0b3QsIGEpID0+IHRvdCArIChhLnZpZXdzID8/IDApLCAwKSwKICAgIH0sCiAgICBhcnRpY29saSwKICAgIGNvbW1lbnRpLAogICAgc29jaSwKICB9Owp9CgpmdW5jdGlvbiBzcWxTdHJpbmcodmFsdWU6IHVua25vd24pOiBzdHJpbmcgewogIGlmICh2YWx1ZSA9PT0gbnVsbCB8fCB2YWx1ZSA9PT0gdW5kZWZpbmVkKSByZXR1cm4gIk5VTEwiOwogIGlmICh0eXBlb2YgdmFsdWUgPT09ICJudW1iZXIiKSByZXR1cm4gU3RyaW5nKHZhbHVlKTsKICBpZiAodHlwZW9mIHZhbHVlID09PSAiYm9vbGVhbiIpIHJldHVybiB2YWx1ZSA/ICJ0cnVlIiA6ICJmYWxzZSI7CiAgaWYgKHZhbHVlIGluc3RhbmNlb2YgRGF0ZSkgcmV0dXJuIGAnJHt2YWx1ZS50b0lTT1N0cmluZygpfSdgOwogIHJldHVybiBgJyR7U3RyaW5nKHZhbHVlKS5yZXBsYWNlKC8nL2csICInJyIpfSdgOwp9CgpleHBvcnQgYXN5bmMgZnVuY3Rpb24gZ2VuZXJhRHVtcFNxbCgpOiBQcm9taXNlPHN0cmluZz4gewogIGNvbnN0IGRhdGkgPSBhd2FpdCByYWNjb2dsaURhdGkoKTsKICBjb25zdCByaWdoZTogc3RyaW5nW10gPSBbCiAgICAiLS0gVmVyc2lsaWEgV2F0dCDigJQgZXNwb3J0YXppb25lIGRlaSBjb250ZW51dGkiLAogICAgYC0tIEdlbmVyYXRhIGlsICR7bmV3IERhdGUoKS50b0xvY2FsZVN0cmluZygiaXQtSVQiKX1gLAogICAgIi0tIFJpcHJpc3Rpbm86IHBzcWwgXCIkREFUQUJBU0VfVVJMXCIgLWYgcXVlc3RvLWZpbGUuc3FsIiwKICAgICIiLAogICAgIkJFR0lOOyIsCiAgICAiVFJVTkNBVEUgVEFCTEUgY29tbWVudHMsIGFydGljbGVzLCBtZW1iZXJzIFJFU1RBUlQgSURFTlRJVFkgQ0FTQ0FERTsiLAogICAgIiIsCiAgXTsKCiAgZm9yIChjb25zdCBhIG9mIGRhdGkuYXJ0aWNvbGkpIHsKICAgIHJpZ2hlLnB1c2goCiAgICAgIGBJTlNFUlQgSU5UTyBhcnRpY2xlcyAoaWQsIHRpdGxlLCBzdWJ0aXRsZSwgY29udGVudCwgY2F0ZWdvcnksIGF1dGhvciwgaW1hZ2VfdXJsLCBwYWdlX251bWJlciwgaXNfZmVhdHVyZWQsIHN0YXR1cywgdmlld3MsIHB1Ymxpc2hlZF9hdCwgY3JlYXRlZF9hdCkgVkFMVUVTICgke3NxbFN0cmluZygKICAgICAgICBhLmlkCiAgICAgICl9LCAke3NxbFN0cmluZyhhLnRpdGxlKX0sICR7c3FsU3RyaW5nKGEuc3VidGl0bGUpfSwgJHtzcWxTdHJpbmcoYS5jb250ZW50KX0sICR7c3FsU3RyaW5nKAogICAgICAgIGEuY2F0ZWdvcnkKICAgICAgKX0sICR7c3FsU3RyaW5nKGEuYXV0aG9yKX0sICR7c3FsU3RyaW5nKGEuaW1hZ2VVcmwpfSwgJHtzcWxTdHJpbmcoCiAgICAgICAgYS5wYWdlTnVtYmVyCiAgICAgICl9LCAke3NxbFN0cmluZyhhLmlzRmVhdHVyZWQpfSwgJHtzcWxTdHJpbmcoYS5zdGF0dXMpfSwgJHtzcWxTdHJpbmcoCiAgICAgICAgYS52aWV3cwogICAgICApfSwgJHtzcWxTdHJpbmcoYS5wdWJsaXNoZWRBdCl9LCAke3NxbFN0cmluZyhhLmNyZWF0ZWRBdCl9KTtgCiAgICApOwogIH0KCiAgcmlnaGUucHVzaCgiIik7CiAgZm9yIChjb25zdCBjIG9mIGRhdGkuY29tbWVudGkpIHsKICAgIHJpZ2hlLnB1c2goCiAgICAgIGBJTlNFUlQgSU5UTyBjb21tZW50cyAoaWQsIGFydGljbGVfaWQsIGF1dGhvcl9uYW1lLCBjb250ZW50LCBjcmVhdGVkX2F0KSBWQUxVRVMgKCR7c3FsU3RyaW5nKAogICAgICAgIGMuaWQKICAgICAgKX0sICR7c3FsU3RyaW5nKGMuYXJ0aWNsZUlkKX0sICR7c3FsU3RyaW5nKGMuYXV0aG9yTmFtZSl9LCAke3NxbFN0cmluZygKICAgICAgICBjLmNvbnRlbnQKICAgICAgKX0sICR7c3FsU3RyaW5nKGMuY3JlYXRlZEF0KX0pO2AKICAgICk7CiAgfQoKICByaWdoZS5wdXNoKCIiKTsKICByaWdoZS5wdXNoKCJDT01NSVQ7IiwgIiIpOwogIHJldHVybiByaWdoZS5qb2luKCJcbiIpOwp9CgpleHBvcnQgYXN5bmMgZnVuY3Rpb24gZ2VuZXJhQ3N2KCk6IFByb21pc2U8c3RyaW5nPiB7CiAgY29uc3QgZGF0aSA9IGF3YWl0IHJhY2NvZ2xpRGF0aSgpOwogIGNvbnN0IGludGVzdGF6aW9uaSA9IFsKICAgICJpZCIsCiAgICAicGFnaW5hIiwKICAgICJjYXRlZ29yaWEiLAogICAgInRpdG9sbyIsCiAgICAic29tbWFyaW8iLAogICAgImF1dG9yZSIsCiAgICAic3RhdG8iLAogICAgImxldHR1cmUiLAogICAgImltbWFnaW5lIiwKICAgICJ0ZXN0byIsCiAgXTsKICBjb25zdCBlc2MgPSAodmFsdWU6IHVua25vd24pID0+CiAgICBgIiR7U3RyaW5nKHZhbHVlID8/ICIiKQogICAgICAucmVwbGFjZSgvIi9nLCAnIiInKQogICAgICAucmVwbGFjZSgvXHI/XG4vZywgIiAiKX0iYDsKCiAgY29uc3QgcmlnaGUgPSBbaW50ZXN0YXppb25pLmpvaW4oIjsiKV07CiAgZm9yIChjb25zdCBhIG9mIGRhdGkuYXJ0aWNvbGkpIHsKICAgIHJpZ2hlLnB1c2goCiAgICAgIFsKICAgICAgICBhLmlkLAogICAgICAgIGEucGFnZU51bWJlciwKICAgICAgICBhLmNhdGVnb3J5LAogICAgICAgIGEudGl0bGUsCiAgICAgICAgYS5zdWJ0aXRsZSwKICAgICAgICBhLmF1dGhvciwKICAgICAgICBhLnN0YXR1cywKICAgICAgICBhLnZpZXdzLAogICAgICAgIGEuaW1hZ2VVcmwsCiAgICAgICAgYS5jb250ZW50LAogICAgICBdCiAgICAgICAgLm1hcChlc2MpCiAgICAgICAgLmpvaW4oIjsiKQogICAgKTsKICB9CiAgcmV0dXJuICJcdUZFRkYiICsgcmlnaGUuam9pbigiXHJcbiIpOwp9CgpleHBvcnQgZnVuY3Rpb24gbm9tZUZpbGUoZXN0ZW5zaW9uZTogc3RyaW5nKTogc3RyaW5nIHsKICBjb25zdCBvZ2dpID0gbmV3IERhdGUoKS50b0lTT1N0cmluZygpLnNsaWNlKDAsIDEwKTsKICByZXR1cm4gYHZlcnNpbGlhLXdhdHQtJHtvZ2dpfS4ke2VzdGVuc2lvbmV9YDsKfQo=
+import { asc, desc } from "drizzle-orm";
+import { db } from "@/db";
+import { articles, comments, members } from "@/db/schema";
+
+export const TESTATA = {
+  nome: "Versilia Watt",
+  sottotitolo: "Il gazzettino della transizione energetica del Comune di Camaiore",
+  associazione: "Comunità Ecologica di Camaiore",
+  email: "cercamaiore@gmail.com",
+};
+
+export async function raccogliDati() {
+  const [articoli, commenti, soci] = await Promise.all([
+    db.select().from(articles).orderBy(asc(articles.pageNumber), asc(articles.id)),
+    db.select().from(comments).orderBy(desc(comments.id)),
+    db
+      .select({
+        id: members.id,
+        nome: members.name,
+        email: members.email,
+        ruolo: members.role,
+        iscrittoIl: members.createdAt,
+      })
+      .from(members)
+      .orderBy(asc(members.id)),
+  ]);
+
+  return {
+    testata: TESTATA,
+    esportatoIl: new Date().toISOString(),
+    statistiche: {
+      articoli: articoli.length,
+      articoliPubblicati: articoli.filter((a) => a.status !== "draft").length,
+      bozze: articoli.filter((a) => a.status === "draft").length,
+      commenti: commenti.length,
+      soci: soci.length,
+      letture: articoli.reduce((tot, a) => tot + (a.views ?? 0), 0),
+    },
+    articoli,
+    commenti,
+    soci,
+  };
+}
+
+function sqlString(value: unknown): string {
+  if (value === null || value === undefined) return "NULL";
+  if (typeof value === "number") return String(value);
+  if (typeof value === "boolean") return value ? "true" : "false";
+  if (value instanceof Date) return `'${value.toISOString()}'`;
+  return `'${String(value).replace(/'/g, "''")}'`;
+}
+
+export async function generaDumpSql(): Promise<string> {
+  const dati = await raccogliDati();
+  const righe: string[] = [
+    "-- Versilia Watt — esportazione dei contenuti",
+    `-- Generata il ${new Date().toLocaleString("it-IT")}`,
+    "-- Ripristino: psql \"$DATABASE_URL\" -f questo-file.sql",
+    "",
+    "BEGIN;",
+    "TRUNCATE TABLE comments, articles, members RESTART IDENTITY CASCADE;",
+    "",
+  ];
+
+  for (const a of dati.articoli) {
+    righe.push(
+      `INSERT INTO articles (id, title, subtitle, content, category, author, image_url, page_number, is_featured, status, views, published_at, created_at) VALUES (${sqlString(
+        a.id
+      )}, ${sqlString(a.title)}, ${sqlString(a.subtitle)}, ${sqlString(a.content)}, ${sqlString(
+        a.category
+      )}, ${sqlString(a.author)}, ${sqlString(a.imageUrl)}, ${sqlString(
+        a.pageNumber
+      )}, ${sqlString(a.isFeatured)}, ${sqlString(a.status)}, ${sqlString(
+        a.views
+      )}, ${sqlString(a.publishedAt)}, ${sqlString(a.createdAt)});`
+    );
+  }
+
+  righe.push("");
+  for (const c of dati.commenti) {
+    righe.push(
+      `INSERT INTO comments (id, article_id, author_name, content, created_at) VALUES (${sqlString(
+        c.id
+      )}, ${sqlString(c.articleId)}, ${sqlString(c.authorName)}, ${sqlString(
+        c.content
+      )}, ${sqlString(c.createdAt)});`
+    );
+  }
+
+  righe.push("");
+  righe.push("COMMIT;", "");
+  return righe.join("\n");
+}
+
+export async function generaCsv(): Promise<string> {
+  const dati = await raccogliDati();
+  const intestazioni = [
+    "id",
+    "pagina",
+    "categoria",
+    "titolo",
+    "sommario",
+    "autore",
+    "stato",
+    "letture",
+    "immagine",
+    "testo",
+  ];
+  const esc = (value: unknown) =>
+    `"${String(value ?? "")
+      .replace(/"/g, '""')
+      .replace(/\r?\n/g, " ")}"`;
+
+  const righe = [intestazioni.join(";")];
+  for (const a of dati.articoli) {
+    righe.push(
+      [
+        a.id,
+        a.pageNumber,
+        a.category,
+        a.title,
+        a.subtitle,
+        a.author,
+        a.status,
+        a.views,
+        a.imageUrl,
+        a.content,
+      ]
+        .map(esc)
+        .join(";")
+    );
+  }
+  return "\uFEFF" + righe.join("\r\n");
+}
+
+export function nomeFile(estensione: string): string {
+  const oggi = new Date().toISOString().slice(0, 10);
+  return `versilia-watt-${oggi}.${estensione}`;
+}

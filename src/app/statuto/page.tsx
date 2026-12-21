@@ -1,1 +1,169 @@
-aW1wb3J0IHR5cGUgeyBNZXRhZGF0YSB9IGZyb20gIm5leHQiOwppbXBvcnQgTGluayBmcm9tICJuZXh0L2xpbmsiOwoKZXhwb3J0IGNvbnN0IG1ldGFkYXRhOiBNZXRhZGF0YSA9IHsKICB0aXRsZTogIlN0YXR1dG8gwrcgQ0VSIENhbWFpb3JlIiwKICBkZXNjcmlwdGlvbjoKICAgICJTdGF0dXRvIGRlbGxhIENvbXVuaXTDoCBFY29sb2dpY2EgZGkgQ2FtYWlvcmU6IGZpbmFsaXTDoCwgc29jaSwgb3JnYW5pLCBhc3NlbWJsZWEgZSByaXBhcnRpemlvbmUgZGVnbGkgaW5jZW50aXZpLiIsCn07Cgpjb25zdCBBUlRJQ09MSSA9IFsKICB7CiAgICBuOiAiQXJ0LiAxIiwKICAgIHRpdG9sbzogIkNvc3RpdHV6aW9uZSBlIGRlbm9taW5hemlvbmUiLAogICAgdGVzdG86CiAgICAgICLDiCBjb3N0aXR1aXRhIGwnYXNzb2NpYXppb25lIHNlbnphIHNjb3BvIGRpIGx1Y3JvIMKrQ29tdW5pdMOgIEVjb2xvZ2ljYSBkaSBDYW1haW9yZcK7LCBjaGUgb3BlcmEgY29uIGlsIG5vbWUgZGkgVmVyc2lsaWEgV2F0dC4gTCdhc3NvY2lhemlvbmUgaGEgc2VkZSBuZWwgQ29tdW5lIGRpIENhbWFpb3JlIGUgbm9uIGhhIGZpbmkgZGkgbHVjcm8uIiwKICB9LAogIHsKICAgIG46ICJBcnQuIDIiLAogICAgdGl0b2xvOiAiRmluYWxpdMOgIiwKICAgIHRlc3RvOgogICAgICAiTCdhc3NvY2lhemlvbmUgcHJvbXVvdmUgbGEgcHJvZHV6aW9uZSwgbCdhdXRvY29uc3VtbyBlIGxhIGNvbmRpdmlzaW9uZSBkaSBlbmVyZ2lhIHJpbm5vdmFiaWxlIHN1bCB0ZXJyaXRvcmlvIGNvbXVuYWxlLCBsYSByaWR1emlvbmUgZGVpIGNvbnN1bWksIGxhIGxvdHRhIGFsbGEgcG92ZXJ0w6AgZW5lcmdldGljYSBlIGxhIGRpZmZ1c2lvbmUgZGVsbGEgY3VsdHVyYSBkZWxsJ2VuZXJnaWEgY29uZGl2aXNhLCBpbiBwYXJ0aWNvbGFyZSBhdHRyYXZlcnNvIHVuYSBDb211bml0w6AgRW5lcmdldGljYSBSaW5ub3ZhYmlsZSAoQ0VSKS4iLAogIH0sCiAgewogICAgbjogIkFydC4gMyIsCiAgICB0aXRvbG86ICJBdHRpdml0w6AiLAogICAgdGVzdG86CiAgICAgICJQZXIgaWwgcmFnZ2l1bmdpbWVudG8gZGVsbGUgZmluYWxpdMOgIGwnYXNzb2NpYXppb25lOiBnZXN0aXNjZSBsbyBzcG9ydGVsbG8gZW5lcmdpYTsgcmVhbGl6emEgYXR0aXZpdMOgIGRpIGluZm9ybWF6aW9uZSBlIGZvcm1hemlvbmUsIGFuY2hlIG5lbGxlIHNjdW9sZTsgYWNjb21wYWduYSBpIHNvY2kgbmVsbGUgcHJhdGljaGUgZGkgYWRlc2lvbmU7IGNvbGxhYm9yYSBjb24gaWwgQ29tdW5lLCBsZSBpbXByZXNlIGUgbGUgYXNzb2NpYXppb25pIGRlbCB0ZXJyaXRvcmlvOyByZWRpZ2UgZSBwdWJibGljYSBpbCBnYXp6ZXR0aW5vIMKrVmVyc2lsaWEgV2F0dMK7LiIsCiAgfSwKICB7CiAgICBuOiAiQXJ0LiA0IiwKICAgIHRpdG9sbzogIlNvY2kiLAogICAgdGVzdG86CiAgICAgICJQb3Nzb25vIGFkZXJpcmUgcGVyc29uZSBmaXNpY2hlLCBpbXByZXNlLCBlbnRpIGUgYXNzb2NpYXppb25pIGNoZSBhYmJpYW5vIHVuJ3V0ZW56YSBlbGV0dHJpY2EgbmVsbGEgem9uYSBkaSByaWZlcmltZW50byBkZWxsYSBjb211bml0w6AuIEwnYWRlc2lvbmUgw6ggZ3JhdHVpdGEgZWQgw6ggc3Vib3JkaW5hdGEgYWxsJ2FjY2V0dGF6aW9uZSBkZWwgcHJlc2VudGUgc3RhdHV0by4gTGEgcXVvdGEgYXNzb2NpYXRpdmEgYW5udWFsZSDDqCBzdGFiaWxpdGEgZGFsbCdhc3NlbWJsZWEuIiwKICB9LAogIHsKICAgIG46ICJBcnQuIDUiLAogICAgdGl0b2xvOiAiRGlyaXR0aSBlIGRvdmVyaSBkZWkgc29jaSIsCiAgICB0ZXN0bzoKICAgICAgIkkgc29jaSBwYXJ0ZWNpcGFubyBhbGxlIGFzc2VtYmxlZSwgdm90YW5vIGlsIGJpbGFuY2lvLCBjb25zdWx0YW5vIGkgZGF0aSBkaSBwcm9kdXppb25lIGUgZGkgcmlwYXJ0aXppb25lIGRlZ2xpIGluY2VudGl2aSBlIHBvc3Nvbm8gcmVjZWRlcmUgaW4gb2duaSBtb21lbnRvIHNlbnphIHBlbmFsaS4gU29ubyB0ZW51dGkgYWwgcmlzcGV0dG8gZGVsbG8gc3RhdHV0byBlIGRlbCByZWdvbGFtZW50by4iLAogIH0sCiAgewogICAgbjogIkFydC4gNiIsCiAgICB0aXRvbG86ICJPcmdhbmkgZGVsbCdhc3NvY2lhemlvbmUiLAogICAgdGVzdG86CiAgICAgICJTb25vIG9yZ2FuaSBkZWxsJ2Fzc29jaWF6aW9uZTogbCdBc3NlbWJsZWEgZGVpIHNvY2ksIGlsIENvbnNpZ2xpbyBEaXJldHRpdm8gZSBpbCBDb2xsZWdpbyBkZWkgcmV2aXNvcmkuIExlIGNhcmljaGUgc29ubyBncmF0dWl0ZS4iLAogIH0sCiAgewogICAgbjogIkFydC4gNyIsCiAgICB0aXRvbG86ICJBc3NlbWJsZWEgZGVpIHNvY2kiLAogICAgdGVzdG86CiAgICAgICJMJ2Fzc2VtYmxlYSDDqCBjb252b2NhdGEgYWxtZW5vIHVuYSB2b2x0YSBsJ2Fubm87IGxlIHNlZHV0ZSBzb25vIGFwZXJ0ZSBhaSBzb2NpIGUgaWwgdmVyYmFsZSDDqCBwdWJibGljYXRvIGVudHJvIHRyZSBnaW9ybmkuIERlbGliZXJhIHN1bCBiaWxhbmNpbywgc3VsbG8gc3RhdHV0bywgc3VsIHJlZ29sYW1lbnRvIGUgc3VsbGEgcmlwYXJ0aXppb25lIGRlZ2xpIGluY2VudGl2aS4iLAogIH0sCiAgewogICAgbjogIkFydC4gOCIsCiAgICB0aXRvbG86ICJDb25zaWdsaW8gRGlyZXR0aXZvIiwKICAgIHRlc3RvOgogICAgICAiSWwgQ29uc2lnbGlvIERpcmV0dGl2byDDqCBjb21wb3N0byBkYWkgc29jaSBlbGV0dGkgZGFsbCdhc3NlbWJsZWEgZSByZXN0YSBpbiBjYXJpY2EgdHJlIGFubmkuIEFsIHN1byBpbnRlcm5vIHNvbm8gbm9taW5hdGkgaWwgUHJlc2lkZW50ZSBlIGlsIFZpY2VwcmVzaWRlbnRlLiBJbCBDb25zaWdsaW8gZMOgIGF0dHVhemlvbmUgYWxsZSBkZWxpYmVyZSBhc3NlbWJsZWFyaSBlIGN1cmEgbGEgZ2VzdGlvbmUgb3JkaW5hcmlhLiIsCiAgfSwKICB7CiAgICBuOiAiQXJ0LiA5IiwKICAgIHRpdG9sbzogIlJpcGFydGl6aW9uZSBkZWdsaSBpbmNlbnRpdmkiLAogICAgdGVzdG86CiAgICAgICJHbGkgaW5jZW50aXZpIHJpY29ub3NjaXV0aSBkYWwgR1NFIHN1bGwnZW5lcmdpYSBjb25kaXZpc2Egc29ubyByaXBhcnRpdGkgc2Vjb25kbyBpbCByZWdvbGFtZW50byBhcHByb3ZhdG8gZGFsbCdhc3NlbWJsZWEsIGNoZSBkZXN0aW5hIHVuYSBxdW90YSBhbGxhIGdlc3Rpb25lLCB1bmEgYWkgc29jaSBwcm9kdXR0b3JpLCB1bmEgYWkgc29jaSBjb25zdW1hdG9yaSBlIHVuYSBhIHByb2dldHRpIHNvY2lhbGkgZSBhbWJpZW50YWxpIHN1bCB0ZXJyaXRvcmlvLiIsCiAgfSwKICB7CiAgICBuOiAiQXJ0LiAxMCIsCiAgICB0aXRvbG86ICJUcmFzcGFyZW56YSIsCiAgICB0ZXN0bzoKICAgICAgIkJpbGFuY2lvLCB2ZXJiYWxpIGUgZGF0aSBkaSBwcm9kdXppb25lIHNvbm8gZGVwb3NpdGF0aSBwcmVzc28gbGEgc2VkZSBlIGNvbnN1bHRhYmlsaSBkYWkgc29jaS4gTCdhc3NvY2lhemlvbmUgcHViYmxpY2EgcGVyaW9kaWNhbWVudGUgaSBkYXRpIGRpIHByb2R1emlvbmUsIGNvbmRpdmlzaW9uZSBlIHJpcGFydGl6aW9uZSBkZWdsaSBpbmNlbnRpdmkuIiwKICB9LAogIHsKICAgIG46ICJBcnQuIDExIiwKICAgIHRpdG9sbzogIk1vZGlmaWNoZSBhbGxvIHN0YXR1dG8gZSBzY2lvZ2xpbWVudG8iLAogICAgdGVzdG86CiAgICAgICJMZSBtb2RpZmljaGUgYWxsbyBzdGF0dXRvIHNvbm8gZGVsaWJlcmF0ZSBkYWxsJ2Fzc2VtYmxlYSBjb24gbGEgbWFnZ2lvcmFuemEgcXVhbGlmaWNhdGEgcHJldmlzdGEgZGFsIHJlZ29sYW1lbnRvLiBJbiBjYXNvIGRpIHNjaW9nbGltZW50bywgaWwgcGF0cmltb25pbyByZXNpZHVvIMOoIGRldm9sdXRvIGFkIGFzc29jaWF6aW9uaSBjb24gZmluYWxpdMOgIGFuYWxvZ2hlLiIsCiAgfSwKXTsKCmV4cG9ydCBkZWZhdWx0IGZ1bmN0aW9uIFN0YXR1dG9QYWdlKCkgewogIHJldHVybiAoCiAgICA8ZGl2IGNsYXNzTmFtZT0ibWluLWgtc2NyZWVuIGJnLVsjZTZkZGM2XSI+CiAgICAgIDxoZWFkZXIgY2xhc3NOYW1lPSJib3JkZXItYiBib3JkZXItWyMyYjIxMWFdIGJnLVsjZjJlYWQ2XSI+CiAgICAgICAgPGRpdiBjbGFzc05hbWU9Im14LWF1dG8gZmxleCBtYXgtdy1bOTAwcHhdIGZsZXgtd3JhcCBpdGVtcy1jZW50ZXIganVzdGlmeS1iZXR3ZWVuIGdhcC0yIHB4LTQgcHktMiI+CiAgICAgICAgICA8TGluayBocmVmPSIvIiBjbGFzc05hbWU9Im1hc3RoZWFkIHRleHQtWzE1cHhdIHRyYWNraW5nLVswLjE2ZW1dIHRleHQtWyMyYjIxMWFdIj4KICAgICAgICAgICAgVmVyc2lsaWEgV2F0dAogICAgICAgICAgPC9MaW5rPgogICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImZsZXggaXRlbXMtY2VudGVyIGdhcC0yIj4KICAgICAgICAgICAgPExpbmsKICAgICAgICAgICAgICBocmVmPSIvYnVyb2NyYXppYSIKICAgICAgICAgICAgICBjbGFzc05hbWU9ImJvcmRlciBib3JkZXItWyMyYjIxMWFdLzQwIHB4LTIuNSBweS0xIHRleHQtWzEwcHhdIGZvbnQtc2VtaWJvbGQgdHJhY2tpbmctWzAuMTZlbV0gdXBwZXJjYXNlIGhvdmVyOmJvcmRlci1bIzJiMjExYV0iCiAgICAgICAgICAgID4KICAgICAgICAgICAgICDihpAgSXNjcml2aXRpCiAgICAgICAgICAgIDwvTGluaz4KICAgICAgICAgICAgPExpbmsKICAgICAgICAgICAgICBocmVmPSIvI2dpb3JuYWxlIgogICAgICAgICAgICAgIGNsYXNzTmFtZT0iYmctWyMyYjIxMWFdIHB4LTIuNSBweS0xIHRleHQtWzEwcHhdIGZvbnQtc2VtaWJvbGQgdHJhY2tpbmctWzAuMTZlbV0gdXBwZXJjYXNlIHRleHQtWyNmYWY1ZThdIGhvdmVyOmJnLVsjNTY2YjNmXSIKICAgICAgICAgICAgPgogICAgICAgICAgICAgIPCfk7AgR2F6emV0dGlubwogICAgICAgICAgICA8L0xpbms+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICA8L2Rpdj4KICAgICAgPC9oZWFkZXI+CgogICAgICA8bWFpbiBjbGFzc05hbWU9Im14LWF1dG8gbWF4LXctWzgyMHB4XSBweC00IHB5LTgiPgogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJwYXBlci10ZXh0dXJlIHB4LTUgcHktOSBzaGFkb3ctWzBfMThweF80MHB4Xy0yNHB4X3JnYmEoNDMsMzMsMjYsMC41KV0gc206cHgtMTIiPgogICAgICAgICAgPGRpdiBjbGFzc05hbWU9InJ1bGUtZG91YmxlIiAvPgoKICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJtdC02IGZsZXggZmxleC1jb2wgaXRlbXMtY2VudGVyIGdhcC00IHNtOmZsZXgtcm93IHNtOml0ZW1zLWNlbnRlciI+CiAgICAgICAgICAgIDxpbWcKICAgICAgICAgICAgICBzcmM9Ii9pbWFnZXMvc3RhdHV0by1jZXIuc3ZnIgogICAgICAgICAgICAgIGFsdD0iU3RhdHV0byBDRVIgQ2FtYWlvcmUiCiAgICAgICAgICAgICAgY2xhc3NOYW1lPSJoLTI4IHctMjggc2hyaW5rLTAiCiAgICAgICAgICAgIC8+CiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJ0ZXh0LWNlbnRlciBzbTp0ZXh0LWxlZnQiPgogICAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0iZXllYnJvdyB0ZXh0LVsxMHB4XSB0ZXh0LVsjMUI0QjhGXSI+RG9jdW1lbnRvIHVmZmljaWFsZTwvcD4KICAgICAgICAgICAgICA8aDEgY2xhc3NOYW1lPSJoZWFkbGluZSBtdC0xIHRleHQtW2NsYW1wKDI2cHgsNHZ3LDM4cHgpXSBsZWFkaW5nLXRpZ2h0IGZvbnQtc2VtaWJvbGQiPgogICAgICAgICAgICAgICAgU3RhdHV0byBkZWxsJmFwb3M7YXNzb2NpYXppb25lCiAgICAgICAgICAgICAgPC9oMT4KICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9Im10LTEgdGV4dC1bMTNweF0gdHJhY2tpbmctWzAuMWVtXSB1cHBlcmNhc2UgdGV4dC1bIzU3NGEzZl0iPgogICAgICAgICAgICAgICAgQ29tdW5pdMOgIEVjb2xvZ2ljYSBkaSBDYW1haW9yZSDCtyBWZXJzaWxpYSBXYXR0CiAgICAgICAgICAgICAgPC9wPgogICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgIDwvZGl2PgoKICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJydWxlLXRoaW4gbXQtNiIgLz4KCiAgICAgICAgICA8cCBjbGFzc05hbWU9Im10LTQgdGV4dC1bMTUuNXB4XSBsZWFkaW5nLXJlbGF4ZWQgdGV4dC1bIzNhMmYyN10gaXRhbGljIj4KICAgICAgICAgICAgVGVzdG8gc2ludGV0aWNvIGRlbGxvIHN0YXR1dG8gcGVyIGxhIGNvbnN1bHRhemlvbmUgb25saW5lLiBJbCBkb2N1bWVudG8gaW50ZWdyYWxlLAogICAgICAgICAgICBmaXJtYXRvIGRhaSBzb2NpIGZvbmRhdG9yaSwgw6ggZGVwb3NpdGF0byBwcmVzc28gbGEgc2VkZSBkZWxsJmFwb3M7YXNzb2NpYXppb25lIGUKICAgICAgICAgICAgZGlzcG9uaWJpbGUgYWxsbyBzcG9ydGVsbG8gZW5lcmdpYS4KICAgICAgICAgIDwvcD4KCiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibXQtNyBzcGFjZS15LTUiPgogICAgICAgICAgICB7QVJUSUNPTEkubWFwKChhKSA9PiAoCiAgICAgICAgICAgICAgPHNlY3Rpb24ga2V5PXthLm59PgogICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImZsZXggaXRlbXMtYmFzZWxpbmUgZ2FwLTMiPgogICAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImV5ZWJyb3cgc2hyaW5rLTAgdGV4dC1bOXB4XSB0ZXh0LVsjMUI0QjhGXSI+e2Eubn08L3NwYW4+CiAgICAgICAgICAgICAgICAgIDxoMiBjbGFzc05hbWU9ImhlYWRsaW5lIHRleHQtWzE4cHhdIGxlYWRpbmctdGlnaHQgZm9udC1zZW1pYm9sZCI+e2EudGl0b2xvfTwvaDI+CiAgICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0ibXQtMS41IGJvcmRlci1sLTIgYm9yZGVyLVsjMUI0QjhGXS8zMCBwbC0zIHRleHQtWzE1cHhdIGxlYWRpbmctcmVsYXhlZCI+CiAgICAgICAgICAgICAgICAgIHthLnRlc3RvfQogICAgICAgICAgICAgICAgPC9wPgogICAgICAgICAgICAgIDwvc2VjdGlvbj4KICAgICAgICAgICAgKSl9CiAgICAgICAgICA8L2Rpdj4KCiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibXQtOCBib3JkZXIgYm9yZGVyLVsjMUI0QjhGXS80MCBiZy1bIzFCNEI4Rl0vNSBwLTQiPgogICAgICAgICAgICA8cCBjbGFzc05hbWU9InRleHQtWzE0cHhdIGxlYWRpbmctcmVsYXhlZCI+CiAgICAgICAgICAgICAgPHN0cm9uZz5QZXIgcmljaGllZGVyZSBpbCB0ZXN0byBpbnRlZ3JhbGU8L3N0cm9uZz4gbyBjaGlhcmltZW50aSBzdWdsaSBhcnRpY29saSwgc2NyaXZpCiAgICAgICAgICAgICAgYWxsbyBzcG9ydGVsbG8gZW5lcmdpYSBvcHB1cmUgcGFydGVjaXBhIGEgdW5hIGRlbGxlIGFzc2VtYmxlZTogbGUgc2VkdXRlIHNvbm8gYXBlcnRlIGFpCiAgICAgICAgICAgICAgc29jaSBlIGlsIHZlcmJhbGUgdmllbmUgcHViYmxpY2F0by4KICAgICAgICAgICAgPC9wPgogICAgICAgICAgICA8TGluawogICAgICAgICAgICAgIGhyZWY9Ii9jb250YXR0YWNpIgogICAgICAgICAgICAgIGNsYXNzTmFtZT0ibXQtMiBpbmxpbmUtYmxvY2sgYmctWyM1NjZiM2ZdIHB4LTQgcHktMi41IHRleHQtWzEwcHhdIGZvbnQtc2VtaWJvbGQgdHJhY2tpbmctWzAuMThlbV0gdXBwZXJjYXNlIHRleHQtWyNmYWY1ZThdIGhvdmVyOmJnLVsjM2Q0ZDJjXSIKICAgICAgICAgICAgPgogICAgICAgICAgICAgIENvbnRhdHRhIGxvIHNwb3J0ZWxsbwogICAgICAgICAgICA8L0xpbms+CiAgICAgICAgICA8L2Rpdj4KCiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0icnVsZS1kb3VibGUgbXQtOCIgLz4KICAgICAgICAgIDxwIGNsYXNzTmFtZT0ibXQtMyB0ZXh0LWNlbnRlciB0ZXh0LVsxMXB4XSB0cmFja2luZy1bMC4xOGVtXSB1cHBlcmNhc2UgdGV4dC1bIzU3NGEzZl0iPgogICAgICAgICAgICBQcnVkaWNpIMK3IENvbmRpdmlkaSDCtyBSaXNwYXJtaWEKICAgICAgICAgIDwvcD4KICAgICAgICA8L2Rpdj4KICAgICAgPC9tYWluPgogICAgPC9kaXY+CiAgKTsKfQo=
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Statuto · CER Camaiore",
+  description:
+    "Statuto della Comunità Ecologica di Camaiore: finalità, soci, organi, assemblea e ripartizione degli incentivi.",
+};
+
+const ARTICOLI = [
+  {
+    n: "Art. 1",
+    titolo: "Costituzione e denominazione",
+    testo:
+      "È costituita l'associazione senza scopo di lucro «Comunità Ecologica di Camaiore», che opera con il nome di Versilia Watt. L'associazione ha sede nel Comune di Camaiore e non ha fini di lucro.",
+  },
+  {
+    n: "Art. 2",
+    titolo: "Finalità",
+    testo:
+      "L'associazione promuove la produzione, l'autoconsumo e la condivisione di energia rinnovabile sul territorio comunale, la riduzione dei consumi, la lotta alla povertà energetica e la diffusione della cultura dell'energia condivisa, in particolare attraverso una Comunità Energetica Rinnovabile (CER).",
+  },
+  {
+    n: "Art. 3",
+    titolo: "Attività",
+    testo:
+      "Per il raggiungimento delle finalità l'associazione: gestisce lo sportello energia; realizza attività di informazione e formazione, anche nelle scuole; accompagna i soci nelle pratiche di adesione; collabora con il Comune, le imprese e le associazioni del territorio; redige e pubblica il gazzettino «Versilia Watt».",
+  },
+  {
+    n: "Art. 4",
+    titolo: "Soci",
+    testo:
+      "Possono aderire persone fisiche, imprese, enti e associazioni che abbiano un'utenza elettrica nella zona di riferimento della comunità. L'adesione è gratuita ed è subordinata all'accettazione del presente statuto. La quota associativa annuale è stabilita dall'assemblea.",
+  },
+  {
+    n: "Art. 5",
+    titolo: "Diritti e doveri dei soci",
+    testo:
+      "I soci partecipano alle assemblee, votano il bilancio, consultano i dati di produzione e di ripartizione degli incentivi e possono recedere in ogni momento senza penali. Sono tenuti al rispetto dello statuto e del regolamento.",
+  },
+  {
+    n: "Art. 6",
+    titolo: "Organi dell'associazione",
+    testo:
+      "Sono organi dell'associazione: l'Assemblea dei soci, il Consiglio Direttivo e il Collegio dei revisori. Le cariche sono gratuite.",
+  },
+  {
+    n: "Art. 7",
+    titolo: "Assemblea dei soci",
+    testo:
+      "L'assemblea è convocata almeno una volta l'anno; le sedute sono aperte ai soci e il verbale è pubblicato entro tre giorni. Delibera sul bilancio, sullo statuto, sul regolamento e sulla ripartizione degli incentivi.",
+  },
+  {
+    n: "Art. 8",
+    titolo: "Consiglio Direttivo",
+    testo:
+      "Il Consiglio Direttivo è composto dai soci eletti dall'assemblea e resta in carica tre anni. Al suo interno sono nominati il Presidente e il Vicepresidente. Il Consiglio dà attuazione alle delibere assembleari e cura la gestione ordinaria.",
+  },
+  {
+    n: "Art. 9",
+    titolo: "Ripartizione degli incentivi",
+    testo:
+      "Gli incentivi riconosciuti dal GSE sull'energia condivisa sono ripartiti secondo il regolamento approvato dall'assemblea, che destina una quota alla gestione, una ai soci produttori, una ai soci consumatori e una a progetti sociali e ambientali sul territorio.",
+  },
+  {
+    n: "Art. 10",
+    titolo: "Trasparenza",
+    testo:
+      "Bilancio, verbali e dati di produzione sono depositati presso la sede e consultabili dai soci. L'associazione pubblica periodicamente i dati di produzione, condivisione e ripartizione degli incentivi.",
+  },
+  {
+    n: "Art. 11",
+    titolo: "Modifiche allo statuto e scioglimento",
+    testo:
+      "Le modifiche allo statuto sono deliberate dall'assemblea con la maggioranza qualificata prevista dal regolamento. In caso di scioglimento, il patrimonio residuo è devoluto ad associazioni con finalità analoghe.",
+  },
+];
+
+export default function StatutoPage() {
+  return (
+    <div className="min-h-screen bg-[#e6ddc6]">
+      <header className="border-b border-[#2b211a] bg-[#f2ead6]">
+        <div className="mx-auto flex max-w-[900px] flex-wrap items-center justify-between gap-2 px-4 py-2">
+          <Link href="/" className="masthead text-[15px] tracking-[0.16em] text-[#2b211a]">
+            Versilia Watt
+          </Link>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/burocrazia"
+              className="border border-[#2b211a]/40 px-2.5 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase hover:border-[#2b211a]"
+            >
+              ← Iscriviti
+            </Link>
+            <Link
+              href="/#giornale"
+              className="bg-[#2b211a] px-2.5 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#faf5e8] hover:bg-[#566b3f]"
+            >
+              📰 Gazzettino
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-[820px] px-4 py-8">
+        <div className="paper-texture px-5 py-9 shadow-[0_18px_40px_-24px_rgba(43,33,26,0.5)] sm:px-12">
+          <div className="rule-double" />
+
+          <div className="mt-6 flex flex-col items-center gap-4 sm:flex-row sm:items-center">
+            <img
+              src="/images/statuto-cer.svg"
+              alt="Statuto CER Camaiore"
+              className="h-28 w-28 shrink-0"
+            />
+            <div className="text-center sm:text-left">
+              <p className="eyebrow text-[10px] text-[#1B4B8F]">Documento ufficiale</p>
+              <h1 className="headline mt-1 text-[clamp(26px,4vw,38px)] leading-tight font-semibold">
+                Statuto dell&apos;associazione
+              </h1>
+              <p className="mt-1 text-[13px] tracking-[0.1em] uppercase text-[#574a3f]">
+                Comunità Ecologica di Camaiore · Versilia Watt
+              </p>
+            </div>
+          </div>
+
+          <div className="rule-thin mt-6" />
+
+          <p className="mt-4 text-[15.5px] leading-relaxed text-[#3a2f27] italic">
+            Testo sintetico dello statuto per la consultazione online. Il documento integrale,
+            firmato dai soci fondatori, è depositato presso la sede dell&apos;associazione e
+            disponibile allo sportello energia.
+          </p>
+
+          <div className="mt-7 space-y-5">
+            {ARTICOLI.map((a) => (
+              <section key={a.n}>
+                <div className="flex items-baseline gap-3">
+                  <span className="eyebrow shrink-0 text-[9px] text-[#1B4B8F]">{a.n}</span>
+                  <h2 className="headline text-[18px] leading-tight font-semibold">{a.titolo}</h2>
+                </div>
+                <p className="mt-1.5 border-l-2 border-[#1B4B8F]/30 pl-3 text-[15px] leading-relaxed">
+                  {a.testo}
+                </p>
+              </section>
+            ))}
+          </div>
+
+          <div className="mt-8 border border-[#1B4B8F]/40 bg-[#1B4B8F]/5 p-4">
+            <p className="text-[14px] leading-relaxed">
+              <strong>Per richiedere il testo integrale</strong> o chiarimenti sugli articoli, scrivi
+              allo sportello energia oppure partecipa a una delle assemblee: le sedute sono aperte ai
+              soci e il verbale viene pubblicato.
+            </p>
+            <Link
+              href="/contattaci"
+              className="mt-2 inline-block bg-[#566b3f] px-4 py-2.5 text-[10px] font-semibold tracking-[0.18em] uppercase text-[#faf5e8] hover:bg-[#3d4d2c]"
+            >
+              Contatta lo sportello
+            </Link>
+          </div>
+
+          <div className="rule-double mt-8" />
+          <p className="mt-3 text-center text-[11px] tracking-[0.18em] uppercase text-[#574a3f]">
+            Prudici · Condividi · Risparmia
+          </p>
+        </div>
+      </main>
+    </div>
+  );
+}

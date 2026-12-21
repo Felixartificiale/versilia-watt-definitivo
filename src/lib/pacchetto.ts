@@ -1,1 +1,196 @@
-aW1wb3J0IHsgcmVhZEZpbGUsIHJlYWRkaXIsIHN0YXQgfSBmcm9tICJub2RlOmZzL3Byb21pc2VzIjsKaW1wb3J0IHBhdGggZnJvbSAibm9kZTpwYXRoIjsKaW1wb3J0IHsgZ2VuZXJhQ3N2LCBnZW5lcmFEdW1wU3FsLCByYWNjb2dsaURhdGkgfSBmcm9tICJAL2xpYi9lc3BvcnRhIjsKCi8vIElsIHBhY2NoZXR0byB2aWVuZSBpbmNvcnBvcmF0byBuZWxsJ0hUTUwgZGVsbGEgcGFnaW5hIC9zY2FyaWNhOiBjb3PDrCBpbAovLyBicm93c2VyIHB1w7IgY29zdHJ1aXJlIGkgZmlsZSBkYSBzb2xvLCBzZW56YSBmYXJlIHJpY2hpZXN0ZSBkaSByZXRlIChjaGUKLy8gbCdhbnRlcHJpbWEgcHJvdGV0dGEgYmxvY2NhIGNvbiA0MDMpLgoKZXhwb3J0IHR5cGUgRmlsZVRlc3RvID0geyBwZXJjb3Jzbzogc3RyaW5nOyBjb250ZW51dG86IHN0cmluZyB9OwoKY29uc3QgQ0FSVEVMTEUgPSBbInNyYyIsICJzY3JpcHRzIl07CmNvbnN0IEZJTEVfUkFESUNFID0gWwogICJSRUFETUUubWQiLAogICJERVBMT1kubWQiLAogICJEb2NrZXJmaWxlIiwKICAiZG9ja2VyLWNvbXBvc2UueW1sIiwKICAidmVyY2VsLmpzb24iLAogICIuZG9ja2VyaWdub3JlIiwKICAicGFja2FnZS5qc29uIiwKICAidHNjb25maWcuanNvbiIsCiAgIm5leHQuY29uZmlnLnRzIiwKICAicG9zdGNzcy5jb25maWcubWpzIiwKICAiZXNsaW50LmNvbmZpZy5tanMiLAogICJkcml6emxlLmNvbmZpZy5qc29uIiwKXTsKY29uc3QgRVNURU5TSU9OSSA9IG5ldyBTZXQoWyIudHMiLCAiLnRzeCIsICIubWpzIiwgIi5jc3MiLCAiLmpzb24iXSk7Cgphc3luYyBmdW5jdGlvbiByYWNjb2dsaUNhcnRlbGxhKGNhcnRlbGxhOiBzdHJpbmcsIHJlbGF0aXZvOiBzdHJpbmcpOiBQcm9taXNlPEZpbGVUZXN0b1tdPiB7CiAgY29uc3Qgdm9jaSA9IGF3YWl0IHJlYWRkaXIoY2FydGVsbGEsIHsgd2l0aEZpbGVUeXBlczogdHJ1ZSB9KS5jYXRjaCgoKSA9PiBbXSk7CiAgY29uc3QgYWNjdW11bGF0aTogRmlsZVRlc3RvW10gPSBbXTsKCiAgZm9yIChjb25zdCB2b2NlIG9mIHZvY2kpIHsKICAgIGlmICh2b2NlLm5hbWUuc3RhcnRzV2l0aCgiLiIpKSBjb250aW51ZTsKICAgIGNvbnN0IGFzc29sdXRvID0gcGF0aC5qb2luKGNhcnRlbGxhLCB2b2NlLm5hbWUpOwogICAgY29uc3QgcGVyY29yc28gPSBwYXRoLnBvc2l4LmpvaW4ocmVsYXRpdm8sIHZvY2UubmFtZSk7CgogICAgaWYgKHZvY2UuaXNEaXJlY3RvcnkoKSkgewogICAgICBpZiAodm9jZS5uYW1lID09PSAibm9kZV9tb2R1bGVzIiB8fCB2b2NlLm5hbWUgPT09ICIubmV4dCIpIGNvbnRpbnVlOwogICAgICBhY2N1bXVsYXRpLnB1c2goLi4uKGF3YWl0IHJhY2NvZ2xpQ2FydGVsbGEoYXNzb2x1dG8sIHBlcmNvcnNvKSkpOwogICAgICBjb250aW51ZTsKICAgIH0KCiAgICBpZiAoIUVTVEVOU0lPTkkuaGFzKHBhdGguZXh0bmFtZSh2b2NlLm5hbWUpKSkgY29udGludWU7CiAgICBjb25zdCBpbmZvID0gYXdhaXQgc3RhdChhc3NvbHV0bykuY2F0Y2goKCkgPT4gbnVsbCk7CiAgICBpZiAoIWluZm8gfHwgaW5mby5zaXplID4gNDAwICogMTAyNCkgY29udGludWU7CiAgICBhY2N1bXVsYXRpLnB1c2goeyBwZXJjb3JzbywgY29udGVudXRvOiBhd2FpdCByZWFkRmlsZShhc3NvbHV0bywgInV0ZjgiKSB9KTsKICB9CgogIHJldHVybiBhY2N1bXVsYXRpOwp9Cgpjb25zdCBJU1RSVVpJT05JID0gKGNvbnRlbnV0aTogc3RyaW5nKSA9PiBgVkVSU0lMSUEgV0FUVCDigJQgaWwgdHVvIGdpb3JuYWxlCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CgpRdWVzdG8gYXJjaGl2aW8gw6ggc3RhdG8gZ2VuZXJhdG8gZGFsIGJyb3dzZXIsIHNlbnphIGNvbm5lc3Npb25lIGFsIHNlcnZlci4KCkNvbnRlbnV0bzoKICBkYXRpL3ZlcnNpbGlhLXdhdHQuanNvbiAgICB0dXR0aSBpIGNvbnRlbnV0aSAoYXJ0aWNvbGksIGJvenplLCBjb21tZW50aSwgc29jaSkKICBkYXRpL3ZlcnNpbGlhLXdhdHQuc3FsICAgICBiYWNrdXAgZGEgcmlwcmlzdGluYXJlIHN1IFBvc3RncmVTUUwKICBkYXRpL3ZlcnNpbGlhLXdhdHQuY3N2ICAgICB0YWJlbGxhIHBlciBFeGNlbCAvIEdvb2dsZSBGb2dsaQogIExFR0dJTUkudHh0ICAgICAgICAgICAgICAgIHF1ZXN0byBmaWxlCgpSSVBSSVNUSU5BUkUgSSBDT05URU5VVEkKLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCnBzcWwgIiREQVRBQkFTRV9VUkwiIC1mIGRhdGkvdmVyc2lsaWEtd2F0dC5zcWwKCkNPTUUgQVZFUkUgSUwgR0lPUk5BTEUgSU4gUERGCi0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCkFwcmkgbGEgcGFnaW5hICJTdGFtcGEiIGRlbCBzaXRvIGUgc2NlZ2xpICJTYWx2YSBjb21lIFBERiIgbmVsIHBhbm5lbGxvIGRpCnN0YW1wYSBkZWwgYnJvd3Nlcjogb3R0aWVuaSBpbCBmYXNjaWNvbG8gY29tcGxldG8gZGEgaW52aWFyZSBhaSBzb2NpLgoKQ09OVEVOVVRJIElOIFFVRVNUTyBCQUNLVVAKLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KJHtjb250ZW51dGl9CgpWZXJzaWxpYSBXYXR0IOKAlCBDb211bml0w6AgRWNvbG9naWNhIGRpIENhbWFpb3JlClBydWRpY2ksIGNvbmRpdmlkaSwgcmlzcGFybWlhLgpgOwoKY29uc3QgSVNUUlVaSU9OSV9QUk9HRVRUTyA9IGBWRVJTSUxJQSBXQVRUIOKAlCBwcm9nZXR0byAoY29kaWNlIHNvcmdlbnRlKQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KCkNvbnRlbnV0bzoKICBzcmMvICAgICAgICAgICAgY29kaWNlIGRlbGwnYXBwbGljYXppb25lCiAgc2NyaXB0cy8gICAgICAgIHNjcmlwdCBkaSBwb3BvbGFtZW50byBkZWwgZGF0YWJhc2UKICBwdWJsaWMvICAgICAgICAgaWxsdXN0cmF6aW9uZSBkaSBjb3BlcnRpbmEgKHZlcnNpb25lIGFsbGVnZ2VyaXRhKQogIHBhY2thZ2UuanNvbiAgICBkaXBlbmRlbnplIGUgY29tYW5kaQogICouY29uZmlnLiogICAgICBjb25maWd1cmF6aW9uaQoKQ09NRSBGQVJMTyBHSVJBUkUgU1VMIFRVTyBQQwotLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCjEuIEluc3RhbGxhIE5vZGUuanMgMjArIGUgUG9zdGdyZVNRTC4KMi4gU2NvbXBhdHRhIGwnYXJjaGl2aW8gZWQgZW50cmEgbmVsbGEgY2FydGVsbGEuCjMuIENvcGlhIC5lbnYuZXhhbXBsZSBpbiAuZW52IGUgaW1wb3N0YSBEQVRBQkFTRV9VUkwuCjQuIG5wbSBpbnN0YWxsCjUuIG5weCBkcml6emxlLWtpdCBwdXNoCjYuIG5vZGUgc2NyaXB0cy9zZWVkLm1qcyAgICAgIChmYWNvbHRhdGl2bzogY29udGVudXRpIGRpIGVzZW1waW8pCjcuIG5wbSBydW4gZGV2ICAgICAgICAgICAgICAgIChzdmlsdXBwbykKICAgb3BwdXJlOiBucG0gcnVuIGJ1aWxkICYmIG5wbSBzdGFydAoKSSBDT05URU5VVEkgTk9OIFNPTk8gUVVJCi0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQpHbGkgYXJ0aWNvbGkgc3Rhbm5vIG5lbCBkYXRhYmFzZTogdXNhIGwnYXJjaGl2aW8gIkNvbnRlbnV0aSIgKEpTT04gbyBTUUwpCmUgcmlwcmlzdGluYWxvIGNvbjogcHNxbCAiJERBVEFCQVNFX1VSTCIgLWYgdmVyc2lsaWEtd2F0dC5zcWwKCkwnaWxsdXN0cmF6aW9uZSBpbmNsdXNhIMOoIHVuYSB2ZXJzaW9uZSBhbGxlZ2dlcml0YSAoNzIwIHB4KS4gUGVyIGxhIHF1YWxpdMOgCnN0YW1wYSBzb3N0aXR1aXNjaSBwdWJsaWMvaW1hZ2VzL2NvcGVydGluYS1jZXIucG5nIGNvbiBpbCBmaWxlIG9yaWdpbmFsZS4KClZlcnNpbGlhIFdhdHQg4oCUIENvbXVuaXTDoCBFY29sb2dpY2EgZGkgQ2FtYWlvcmUKYDsKCmV4cG9ydCB0eXBlIFBhY2NoZXR0byA9IHsKICBqc29uOiBzdHJpbmc7CiAgc3FsOiBzdHJpbmc7CiAgY3N2OiBzdHJpbmc7CiAgc29yZ2VudGk6IEZpbGVUZXN0b1tdOwogIGltbWFnaW5pOiB7IHBlcmNvcnNvOiBzdHJpbmc7IGJhc2U2NDogc3RyaW5nIH1bXTsKICBpc3RydXppb25pOiBzdHJpbmc7CiAgaXN0cnV6aW9uaVByb2dldHRvOiBzdHJpbmc7CiAgcmllcGlsb2dvOiB7CiAgICBhcnRpY29saTogbnVtYmVyOwogICAgYm96emU6IG51bWJlcjsKICAgIGNvbW1lbnRpOiBudW1iZXI7CiAgICBzb2NpOiBudW1iZXI7CiAgICBsZXR0dXJlOiBudW1iZXI7CiAgICBmaWxlU29yZ2VudGU6IG51bWJlcjsKICB9Owp9OwoKYXN5bmMgZnVuY3Rpb24gaW1tYWdpbmVCYXNlNjQoYXNzb2x1dG86IHN0cmluZywgcGVyY29yc286IHN0cmluZykgewogIGNvbnN0IGJ1ZmZlciA9IGF3YWl0IHJlYWRGaWxlKGFzc29sdXRvKS5jYXRjaCgoKSA9PiBudWxsKTsKICBpZiAoIWJ1ZmZlcikgcmV0dXJuIG51bGw7CiAgaWYgKGJ1ZmZlci5ieXRlTGVuZ3RoID4gNDAwICogMTAyNCkgcmV0dXJuIG51bGw7CiAgcmV0dXJuIHsgcGVyY29yc28sIGJhc2U2NDogYnVmZmVyLnRvU3RyaW5nKCJiYXNlNjQiKSB9Owp9CgpleHBvcnQgYXN5bmMgZnVuY3Rpb24gY3JlYVBhY2NoZXR0bygpOiBQcm9taXNlPFBhY2NoZXR0bz4gewogIGNvbnN0IFtkYXRpLCBzcWwsIGNzdl0gPSBhd2FpdCBQcm9taXNlLmFsbChbCiAgICByYWNjb2dsaURhdGkoKSwKICAgIGdlbmVyYUR1bXBTcWwoKSwKICAgIGdlbmVyYUNzdigpLAogIF0pOwoKICBjb25zdCBzb3JnZW50aTogRmlsZVRlc3RvW10gPSBbXTsKICBmb3IgKGNvbnN0IGNhcnRlbGxhIG9mIENBUlRFTExFKSB7CiAgICBzb3JnZW50aS5wdXNoKAogICAgICAuLi4oYXdhaXQgcmFjY29nbGlDYXJ0ZWxsYSgKICAgICAgICBwYXRoLmpvaW4oLyogdHVyYm9wYWNrSWdub3JlOiB0cnVlICovIHByb2Nlc3MuY3dkKCksIGNhcnRlbGxhKSwKICAgICAgICBjYXJ0ZWxsYQogICAgICApKQogICAgKTsKICB9CiAgZm9yIChjb25zdCBmaWxlIG9mIEZJTEVfUkFESUNFKSB7CiAgICBjb25zdCBjb250ZW51dG8gPSBhd2FpdCByZWFkRmlsZSgKICAgICAgcGF0aC5qb2luKC8qIHR1cmJvcGFja0lnbm9yZTogdHJ1ZSAqLyBwcm9jZXNzLmN3ZCgpLCBmaWxlKSwKICAgICAgInV0ZjgiCiAgICApLmNhdGNoKCgpID0+IG51bGwpOwogICAgaWYgKGNvbnRlbnV0bykgc29yZ2VudGkucHVzaCh7IHBlcmNvcnNvOiBmaWxlLCBjb250ZW51dG8gfSk7CiAgfQoKICBjb25zdCBpbW1hZ2luaSA9ICgKICAgIGF3YWl0IFByb21pc2UuYWxsKFsKICAgICAgaW1tYWdpbmVCYXNlNjQoCiAgICAgICAgcGF0aC5qb2luKAogICAgICAgICAgLyogdHVyYm9wYWNrSWdub3JlOiB0cnVlICovIHByb2Nlc3MuY3dkKCksCiAgICAgICAgICAicHVibGljL2ltYWdlcy9jb3BlcnRpbmEtY2VyLXNtYWxsLnBuZyIKICAgICAgICApLAogICAgICAgICJwdWJsaWMvaW1hZ2VzL2NvcGVydGluYS1jZXIucG5nIgogICAgICApLAogICAgXSkKICApLmZpbHRlcigoeCk6IHggaXMgeyBwZXJjb3Jzbzogc3RyaW5nOyBiYXNlNjQ6IHN0cmluZyB9ID0+IHggIT09IG51bGwpOwoKICBjb25zdCByaWVwaWxvZ28gPSB7CiAgICBhcnRpY29saTogZGF0aS5zdGF0aXN0aWNoZS5hcnRpY29saSwKICAgIGJvenplOiBkYXRpLnN0YXRpc3RpY2hlLmJvenplLAogICAgY29tbWVudGk6IGRhdGkuc3RhdGlzdGljaGUuY29tbWVudGksCiAgICBzb2NpOiBkYXRpLnN0YXRpc3RpY2hlLnNvY2ksCiAgICBsZXR0dXJlOiBkYXRpLnN0YXRpc3RpY2hlLmxldHR1cmUsCiAgICBmaWxlU29yZ2VudGU6IHNvcmdlbnRpLmxlbmd0aCwKICB9OwoKICByZXR1cm4gewogICAganNvbjogSlNPTi5zdHJpbmdpZnkoZGF0aSwgbnVsbCwgMiksCiAgICBzcWwsCiAgICBjc3YsCiAgICBzb3JnZW50aSwKICAgIGltbWFnaW5pLAogICAgaXN0cnV6aW9uaTogSVNUUlVaSU9OSSgKICAgICAgYCR7cmllcGlsb2dvLmFydGljb2xpfSBhcnRpY29saSAoZGkgY3VpICR7cmllcGlsb2dvLmJvenplfSBib3p6ZSksIGAgKwogICAgICAgIGAke3JpZXBpbG9nby5jb21tZW50aX0gY29tbWVudGksICR7cmllcGlsb2dvLnNvY2l9IHNvY2ksIGAgKwogICAgICAgIGAke3JpZXBpbG9nby5sZXR0dXJlfSBsZXR0dXJlIHJlZ2lzdHJhdGUuYAogICAgKSwKICAgIGlzdHJ1emlvbmlQcm9nZXR0bzogSVNUUlVaSU9OSV9QUk9HRVRUTywKICAgIHJpZXBpbG9nbywKICB9Owp9Cg==
+import { readFile, readdir, stat } from "node:fs/promises";
+import path from "node:path";
+import { generaCsv, generaDumpSql, raccogliDati } from "@/lib/esporta";
+
+// Il pacchetto viene incorporato nell'HTML della pagina /scarica: così il
+// browser può costruire i file da solo, senza fare richieste di rete (che
+// l'anteprima protetta blocca con 403).
+
+export type FileTesto = { percorso: string; contenuto: string };
+
+const CARTELLE = ["src", "scripts"];
+const FILE_RADICE = [
+  "README.md",
+  "DEPLOY.md",
+  "Dockerfile",
+  "docker-compose.yml",
+  "vercel.json",
+  ".dockerignore",
+  "package.json",
+  "tsconfig.json",
+  "next.config.ts",
+  "postcss.config.mjs",
+  "eslint.config.mjs",
+  "drizzle.config.json",
+];
+const ESTENSIONI = new Set([".ts", ".tsx", ".mjs", ".css", ".json"]);
+
+async function raccogliCartella(cartella: string, relativo: string): Promise<FileTesto[]> {
+  const voci = await readdir(cartella, { withFileTypes: true }).catch(() => []);
+  const accumulati: FileTesto[] = [];
+
+  for (const voce of voci) {
+    if (voce.name.startsWith(".")) continue;
+    const assoluto = path.join(cartella, voce.name);
+    const percorso = path.posix.join(relativo, voce.name);
+
+    if (voce.isDirectory()) {
+      if (voce.name === "node_modules" || voce.name === ".next") continue;
+      accumulati.push(...(await raccogliCartella(assoluto, percorso)));
+      continue;
+    }
+
+    if (!ESTENSIONI.has(path.extname(voce.name))) continue;
+    const info = await stat(assoluto).catch(() => null);
+    if (!info || info.size > 400 * 1024) continue;
+    accumulati.push({ percorso, contenuto: await readFile(assoluto, "utf8") });
+  }
+
+  return accumulati;
+}
+
+const ISTRUZIONI = (contenuti: string) => `VERSILIA WATT — il tuo giornale
+================================
+
+Questo archivio è stato generato dal browser, senza connessione al server.
+
+Contenuto:
+  dati/versilia-watt.json    tutti i contenuti (articoli, bozze, commenti, soci)
+  dati/versilia-watt.sql     backup da ripristinare su PostgreSQL
+  dati/versilia-watt.csv     tabella per Excel / Google Fogli
+  LEGGIMI.txt                questo file
+
+RIPRISTINARE I CONTENUTI
+------------------------
+psql "$DATABASE_URL" -f dati/versilia-watt.sql
+
+COME AVERE IL GIORNALE IN PDF
+-----------------------------
+Apri la pagina "Stampa" del sito e scegli "Salva come PDF" nel pannello di
+stampa del browser: ottieni il fascicolo completo da inviare ai soci.
+
+CONTENUTI IN QUESTO BACKUP
+--------------------------
+${contenuti}
+
+Versilia Watt — Comunità Ecologica di Camaiore
+Prudici, condividi, risparmia.
+`;
+
+const ISTRUZIONI_PROGETTO = `VERSILIA WATT — progetto (codice sorgente)
+==========================================
+
+Contenuto:
+  src/            codice dell'applicazione
+  scripts/        script di popolamento del database
+  public/         illustrazione di copertina (versione alleggerita)
+  package.json    dipendenze e comandi
+  *.config.*      configurazioni
+
+COME FARLO GIRARE SUL TUO PC
+----------------------------
+1. Installa Node.js 20+ e PostgreSQL.
+2. Scompatta l'archivio ed entra nella cartella.
+3. Copia .env.example in .env e imposta DATABASE_URL.
+4. npm install
+5. npx drizzle-kit push
+6. node scripts/seed.mjs      (facoltativo: contenuti di esempio)
+7. npm run dev                (sviluppo)
+   oppure: npm run build && npm start
+
+I CONTENUTI NON SONO QUI
+------------------------
+Gli articoli stanno nel database: usa l'archivio "Contenuti" (JSON o SQL)
+e ripristinalo con: psql "$DATABASE_URL" -f versilia-watt.sql
+
+L'illustrazione inclusa è una versione alleggerita (720 px). Per la qualità
+stampa sostituisci public/images/copertina-cer.png con il file originale.
+
+Versilia Watt — Comunità Ecologica di Camaiore
+`;
+
+export type Pacchetto = {
+  json: string;
+  sql: string;
+  csv: string;
+  sorgenti: FileTesto[];
+  immagini: { percorso: string; base64: string }[];
+  istruzioni: string;
+  istruzioniProgetto: string;
+  riepilogo: {
+    articoli: number;
+    bozze: number;
+    commenti: number;
+    soci: number;
+    letture: number;
+    fileSorgente: number;
+  };
+};
+
+async function immagineBase64(assoluto: string, percorso: string) {
+  const buffer = await readFile(assoluto).catch(() => null);
+  if (!buffer) return null;
+  if (buffer.byteLength > 400 * 1024) return null;
+  return { percorso, base64: buffer.toString("base64") };
+}
+
+export async function creaPacchetto(): Promise<Pacchetto> {
+  const [dati, sql, csv] = await Promise.all([
+    raccogliDati(),
+    generaDumpSql(),
+    generaCsv(),
+  ]);
+
+  const sorgenti: FileTesto[] = [];
+  for (const cartella of CARTELLE) {
+    sorgenti.push(
+      ...(await raccogliCartella(
+        path.join(/* turbopackIgnore: true */ process.cwd(), cartella),
+        cartella
+      ))
+    );
+  }
+  for (const file of FILE_RADICE) {
+    const contenuto = await readFile(
+      path.join(/* turbopackIgnore: true */ process.cwd(), file),
+      "utf8"
+    ).catch(() => null);
+    if (contenuto) sorgenti.push({ percorso: file, contenuto });
+  }
+
+  const immagini = (
+    await Promise.all([
+      immagineBase64(
+        path.join(
+          /* turbopackIgnore: true */ process.cwd(),
+          "public/images/copertina-cer-small.png"
+        ),
+        "public/images/copertina-cer.png"
+      ),
+    ])
+  ).filter((x): x is { percorso: string; base64: string } => x !== null);
+
+  const riepilogo = {
+    articoli: dati.statistiche.articoli,
+    bozze: dati.statistiche.bozze,
+    commenti: dati.statistiche.commenti,
+    soci: dati.statistiche.soci,
+    letture: dati.statistiche.letture,
+    fileSorgente: sorgenti.length,
+  };
+
+  return {
+    json: JSON.stringify(dati, null, 2),
+    sql,
+    csv,
+    sorgenti,
+    immagini,
+    istruzioni: ISTRUZIONI(
+      `${riepilogo.articoli} articoli (di cui ${riepilogo.bozze} bozze), ` +
+        `${riepilogo.commenti} commenti, ${riepilogo.soci} soci, ` +
+        `${riepilogo.letture} letture registrate.`
+    ),
+    istruzioniProgetto: ISTRUZIONI_PROGETTO,
+    riepilogo,
+  };
+}
