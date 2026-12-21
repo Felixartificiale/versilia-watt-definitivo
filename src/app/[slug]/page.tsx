@@ -104,11 +104,11 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
             <h1 className="headline mt-2 text-[clamp(30px,4.6vw,46px)] leading-[1.05] font-semibold">
               {iscrizione ? "Area riservata" : page!.title}
             </h1>
-            <p className="mt-4 max-w-3xl text-[18px] leading-relaxed text-[#3a2f27] italic">
-              {iscrizione
-                ? "Inserisci i tuoi dati per entrare nell'area riservata dei soci della Comunità Ecologica di Camaiore."
-                : page!.intro}
-            </p>
+            {!iscrizione && (
+              <p className="mt-4 max-w-3xl text-[18px] leading-relaxed text-[#3a2f27] italic">
+                {page!.intro}
+              </p>
+            )}
 
             <div className="rule-thin mt-6" />
 
@@ -168,7 +168,31 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
               </div>
             ) : (
               <>
-                {page!.bullets && (
+                {page!.documenti && page!.documenti.length > 0 && (
+                  <div className="mt-7 grid gap-4 sm:grid-cols-2">
+                    {page!.documenti.map((d) => (
+                      <a
+                        key={d.url}
+                        href={d.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-4 border border-[#2b211a]/35 p-4 transition-colors hover:bg-[#2b211a]/[0.04]"
+                      >
+                        <svg viewBox="0 0 40 52" aria-hidden="true" className="h-14 w-11 shrink-0">
+                          <path d="M2 2h24l12 12v36H2Z" fill="#e3eada" stroke="#526957" />
+                          <path d="M26 2v12h12M9 22h21M9 29h21M9 36h15" fill="none" stroke="#526957" strokeWidth="2" />
+                        </svg>
+                        <span className="min-w-0">
+                          <strong className="headline block text-[17px] leading-tight">{d.titolo}</strong>
+                          <span className="mt-1 block text-[13.5px] leading-snug text-[#3a2f27]">{d.testo}</span>
+                          <span className="eyebrow mt-1.5 block text-[9px] text-[#566b3f]">{d.etichetta} →</span>
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                )}
+
+                {page!.bullets && !page!.bulletsAfterSections && (
                   <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {page!.bullets.map((b) => (
                       <div key={b.title} className="border border-[#2b211a]/35 p-4">
@@ -223,26 +247,15 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
                   })}
                 </div>
 
-                {page!.documenti && page!.documenti.length > 0 && (
-                  <div className="mt-7 grid gap-4 sm:grid-cols-2">
-                    {page!.documenti.map((d) => (
-                      <a
-                        key={d.url}
-                        href={d.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-4 border border-[#2b211a]/35 p-4 transition-colors hover:bg-[#2b211a]/[0.04]"
-                      >
-                        <svg viewBox="0 0 40 52" aria-hidden="true" className="h-14 w-11 shrink-0">
-                          <path d="M2 2h24l12 12v36H2Z" fill="#e3eada" stroke="#526957" />
-                          <path d="M26 2v12h12M9 22h21M9 29h21M9 36h15" fill="none" stroke="#526957" strokeWidth="2" />
-                        </svg>
-                        <span className="min-w-0">
-                          <strong className="headline block text-[17px] leading-tight">{d.titolo}</strong>
-                          <span className="mt-1 block text-[13.5px] leading-snug text-[#3a2f27]">{d.testo}</span>
-                          <span className="eyebrow mt-1.5 block text-[9px] text-[#566b3f]">{d.etichetta} →</span>
-                        </span>
-                      </a>
+                {page!.bullets && page!.bulletsAfterSections && (
+                  <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {page!.bullets.map((b) => (
+                      <div key={b.title} className="border border-[#2b211a]/35 p-4">
+                        <h2 className="headline text-[17px] leading-tight font-semibold uppercase">
+                          {b.title}
+                        </h2>
+                        <p className="mt-2 text-[14px] leading-snug text-[#3a2f27]">{b.text}</p>
+                      </div>
                     ))}
                   </div>
                 )}
@@ -385,22 +398,24 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
                   </p>
                 )}
 
-                <div className="mt-8 flex flex-wrap gap-2">
-                  {slug !== "burocrazia" && (
+                {slug !== "riunioni" && (
+                  <div className="mt-8 flex flex-wrap gap-2">
+                    {slug !== "burocrazia" && (
+                      <Link
+                        href="/burocrazia"
+                        className="bg-[#566b3f] px-5 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#faf5e8] transition-colors hover:bg-[#3d4d2c]"
+                      >
+                        Iscriviti
+                      </Link>
+                    )}
                     <Link
-                      href="/burocrazia"
-                      className="bg-[#566b3f] px-5 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#faf5e8] transition-colors hover:bg-[#3d4d2c]"
+                      href="/contattaci"
+                      className="border border-[#2b211a]/50 px-5 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase transition-colors hover:border-[#2b211a]"
                     >
-                      Iscriviti
+                      Contattaci
                     </Link>
-                  )}
-                  <Link
-                    href="/contattaci"
-                    className="border border-[#2b211a]/50 px-5 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase transition-colors hover:border-[#2b211a]"
-                  >
-                    Contattaci
-                  </Link>
-                </div>
+                  </div>
+                )}
               </>
             )}
 

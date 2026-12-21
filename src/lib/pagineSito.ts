@@ -8,7 +8,7 @@ export const SITE_LINKS: SitoLink[] = [
   { slug: "fotovoltaico", label: "Fotovoltaico" },
   { slug: "attivita", label: "Attività" },
   { slug: "riunioni", label: "Riunioni" },
-  { slug: "burocrazia", label: "Iscriviti" },
+  { slug: "burocrazia", label: "Burocrazia" },
   { slug: "partner", label: "Partner" },
   { slug: "contattaci", label: "Contattaci" },
   { slug: "iscriviti", label: "Area riservata" },
@@ -33,6 +33,8 @@ export type SitoPagina = {
   documenti?: { titolo: string; testo: string; etichetta: string; url: string; nota?: string }[];
   /** Caselle riservate ai loghi dei partner con accordo. */
   loghi?: { nome: string; testo: string }[];
+  /** Mostra i riquadri dopo le sezioni testuali. */
+  bulletsAfterSections?: boolean;
   /** Elenco puntato semplice, es. i soci fondatori. */
   elenco?: { titolo: string; voci: string[] };
   /** Riquadro con le indicazioni operative (es. come aderire). */
@@ -259,7 +261,7 @@ export const SITO_PAGES: SitoPagina[] = [
       {
         h: "I prossimi passi",
         p: [
-          "Entro l'anno vogliamo completare l'adesione delle prime trenta utenze e attivare gli impianti sui due edifici comunali individuati dal bando. In parallelo lavoriamo al progetto pilota di Montemagno, con la Pro Loco e la scuola.",
+          "Entro l'anno vogliamo completare l'adesione delle prime trenta utenze e attivare gli impianti sui due edifici comunali individuati dal bando.",
           "Ogni attività ha un referente e una scheda pubblica con tempi, costi e risultati. Se qualcosa non funziona, lo scriviamo sul gazzettino.",
         ],
       },
@@ -272,67 +274,20 @@ export const SITO_PAGES: SitoPagina[] = [
     kicker: "Agenda",
     title: "Riunioni, assemblee e incontri pubblici",
     intro:
-      "Le riunioni della comunità sono aperte ai soci e, quando indicato, alla cittadinanza. Ecco il calendario e le regole di partecipazione.",
-    bullets: [
-      {
-        title: "Assemblea ordinaria dei soci",
-        text: "",
-      },
-      {
-        title: "Consiglio direttivo",
-        text: "",
-      },
-      {
-        title: "Serata informativa nelle frazioni",
-        text: "",
-      },
-      {
-        title: "Sportello energia",
-        text: "",
-      },
-    ],
-    sections: [
-      {
-        h: "Come si partecipa",
-        p: [
-          "Per partecipare basta essere iscritti all'associazione.",
-          "Non c'è alcun costo annuale: l'iscrizione è gratuita e resta gratuita. Nessuna quota, nessun canone: solo persone che mettono insieme energia.",
-        ],
-      },
-      {
-        h: "Ordine del giorno tipo",
-        p: [
-          "Approvazione del verbale precedente, stato di avanzamento degli impianti, dati di condivisione del mese, ripartizione degli incentivi, pratiche sociali, varie ed eventuali.",
-        ],
-      },
-    ],
+      "Per partecipare basta essere iscritti all'associazione: l'iscrizione è gratuita e non prevede alcun costo annuale.",
+    sections: [],
   },
   {
     slug: "burocrazia",
-    label: "Iscriviti",
-    kicker: "Diventa socio",
-    title: "Come aderire alla CER Camaiore",
+    label: "Burocrazia",
+    kicker: "Documenti",
+    title: "Burocrazia",
     intro:
-      "L'adesione è gratuita e non ci sono costi annuali. Per presentare la domanda bastano pochi documenti: ecco come fare, passo dopo passo.",
-    sections: [
-      {
-        h: "1. Come si fa la domanda",
-        p: [
-          "Stampa e compila la richiesta di adesione. Stampa e leggi anche l'informativa sul trattamento dei dati.",
-          "Metti data e firma su entrambi i documenti.",
-          "Inviali a cercamaiore@gmail.com insieme a una copia del tuo documento d'identità e dell'ultima bolletta elettrica. Sulla bolletta trovi il codice POD da riportare nella domanda.",
-        ],
-      },
-      {
-        h: "2. Per qualsiasi dubbio",
-        p: [
-          "Lo sportello energia ti aiuta a compilare: passaci con documento e bolletta e completiamo la domanda insieme, senza costi né impegni.",
-        ],
-      },
-    ],
+      "Qui trovi i 4 moduli necessari per diventare socio. I moduli andranno scaricati, compilati, firmati e rimandati per mail all'indirizzo cercamaiore@gmail.com.",
+    bulletsAfterSections: true,
     documenti: [
       {
-        titolo: "Richiesta di adesione",
+        titolo: "Modulo di adesione",
         testo: "Il modulo da compilare e firmare.",
         etichetta: "Apri il PDF · 2 pagine",
         url: "/documenti/richiesta-adesione.pdf",
@@ -345,18 +300,45 @@ export const SITO_PAGES: SitoPagina[] = [
       },
       {
         titolo: "Regolamento CER Camaiore",
-        testo: "Quote, incentivi, diritti e doveri dei soci. Per la domanda non occorre rispedirlo.",
+        testo: "Il regolamento della comunità energetica.",
         etichetta: "Apri il PDF · 3 pagine",
         url: "/documenti/regolamento-cer-camaiore.pdf",
       },
       {
         titolo: "Statuto e atto costitutivo",
-        testo: "La carta costitutiva dell'associazione. Per la domanda non occorre rispedirlo.",
+        testo: "La carta costitutiva dell'associazione.",
         etichetta: "Apri il PDF · 4 pagine",
         url: "/documenti/statuto-cer-camaiore.pdf",
       },
     ],
-    closing: "Per qualsiasi domanda scrivi a cercamaiore@gmail.com: rispondiamo entro pochi giorni.",
+    sections: [
+      {
+        h: "Le parole da conoscere",
+        p: [
+          "POD: il codice che identifica il punto di prelievo della tua utenza. GSE: il Gestore dei Servizi Energetici, che calcola e riconosce gli incentivi. Cabina primaria: la cabina di trasformazione alla quale devono fare riferimento impianti e utenze della comunità.",
+          "Non serve cambiare fornitore né installare contatori aggiuntivi: i dati di misura arrivano già dai contatori esistenti.",
+        ],
+      },
+    ],
+    bullets: [
+      {
+        title: "Modulo di adesione",
+        text: "Compila e firma la richiesta di adesione con i tuoi dati, il codice POD e le informazioni dell'utenza.",
+      },
+      {
+        title: "Regolamento",
+        text: "Spiega come funziona la comunità, come vengono riconosciuti gli incentivi e quali sono i diritti dei soci.",
+      },
+      {
+        title: "Requisiti dell'impianto",
+        text: "Verifichiamo che impianto e utenza rientrino nella stessa cabina primaria e nelle condizioni previste dalla normativa.",
+      },
+      {
+        title: "Tempi",
+        text: "Dalla domanda all'attivazione i tempi dipendono dalle verifiche e dalle pratiche con il GSE: ti accompagniamo in ogni passaggio.",
+      },
+    ],
+    closing: "Hai domande, dubbi o problemi con i moduli? Contattaci pure a cercamaiore@gmail.com.",
   },
   {
     slug: "partner",
@@ -416,7 +398,7 @@ export const SITO_PAGES: SitoPagina[] = [
     kicker: "Contatti",
     title: "Dove trovarci e a chi scrivere",
     intro:
-      "Preferisci parlare con una persona? Va benissimo: lo sportello energia è aperto tre giorni alla settimana e non serve prenotare.",
+      "Non sei solo nel percorso di adesione: ti seguiamo passo passo, dal primo dubbio alla compilazione dei moduli e alla verifica della tua utenza.",
     hero: {
       src: "https://images.pexels.com/photos/6340688/pexels-photo-6340688.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
       alt: "Le mani di persone diverse unite insieme, simbolo della voglia di partecipare al progetto",
@@ -432,13 +414,15 @@ export const SITO_PAGES: SitoPagina[] = [
     ],
     sections: [
       {
-        h: "Prima di scrivere",
+        h: "Ti seguiamo passo passo",
         p: [
-          "Molte domande trovano risposta nelle pagine Burocrazia e Domande del gazzettino. Se invece riguarda la tua bolletta o il tuo tetto, serve una conversazione: passa allo sportello e portala con te.",
+          "Dalla prima domanda alla compilazione dei moduli, dalla lettura della bolletta alla verifica dei requisiti: puoi contare su di noi in ogni fase.",
+          "Se incontri un problema o hai bisogno di chiarimenti, scrivici o passa allo sportello. Ti aiutiamo a capire cosa fare, senza tecnicismi e senza lasciarti solo davanti alla burocrazia.",
+          "La comunità nasce anche così: mettendo a disposizione tempo, ascolto e competenze per aiutare ogni socio.",
         ],
       },
     ],
-    closing: "Rispondiamo a tutte le email entro cinque giorni lavorativi.",
+    closing: "Per qualsiasi necessità scrivi a cercamaiore@gmail.com: siamo a disposizione.",
   },
 ];
 
