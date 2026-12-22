@@ -353,18 +353,20 @@ export default function NewspaperPage({
         <div className="cover-grid mt-[1.4cqw] min-h-0 flex-1 overflow-hidden">
           {/* Left: logo + intro + CTA */}
           <div className="flex flex-col">
-            {/* Logo CER Camaiore: riempie la colonna sinistra della copertina */}
-            <Link
-              href="/statuto"
+            {/* Logo CER Camaiore: apre il PDF dello Statuto */}
+            <a
+              href="/documenti/statuto-cer-camaiore.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="relative z-20 mx-auto mb-[0.8cqw] block w-[58%] max-w-[190px] cursor-pointer transition-opacity hover:opacity-80"
-              aria-label="CER Camaiore — apri lo Statuto"
+              aria-label="CER Camaiore — apri il PDF dello Statuto"
             >
               <img
                 src="/images/logo-cer-camaiore.svg"
                 alt="Logo CER Camaiore, Comunità Energetica Rinnovabile"
                 className="w-full"
               />
-            </Link>
+            </a>
             <p className="eyebrow mb-[0.5cqw] text-center [font-size:1.05cqw] text-[#566b3f]">
               A cura della Comunità Ecologica di Camaiore
             </p>

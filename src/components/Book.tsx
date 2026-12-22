@@ -442,8 +442,8 @@ export default function Book({
         })}
       </div>
 
-      {/* Lente di lettura al passaggio del mouse */}
-      <ArticleLens articles={articles} enabled onOpen={onOpenArticle} />
+      {/* Lente di lettura al passaggio del mouse disattivata (evita lo sfarfallio): si clicca per aprire a tutto schermo */}
+      <ArticleLens articles={articles} enabled={false} onOpen={onOpenArticle} />
     </div>
   );
 }
