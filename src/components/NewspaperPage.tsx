@@ -356,7 +356,7 @@ export default function NewspaperPage({
             {/* Logo CER Camaiore: riempie la colonna sinistra della copertina */}
             <Link
               href="/statuto"
-              className="mx-auto mb-[0.8cqw] block w-[58%] max-w-[190px] transition-opacity hover:opacity-80"
+              className="relative z-20 mx-auto mb-[0.8cqw] block w-[58%] max-w-[190px] cursor-pointer transition-opacity hover:opacity-80"
               aria-label="CER Camaiore — apri lo Statuto"
             >
               <img

@@ -42,7 +42,10 @@ export default function ArticleLens({ articles, enabled, onOpen }: Props) {
         setStato(null);
         return;
       }
-      setStato({ id, x: ultimo.current.x, y: ultimo.current.y });
+      setStato((prev) => {
+        if (prev && prev.id === id) return prev;
+        return { id, x: ultimo.current.x, y: ultimo.current.y };
+      });
     };
 
     const onMove = (event: MouseEvent) => {
