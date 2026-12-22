@@ -6,7 +6,7 @@ import { leggiSorgenti } from "@/lib/sorgenti";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Codice sorgente · Versilia Watt",
+  title: "Codice sorgente · CER Camaiore",
   description: "Scarica il codice del progetto, composto direttamente dal browser.",
 };
 
@@ -18,7 +18,7 @@ export default async function CodicePage() {
       <header className="border-b border-[#2b211a] bg-[#f2ead6]">
         <div className="mx-auto flex max-w-[900px] flex-wrap items-center justify-between gap-2 px-4 py-2">
           <Link href="/" className="masthead text-[15px] tracking-[0.16em] text-[#2b211a]">
-            Versilia Watt
+            CER Camaiore
           </Link>
           <Link
             href="/"

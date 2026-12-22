@@ -15,7 +15,7 @@ const FORMATI = {
 type Formato = keyof typeof FORMATI;
 
 export const metadata: Metadata = {
-  title: "Testo del backup · Versilia Watt",
+  title: "Testo del backup · CER Camaiore",
 };
 
 export default async function TestoPage({ params }: { params: Promise<{ formato: string }> }) {
@@ -33,7 +33,7 @@ export default async function TestoPage({ params }: { params: Promise<{ formato:
       <header className="border-b border-[#2b211a] bg-[#f2ead6]">
         <div className="mx-auto flex max-w-[1000px] flex-wrap items-center justify-between gap-2 px-4 py-2">
           <Link href="/" className="masthead text-[15px] tracking-[0.16em] text-[#2b211a]">
-            Versilia Watt
+            CER Camaiore
           </Link>
           <Link
             href="/scarica"

@@ -147,7 +147,7 @@ export default function Home() {
         <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-2 px-4 py-2">
           <div className="flex items-baseline gap-3">
             <span className="masthead text-[15px] tracking-[0.16em] text-[#2b211a]">
-              Versilia Watt
+              CER Camaiore
             </span>
             <span className="hidden text-[10px] tracking-[0.2em] uppercase text-[#574a3f] sm:inline">
               {formatDateIt(editionDate)} · N. {editionNumber}
@@ -226,7 +226,7 @@ export default function Home() {
       {/* Masthead */}
       <header className="relative z-10 px-4 pt-7 pb-3 text-center">
         <h1 className="masthead text-[clamp(38px,8.2vw,86px)] text-[#2b211a]">
-          Versilia Watt
+          CER Camaiore
         </h1>
         <p className="mt-3 text-[clamp(15px,2vw,22px)] leading-tight text-[#2b211a]">
           Il gazzettino della transizione energetica del Comune di Camaiore
@@ -252,7 +252,7 @@ export default function Home() {
         {loading ? (
           <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3">
             <div className="masthead animate-pulse text-4xl text-[#2b211a]">
-              Versilia Watt
+              CER Camaiore
             </div>
             <p className="text-sm text-[#574a3f] italic">
               La redazione sta preparando il bollettino...
@@ -380,7 +380,7 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="relative z-10 border-t border-[#2b211a] bg-[#f2ead6] px-4 py-6 text-center">
-        <p className="masthead text-[22px] text-[#2b211a]">Versilia Watt</p>
+        <p className="masthead text-[22px] text-[#2b211a]">CER Camaiore</p>
         <p className="mt-2 text-[12px] tracking-[0.14em] uppercase text-[#574a3f]">
           Comunità Ecologica di Camaiore · {formatDateShort(editionDate)}
         </p>

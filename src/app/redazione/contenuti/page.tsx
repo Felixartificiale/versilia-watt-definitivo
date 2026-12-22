@@ -8,7 +8,7 @@ import { PAGES, readingTime } from "@/lib/types";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Contenuti · Redazione Versilia Watt",
+  title: "Contenuti · Redazione CER Camaiore",
   description: "Analisi dei testi del gazzettino: lunghezze, sezioni, articoli da rivedere.",
 };
 
@@ -58,7 +58,7 @@ export default async function ContenutiPage() {
       <header className="border-b border-[#2b211a] bg-[#f2ead6]">
         <div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-2 px-4 py-2">
           <Link href="/" className="masthead text-[15px] tracking-[0.16em] text-[#2b211a]">
-            Versilia Watt
+            CER Camaiore
           </Link>
           <div className="flex flex-wrap items-center gap-2">
             <Link

@@ -7,7 +7,7 @@ import { creaPacchetto } from "@/lib/pacchetto";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Scarica e conserva · Versilia Watt",
+  title: "Scarica e conserva · CER Camaiore",
   description:
     "Scarica il giornale, il backup dei contenuti e il progetto completo di Versilia Watt.",
 };
@@ -34,7 +34,7 @@ export default async function ScaricaPage() {
       <header className="relative z-10 border-b border-[#2b211a] bg-[#f2ead6]">
         <div className="mx-auto flex max-w-[1000px] items-center justify-between gap-3 px-4 py-2">
           <Link href="/" className="masthead text-[15px] tracking-[0.16em] text-[#2b211a]">
-            Versilia Watt
+            CER Camaiore
           </Link>
           <Link
             href="/"

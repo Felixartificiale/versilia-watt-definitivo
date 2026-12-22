@@ -191,7 +191,7 @@ export const SITO_PAGES: SitoPagina[] = [
       "Un gruppo di persone con la voglia di produrre e condividere la propria energia rinnovabile. Siamo un'associazione senza scopo di lucro e ci rivolgiamo a chi produce energia sul territorio e a chi la consuma.",
     sections: [
       {
-        h: "Da dove nasce Versilia Watt",
+        h: "Da dove nasce CER Camaiore",
         p: [
           "La nascita della nostra associazione si inserisce nel percorso tracciato dalla legislazione italiana ed europea sulle Comunità Energetiche Rinnovabili (CER), consolidato con l'entrata in vigore del Decreto CACER (Decreto del Ministero dell'Ambiente e della Sicurezza Energetica n. 414/2023) e delle relative regole operative del GSE.",
           "Questa cornice normativa riconosce e premia chi sceglie di fare squadra sull'energia, introducendo:",

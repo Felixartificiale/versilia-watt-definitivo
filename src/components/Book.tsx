@@ -271,8 +271,8 @@ export default function Book({
         style={{
           width:
             mode === "spread"
-              ? `min(${Math.round(1180 * zoom)}px, ${Math.round(96 * zoom)}vw)`
-              : `min(${Math.round(600 * zoom)}px, ${Math.round(94 * zoom)}vw)`,
+              ? `min(${Math.round(820 * zoom)}px, ${Math.round(92 * zoom)}vw)`
+              : `min(${Math.round(440 * zoom)}px, ${Math.round(92 * zoom)}vw)`,
         }}
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
@@ -359,7 +359,7 @@ export default function Book({
       </div>
 
       {/* Controls */}
-      <div className="mt-5 flex w-full max-w-[1180px] items-center gap-4 px-2">
+      <div className="mt-5 flex w-full max-w-[820px] items-center gap-4 px-2">
         <button
           onClick={flipBackward}
           disabled={viewIdx === 0 || !!flip}
@@ -397,7 +397,7 @@ export default function Book({
       </div>
 
       {/* Zoom pagine */}
-      <div className="mt-3 flex w-full max-w-[1180px] flex-wrap items-center justify-center gap-3 border-y border-[#2b211a]/15 py-2">
+      <div className="mt-3 flex w-full max-w-[820px] flex-wrap items-center justify-center gap-3 border-y border-[#2b211a]/15 py-2">
         <ZoomBar
           label="Zoom pagine"
           value={zoom}

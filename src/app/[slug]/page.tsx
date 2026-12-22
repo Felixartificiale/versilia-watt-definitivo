@@ -21,14 +21,14 @@ export async function generateMetadata({
   const { slug } = await params;
   if (slug === ISCRIVITI) {
     return {
-      title: "Area riservata · Versilia Watt",
+      title: "Area riservata · CER Camaiore",
       description:
         "Iscriviti alla Comunità Ecologica di Camaiore: energia rinnovabile condivisa, sportello energia e assemblee aperte ai soci.",
     };
   }
   const page = await paginaDaDb(slug);
   return {
-    title: page ? `${page.label} · Versilia Watt` : "Versilia Watt",
+    title: page ? `${page.label} · CER Camaiore` : "CER Camaiore",
     description: page?.intro,
   };
 }
@@ -53,7 +53,7 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
       <header className="relative z-10 border-b border-[#2b211a] bg-[#f2ead6]">
         <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-3 px-4 py-2">
           <Link href="/" className="masthead text-[15px] tracking-[0.16em] text-[#2b211a]">
-            Versilia Watt
+            CER Camaiore
           </Link>
           <Link
             href="/#giornale"
@@ -89,7 +89,7 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
       <main className="relative z-10 px-4 py-8">
         <div className="mx-auto max-w-[1200px]">
           <div className="mb-6 text-center">
-            <p className="masthead text-[clamp(28px,5vw,44px)] text-[#2b211a]">Versilia Watt</p>
+            <p className="masthead text-[clamp(28px,5vw,44px)] text-[#2b211a]">CER Camaiore</p>
             <p className="mt-1 text-[13px] tracking-[0.12em] uppercase text-[#574a3f]">
               Il gazzettino della transizione energetica del Comune di Camaiore
             </p>
@@ -440,7 +440,7 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
       </main>
 
       <footer className="relative z-10 border-t border-[#2b211a] bg-[#f2ead6] px-4 py-5 text-center">
-        <p className="masthead text-[20px] text-[#2b211a]">Versilia Watt</p>
+        <p className="masthead text-[20px] text-[#2b211a]">CER Camaiore</p>
         <p className="mt-1 text-[11px] tracking-[0.14em] uppercase text-[#574a3f]">
           Comunità Ecologica di Camaiore · cercamaiore@gmail.com
         </p>

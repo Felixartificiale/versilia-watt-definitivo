@@ -4,7 +4,7 @@ import "./globals.css";
 import ModalitaSwitch from "@/components/ModalitaSwitch";
 
 export const metadata: Metadata = {
-  title: "Versilia Watt — Il gazzettino della transizione energetica",
+  title: "CER Camaiore — Comunità Energetica Rinnovabile",
   description:
     "Il gazzettino della transizione energetica del Comune di Camaiore: comunità energetica rinnovabile, fotovoltaico, risparmio in bolletta. Sfogliabile online.",
 };

@@ -80,7 +80,7 @@ export default function AuthModal({ initialTab, member, onAuthenticated, onLogou
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-[#2b211a]/25 px-5 py-3">
-          <p className="masthead text-[17px] text-[#2b211a]">Versilia Watt</p>
+          <p className="masthead text-[17px] text-[#2b211a]">CER Camaiore</p>
           <button
             onClick={onClose}
             aria-label="Chiudi"

@@ -82,7 +82,7 @@ export default function StatutoPage() {
       <header className="border-b border-[#2b211a] bg-[#f2ead6]">
         <div className="mx-auto flex max-w-[900px] flex-wrap items-center justify-between gap-2 px-4 py-2">
           <Link href="/" className="masthead text-[15px] tracking-[0.16em] text-[#2b211a]">
-            Versilia Watt
+            CER Camaiore
           </Link>
           <div className="flex items-center gap-2">
             <Link
@@ -117,7 +117,7 @@ export default function StatutoPage() {
                 Statuto dell&apos;associazione
               </h1>
               <p className="mt-1 text-[13px] tracking-[0.1em] uppercase text-[#574a3f]">
-                Comunità Ecologica di Camaiore · Versilia Watt
+                Comunità Energetica Rinnovabile · CER Camaiore
               </p>
             </div>
           </div>

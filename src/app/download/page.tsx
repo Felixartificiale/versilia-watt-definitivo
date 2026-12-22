@@ -4,8 +4,8 @@ import Link from "next/link";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "Download diretto · Versilia Watt",
-  description: "Scarica l'archivio completo del progetto Versilia Watt.",
+  title: "Download diretto · CER Camaiore",
+  description: "Scarica l'archivio completo del progetto CER Camaiore.",
 };
 
 const FILE = [
@@ -95,7 +95,7 @@ export default function DownloadPage() {
       <header className="border-b border-[#2b211a] bg-[#f2ead6]">
         <div className="mx-auto flex max-w-[900px] items-center justify-between gap-2 px-4 py-2">
           <Link href="/" className="masthead text-[15px] tracking-[0.16em] text-[#2b211a]">
-            Versilia Watt
+            CER Camaiore
           </Link>
           <Link
             href="/"
