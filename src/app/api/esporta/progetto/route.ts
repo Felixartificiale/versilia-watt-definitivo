@@ -86,7 +86,7 @@ Il progetto si pubblica su Vercel (o qualsiasi host Node.js): collega il
 repository, imposta la variabile DATABASE_URL e il gioco è fatto.
 
 Versilia Watt — Comunità Ecologica di Camaiore
-Prudici, condividi, risparmia.
+Produci, condividi, risparmia.
 `;
 
 export async function GET() {

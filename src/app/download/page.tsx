@@ -165,7 +165,7 @@ export default function DownloadPage() {
             </Link>
           </div>
           <p className="mt-3 text-center text-[11px] tracking-[0.18em] uppercase text-[#574a3f]">
-            Prudici · Condividi · Risparmia
+            Produci · Condividi · Risparmia
           </p>
           <p className="mt-2 text-center">
             <Link href="/carica" className="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#566b3f] underline underline-offset-4">

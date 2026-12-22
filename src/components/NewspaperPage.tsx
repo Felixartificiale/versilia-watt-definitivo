@@ -236,7 +236,7 @@ export default function NewspaperPage({
         <div className="mt-[1.5cqw]">
           <div className="rule-thin" />
           <p className="eyebrow mt-[1cqw] text-center [font-size:1.2cqw] text-[#574a3f]">
-            Prudici · Condividi · Risparmia — sfoglia con le frecce o toccando i
+            Produci · Condividi · Risparmia — sfoglia con le frecce o toccando i
             bordi delle pagine
           </p>
         </div>
@@ -313,7 +313,7 @@ export default function NewspaperPage({
 
         {/* Tagline */}
         <div className="mt-[1.1cqw] flex items-center justify-between px-[4%]">
-          {["Prudici", "Condividi", "Risparmia"].map((t, i) => (
+          {["Produci", "Condividi", "Risparmia"].map((t, i) => (
             <span key={t} className="flex items-center gap-[0.9cqw]">
               {i > 0 && (
                 <span className="[font-size:1.6cqw] leading-none">●</span>
@@ -624,7 +624,7 @@ export default function NewspaperPage({
               Gazebo in piazza: sabato mattina, 9–12.
             </p>
             <p className="italic">
-              Prudici, condividi, risparmia. Nessuna promessa di guadagno: solo
+              Produci, condividi, risparmia. Nessuna promessa di guadagno: solo
               energia condivisa, misurata e rendicontata.
             </p>
           </div>
@@ -755,7 +755,46 @@ export default function NewspaperPage({
           ) : (
           <>
           {/* Lead */}
-          {lead && (
+          {lead && rest.length === 0 ? (
+            <article
+              className="group flex h-full cursor-pointer flex-col"
+              data-articolo={lead.id}
+              onClick={() => onOpenArticle(lead)}
+            >
+              <p className="eyebrow [font-size:1.3cqw] text-[#566b3f]">
+                {lead.category || def.name}
+              </p>
+              <h2 className="headline mt-[0.3cqw] [font-size:4.2cqw] leading-[1.03] font-semibold group-hover:underline">
+                {lead.title}
+              </h2>
+              {lead.subtitle && (
+                <p className="mt-[0.5cqw] [font-size:2.1cqw] leading-snug italic text-[#3a2f27]">
+                  {lead.subtitle}
+                </p>
+              )}
+              <div className="mt-[0.6cqw] border-y border-[#2b211a]/25 py-[0.35cqw]">
+                <Byline a={lead} />
+              </div>
+              {lead.imageUrl && (
+                <img
+                  src={lead.imageUrl}
+                  alt={lead.title}
+                  className="np-photo mt-[0.9cqw] aspect-[1.85/1] w-full shrink-0 object-cover transition-transform duration-500 group-hover:scale-[1.01]"
+                  loading="lazy"
+                />
+              )}
+              <div className="np-2col mt-[1cqw] flex-1 overflow-hidden [font-size:1.75cqw] leading-[1.42] text-justify">
+                {lead.content.split(/\n\s*\n/).map((para, i) => (
+                  <p key={i} className="mb-[0.65cqw]">
+                    {para.trim()}
+                  </p>
+                ))}
+              </div>
+              <p className="mt-[0.5cqw] text-right [font-size:1.25cqw] italic text-[#566b3f]">
+                Clicca per aprire l’articolo a tutto schermo →
+              </p>
+            </article>
+          ) : lead ? (
             <article
               className="group cursor-pointer"
               data-articolo={lead.id}
@@ -786,7 +825,7 @@ export default function NewspaperPage({
                 </div>
               </div>
             </article>
-          )}
+          ) : null}
 
           {/* Rest */}
           <div className="mt-[1.2cqw] border-t border-[#2b211a]/30 pt-[0.9cqw]">

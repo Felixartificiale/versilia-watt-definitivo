@@ -234,7 +234,7 @@ export default function Home() {
         <div className="mx-auto mt-4 max-w-[1240px] px-2">
           <div className="rule-double" />
           <div className="flex items-center justify-between px-[4%] py-2">
-            {["Prudici", "Condividi", "Risparmia"].map((t, i) => (
+            {["Produci", "Condividi", "Risparmia"].map((t, i) => (
               <span key={t} className="flex items-center gap-3">
                 {i > 0 && <span className="text-[10px]">●</span>}
                 <span className="eyebrow text-[clamp(9px,1.2vw,13px)] text-[#2b211a]">
@@ -385,7 +385,7 @@ export default function Home() {
           Comunità Ecologica di Camaiore · {formatDateShort(editionDate)}
         </p>
         <p className="mt-1 text-[12px] text-[#574a3f] italic">
-          Prudici, condividi, risparmia. Nessuna promessa di guadagno: energia
+          Produci, condividi, risparmia. Nessuna promessa di guadagno: energia
           condivisa, misurata e rendicontata.
         </p>
         <p className="mt-2 text-[11px] font-semibold tracking-[0.2em] uppercase text-[#566b3f]">

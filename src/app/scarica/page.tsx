@@ -173,7 +173,7 @@ export default async function ScaricaPage() {
 
             <div className="rule-double mt-8" />
             <p className="mt-3 text-center text-[11px] tracking-[0.18em] uppercase text-[#574a3f]">
-              Prudici · Condividi · Risparmia{membro ? ` · ciao ${membro.name}` : ""}
+              Produci · Condividi · Risparmia{membro ? ` · ciao ${membro.name}` : ""}
             </p>
           </div>
         </div>

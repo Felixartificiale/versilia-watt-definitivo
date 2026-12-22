@@ -96,7 +96,7 @@ export default function AuthModal({ initialTab, member, onAuthenticated, onLogou
             <p className="headline mt-2 text-2xl font-semibold">Ciao, {member.name}</p>
             <p className="mt-1 text-[14px] text-[#574a3f]">{member.email}</p>
             <p className="mt-4 text-[13px] leading-relaxed text-[#3a2f27] italic">
-              Fai parte della comunità ecologica di Camaiore. Prudici, condividi,
+              Fai parte della comunità ecologica di Camaiore. Produci, condividi,
               risparmia.
             </p>
             <button

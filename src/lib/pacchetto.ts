@@ -74,7 +74,7 @@ CONTENUTI IN QUESTO BACKUP
 ${contenuti}
 
 Versilia Watt — Comunità Ecologica di Camaiore
-Prudici, condividi, risparmia.
+Produci, condividi, risparmia.
 `;
 
 const ISTRUZIONI_PROGETTO = `VERSILIA WATT — progetto (codice sorgente)

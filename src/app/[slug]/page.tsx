@@ -421,7 +421,7 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
 
             <div className="rule-double mt-8" />
             <p className="mt-3 text-center text-[11px] tracking-[0.18em] uppercase text-[#574a3f]">
-              Prudici · Condividi · Risparmia
+              Produci · Condividi · Risparmia
             </p>
           </div>
 
@@ -445,7 +445,7 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
           Comunità Ecologica di Camaiore · cercamaiore@gmail.com
         </p>
         <p className="mt-1 text-[10px] tracking-[0.16em] uppercase text-[#574a3f]/80">
-          Prudici · Condividi · Risparmia
+          Produci · Condividi · Risparmia
         </p>
       </footer>
     </div>

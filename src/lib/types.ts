@@ -58,7 +58,7 @@ export const AUTHORS = [
   "Comune di Camaiore",
 ];
 
-export const TAGLINE = ["Prudici", "Condividi", "Risparmia"];
+export const TAGLINE = ["Produci", "Condividi", "Risparmia"];
 
 export function formatDateIt(d: Date | string): string {
   const date = typeof d === "string" ? new Date(d) : d;
