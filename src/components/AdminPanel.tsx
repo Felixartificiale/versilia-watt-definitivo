@@ -206,7 +206,7 @@ export default function AdminPanel({
         {/* Body */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-5">
           {sezione === "sito" ? (
-            <EditorPagine onChanged={onChanged} />
+            <EditorPagine />
           ) : form ? (
             /* Editor stile OpenOffice */
             <div className="mx-auto max-w-[920px] border border-[#2b211a]/40 bg-[#faf5e8] shadow-inner">
