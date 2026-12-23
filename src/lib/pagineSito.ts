@@ -429,8 +429,8 @@ export const SITO_PAGES: SitoPagina[] = [
     intro:
       "Che tu voglia entrare nella CER Camaiore, verificare la tua cabina primaria o proporre un'idea per il gazzettino Versilia Watt, il nostro unico canale ufficiale è la mail.",
     hero: {
-      src: "/images/contattaci.jpg",
-      alt: "Lo sportello informativo CER Camaiore",
+      src: "/images/contattaci-scrivici.jpg",
+      alt: "Una donna scrive una mail dalla terrazza e un volontario le risponde dalla finestra, con il paese e i tetti fotovoltaici sullo sfondo",
       caption: "Scrivici senza impegno: ti rispondiamo personalmente passo dopo passo.",
     },
     bullets: [
