@@ -1,78 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ARTICOLI_ATTO } from "@/lib/attoCostitutivo";
 
 export const metadata: Metadata = {
-  title: "Statuto · CER Camaiore",
+  title: "Atto costitutivo · CER Camaiore",
   description:
-    "Statuto della Comunità Ecologica di Camaiore: finalità, soci, organi, assemblea e ripartizione degli incentivi.",
+    "L'atto costitutivo della Comunità Energetica Rinnovabile Camaiore, sottoscritto il 29 ottobre 2025: fondatori, oggetto, soci e primo Consiglio Direttivo.",
 };
 
-const ARTICOLI = [
+const FONDATORI = [
+  { nome: "Comune di Camaiore", chi: "Marcello Pierucci, Sindaco pro tempore" },
   {
-    n: "Art. 1",
-    titolo: "Costituzione e denominazione",
-    testo:
-      "È costituita l'associazione senza scopo di lucro «Comunità Ecologica di Camaiore», che opera con il nome di Versilia Watt. L'associazione ha sede nel Comune di Camaiore e non ha fini di lucro.",
+    nome: "Venerabile Confraternita di Misericordia Capezzano Pianore",
+    chi: "Vincenzo Palagi, amministratore unico",
   },
+  { nome: "Pluriservizi Camaiore Spa", chi: "Riccardo Pardini, amministratore unico" },
   {
-    n: "Art. 2",
-    titolo: "Finalità",
-    testo:
-      "L'associazione promuove la produzione, l'autoconsumo e la condivisione di energia rinnovabile sul territorio comunale, la riduzione dei consumi, la lotta alla povertà energetica e la diffusione della cultura dell'energia condivisa, in particolare attraverso una Comunità Energetica Rinnovabile (CER).",
+    nome: "Associazione Albergatori Lido di Camaiore",
+    chi: "Maria Bracciotti, amministratore unico",
   },
+  { nome: "Consorzio Riviera Toscana Lido di Camaiore", chi: "Marco Daddio, presidente" },
   {
-    n: "Art. 3",
-    titolo: "Attività",
-    testo:
-      "Per il raggiungimento delle finalità l'associazione: gestisce lo sportello energia; realizza attività di informazione e formazione, anche nelle scuole; accompagna i soci nelle pratiche di adesione; collabora con il Comune, le imprese e le associazioni del territorio; redige e pubblica il gazzettino «Versilia Watt».",
-  },
-  {
-    n: "Art. 4",
-    titolo: "Soci",
-    testo:
-      "Possono aderire persone fisiche, imprese, enti e associazioni che abbiano un'utenza elettrica nella zona di riferimento della comunità. L'adesione è gratuita ed è subordinata all'accettazione del presente statuto. La quota associativa annuale è stabilita dall'assemblea.",
-  },
-  {
-    n: "Art. 5",
-    titolo: "Diritti e doveri dei soci",
-    testo:
-      "I soci partecipano alle assemblee, votano il bilancio, consultano i dati di produzione e di ripartizione degli incentivi e possono recedere in ogni momento senza penali. Sono tenuti al rispetto dello statuto e del regolamento.",
-  },
-  {
-    n: "Art. 6",
-    titolo: "Organi dell'associazione",
-    testo:
-      "Sono organi dell'associazione: l'Assemblea dei soci, il Consiglio Direttivo e il Collegio dei revisori. Le cariche sono gratuite.",
-  },
-  {
-    n: "Art. 7",
-    titolo: "Assemblea dei soci",
-    testo:
-      "L'assemblea è convocata almeno una volta l'anno; le sedute sono aperte ai soci e il verbale è pubblicato entro tre giorni. Delibera sul bilancio, sullo statuto, sul regolamento e sulla ripartizione degli incentivi.",
-  },
-  {
-    n: "Art. 8",
-    titolo: "Consiglio Direttivo",
-    testo:
-      "Il Consiglio Direttivo è composto dai soci eletti dall'assemblea e resta in carica tre anni. Al suo interno sono nominati il Presidente e il Vicepresidente. Il Consiglio dà attuazione alle delibere assembleari e cura la gestione ordinaria.",
-  },
-  {
-    n: "Art. 9",
-    titolo: "Ripartizione degli incentivi",
-    testo:
-      "Gli incentivi riconosciuti dal GSE sull'energia condivisa sono ripartiti secondo il regolamento approvato dall'assemblea, che destina una quota alla gestione, una ai soci produttori, una ai soci consumatori e una a progetti sociali e ambientali sul territorio.",
-  },
-  {
-    n: "Art. 10",
-    titolo: "Trasparenza",
-    testo:
-      "Bilancio, verbali e dati di produzione sono depositati presso la sede e consultabili dai soci. L'associazione pubblica periodicamente i dati di produzione, condivisione e ripartizione degli incentivi.",
-  },
-  {
-    n: "Art. 11",
-    titolo: "Modifiche allo statuto e scioglimento",
-    testo:
-      "Le modifiche allo statuto sono deliberate dall'assemblea con la maggioranza qualificata prevista dal regolamento. In caso di scioglimento, il patrimonio residuo è devoluto ad associazioni con finalità analoghe.",
+    nome: "In nome proprio",
+    chi: "Paolo Pardini, Daniele Tofanelli, Nicola Raffaelli, Sara Pescaglini",
   },
 ];
 
@@ -101,62 +51,93 @@ export default function StatutoPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-[820px] px-4 py-8">
+      <main className="mx-auto max-w-[960px] px-4 py-8">
         <div className="paper-texture px-5 py-9 shadow-[0_18px_40px_-24px_rgba(43,33,26,0.5)] sm:px-12">
-          <div className="rule-double" />
+          <div className="flex items-baseline justify-between text-[#574a3f]">
+            <span className="eyebrow text-[10px]">Versilia Watt</span>
+            <span className="eyebrow text-[10px]">Documento ufficiale</span>
+          </div>
+          <div className="rule-double mt-2" />
+          <h1 className="headline mt-5 text-center text-[clamp(38px,7.5vw,72px)] leading-[0.95] font-semibold">
+            L&apos;atto costitutivo
+          </h1>
+          <p className="mx-auto mt-4 max-w-[640px] text-center text-[19px] leading-snug italic text-balance text-[#3a2f27]">
+            Il 29 ottobre 2025, nel palazzo municipale di Camaiore, nasce la Comunità Energetica
+            Rinnovabile Camaiore
+          </p>
+          <div className="rule-double mt-5" />
 
-          <div className="mt-6 flex flex-col items-center gap-4 sm:flex-row sm:items-center">
-            <img
-              src="/images/statuto-cer.svg"
-              alt="Statuto CER Camaiore"
-              className="h-28 w-28 shrink-0"
-            />
-            <div className="text-center sm:text-left">
-              <p className="eyebrow text-[10px] text-[#1B4B8F]">Documento ufficiale</p>
-              <h1 className="headline mt-1 text-[clamp(26px,4vw,38px)] leading-tight font-semibold">
-                Statuto dell&apos;associazione
-              </h1>
-              <p className="mt-1 text-[13px] tracking-[0.1em] uppercase text-[#574a3f]">
-                Comunità Energetica Rinnovabile · CER Camaiore
-              </p>
+          <div className="mt-6 grid gap-6 sm:grid-cols-[1fr_1.9fr]">
+            <div className="text-center">
+              <img
+                src="/images/logo-cer-camaiore.svg"
+                alt="Logo CER Camaiore, Comunità Energetica Rinnovabile"
+                className="mx-auto w-40"
+              />
+              <a
+                href="/documenti/statuto-cer-camaiore.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-block bg-[#2b211a] px-4 py-2.5 text-[10px] font-semibold tracking-[0.18em] uppercase text-[#faf5e8] hover:bg-[#566b3f]"
+              >
+                Apri il PDF originale
+              </a>
             </div>
+            <section className="border border-[#2b211a] px-4 py-3">
+              <h2 className="headline border-b border-[#2b211a] pb-1.5 text-[21px] font-semibold uppercase">
+                I fondatori
+              </h2>
+              <dl>
+                {FONDATORI.map((f) => (
+                  <div key={f.nome} className="border-b border-[#2b211a]/25 py-1.5 last:border-0">
+                    <dt className="text-[15.5px] leading-snug font-semibold">{f.nome}</dt>
+                    <dd className="text-[15px] leading-snug text-[#574a3f]">{f.chi}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
           </div>
 
-          <div className="rule-thin mt-6" />
-
-          <p className="mt-4 text-[15.5px] leading-relaxed text-[#3a2f27] italic">
-            Testo sintetico dello statuto per la consultazione online. Il documento integrale,
-            firmato dai soci fondatori, è depositato presso la sede dell&apos;associazione e
-            disponibile allo sportello energia.
+          <div className="rule-double mt-7" />
+          <p className="mt-3 text-center text-[17px] italic">
+            «I comparenti convengono e stipulano quanto segue»
           </p>
 
-          <div className="mt-7 space-y-5">
-            {ARTICOLI.map((a) => (
-              <section key={a.n}>
-                <div className="flex items-baseline gap-3">
-                  <span className="eyebrow shrink-0 text-[9px] text-[#1B4B8F]">{a.n}</span>
-                  <h2 className="headline text-[18px] leading-tight font-semibold">{a.titolo}</h2>
-                </div>
-                <p className="mt-1.5 border-l-2 border-[#1B4B8F]/30 pl-3 text-[15px] leading-relaxed">
-                  {a.testo}
-                </p>
+          <div lang="it" className="np-colonne mt-5 text-[16px] leading-[1.45] sm:columns-2 sm:[column-gap:2rem]">
+            {ARTICOLI_ATTO.map((a) => (
+              <section key={a.n} className="mb-6">
+                <h2 className="mb-2 break-after-avoid border-t border-[#2b211a] pt-2 text-left">
+                  <span className="eyebrow block text-[10px] text-[#566b3f]">Articolo {a.n}</span>
+                  <span className="headline block text-[22px] leading-tight font-semibold">
+                    {a.titolo}
+                  </span>
+                </h2>
+                {a.paragrafi.map((p) => (
+                  <p key={p} className="mb-2">
+                    {p}
+                  </p>
+                ))}
               </section>
             ))}
           </div>
 
-          <div className="mt-8 border border-[#1B4B8F]/40 bg-[#1B4B8F]/5 p-4">
-            <p className="text-[14px] leading-relaxed">
-              <strong>Per richiedere il testo integrale</strong> o chiarimenti sugli articoli, scrivi
-              allo sportello energia oppure partecipa a una delle assemblee: le sedute sono aperte ai
-              soci e il verbale viene pubblicato.
-            </p>
-            <Link
-              href="/contattaci"
-              className="mt-2 inline-block bg-[#566b3f] px-4 py-2.5 text-[10px] font-semibold tracking-[0.18em] uppercase text-[#faf5e8] hover:bg-[#3d4d2c]"
-            >
-              Contatta lo sportello
+          <div className="rule-thin" />
+          <p className="mt-4 text-center text-[15px] leading-relaxed">
+            <em>Letto, approvato e sottoscritto.</em> [Firme omesse]
+            <br />
+            Registrato all&apos;Agenzia delle Entrate, Ufficio Territoriale di Viareggio, il
+            10/11/2025 al n. 711 serie 3.
+          </p>
+
+          <aside className="mt-6 border border-[#2b211a]/50 px-4 py-3 text-[14.5px] leading-relaxed">
+            Gli articoli riportano il testo della copia per la pubblicazione, senza dati personali;
+            i titoli e il riquadro dei fondatori sono a cura della redazione. Lo statuto di 21
+            articoli, allegato «A» dell&apos;atto, non fa parte di questa copia:{" "}
+            <Link href="/contattaci" className="font-semibold underline underline-offset-2">
+              richiedilo all&apos;associazione
             </Link>
-          </div>
+            .
+          </aside>
 
           <div className="rule-double mt-8" />
           <p className="mt-3 text-center text-[11px] tracking-[0.18em] uppercase text-[#574a3f]">

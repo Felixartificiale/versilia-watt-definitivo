@@ -177,6 +177,26 @@ body {
   }
 }
 
+.np-4col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 0.9rem;
+}
+@container (min-width: 430px) {
+  .np-4col {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+  }
+}
+
+/* Colonne di giornale separate da un filetto */
+.np-colonne {
+  column-gap: 2.4cqw;
+  column-rule: 1px solid rgba(43, 33, 26, 0.35);
+  text-align: justify;
+  hyphens: auto;
+}
+
 .dotted-leader {
   display: flex;
   align-items: baseline;

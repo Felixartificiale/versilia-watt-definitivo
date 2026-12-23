@@ -100,6 +100,11 @@ Il pulsante **✎ Redazione** apre il pannello per:
 
 Bozze e articoli pubblicati sono distinti dal campo `status` della tabella `articles`.
 
+I quattro **contatori della Comunità** (energia condivisa, soci, CO₂ evitata, risparmio)
+si modificano dal pannello Redazione e sono salvati nel database, tabella `contatori`:
+bollettino, piè di pagina e ticker mostrano gli stessi valori a tutti i visitatori.
+La tabella viene creata automaticamente al primo salvataggio.
+
 ---
 
 ## 5. Soci
