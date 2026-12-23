@@ -96,13 +96,6 @@ export default function RedazioneLogin({ onAutenticato, onClose }: Props) {
           >
             {busy ? "Verifica…" : "Entra nella redazione"}
           </button>
-
-          <p className="mt-3 text-[11px] leading-snug text-[#574a3f]">
-            La password si imposta con la variabile d&apos;ambiente{" "}
-            <code className="bg-[#2b211a]/10 px-1">REDAZIONE_PASSWORD</code>. Quella predefinita è
-            <code className="mx-1 bg-[#2b211a]/10 px-1">versilia2026</code>: cambiala prima di
-            pubblicare il sito.
-          </p>
         </form>
       </div>
     </div>
