@@ -31,429 +31,462 @@ const EMPTY: FormState = {
   title: "",
   subtitle: "",
   content: "",
-  category: "Politica",
+  category: "La CER",
   author: AUTHORS[0],
   imageUrl: "",
-  pageNumber: 1,
+  pageNumber: 2,
   isFeatured: false,
   status: "published",
 };
 
-export default function AdminPanel({ articles, onClose, onChanged, initialEditId = null }: Props) {
-  const [form, setForm] = useState<FormState>(EMPTY);
+export default function AdminPanel({
+  articles,
+  onClose,
+  onChanged,
+  initialEditId,
+}: Props) {
+  const [sezione, setSezione] = useState<"giornale" | "sito">("giornale");
+  const [paginaAttiva, setPaginaAttiva] = useState<number | "archivio" | "tutte">("tutte");
+  const [form, setForm] = useState<FormState | null>(null);
   const [saving, setSaving] = useState(false);
-  const [filter, setFilter] = useState<"all" | "published" | "draft">("all");
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
+  const [msg, setMsg] = useState<string | null>(null);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [onClose]);
+    if (!initialEditId) return;
+    const found = articles.find((a) => a.id === initialEditId);
+    if (found) {
+      setSezione("giornale");
+      openEdit(found);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialEditId]);
 
-  const set = <K extends keyof FormState>(key: K, value: FormState[K]) => {
-    setForm((f) => ({ ...f, [key]: value }));
-    setSuccess("");
-  };
-
-  const edit = (a: Article) => {
+  const openEdit = (a: Article) => {
+    setMsg(null);
     setForm({
       id: a.id,
       title: a.title,
-      subtitle: a.subtitle ?? "",
+      subtitle: a.subtitle || "",
       content: a.content,
       category: a.category,
       author: a.author,
-      imageUrl: a.imageUrl ?? "",
+      imageUrl: a.imageUrl || "",
       pageNumber: a.pageNumber,
       isFeatured: a.isFeatured,
       status: a.status === "draft" ? "draft" : "published",
     });
-    setError("");
-    setSuccess("");
   };
 
-  // Arrivo da /redazione/contenuti: apre già l'articolo scelto.
-  useEffect(() => {
-    if (initialEditId === null) return;
-    const trovato = articles.find((a) => a.id === initialEditId);
-    if (trovato) edit(trovato);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialEditId]);
+  const openNew = (pageNumber?: number) => {
+    setMsg(null);
+    setForm({
+      ...EMPTY,
+      pageNumber: pageNumber ?? (typeof paginaAttiva === "number" ? paginaAttiva : 2),
+    });
+  };
 
-  const save = async (status: "draft" | "published") => {
-    if (!form.title.trim()) {
-      setError("Il titolo è obbligatorio, anche per una bozza.");
-      return;
-    }
-    if (status === "published" && !form.content.trim()) {
-      setError("Per pubblicare serve anche il testo dell'articolo.");
+  const saveArticle = async (nextStatus?: "draft" | "published") => {
+    if (!form) return;
+    if (!form.title.trim() || !form.content.trim()) {
+      setMsg("Inserisci almeno titolo e testo dell'articolo.");
       return;
     }
     setSaving(true);
-    setError("");
+    setMsg(null);
+    const payload = {
+      ...form,
+      status: nextStatus ?? form.status,
+    };
     try {
-      const payload = {
-        title: form.title.trim(),
-        subtitle: form.subtitle.trim(),
-        content: form.content.trim(),
-        category: form.category,
-        author: form.author,
-        imageUrl: form.imageUrl.trim(),
-        pageNumber: form.pageNumber,
-        isFeatured: form.isFeatured,
-        status,
-      };
-      const res = await fetch(
-        form.id ? `/api/articles/${form.id}` : "/api/articles",
-        {
-          method: form.id ? "PATCH" : "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        }
+      const url = form.id ? `/api/articles/${form.id}` : "/api/articles";
+      const method = form.id ? "PUT" : "POST";
+      const res = await fetch(url, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        setMsg(err.error || "Errore durante il salvataggio.");
+        return;
+      }
+      setMsg(
+        nextStatus === "draft"
+          ? "Articolo archiviato tra le bozze."
+          : nextStatus === "published"
+            ? "Articolo pubblicato online!"
+            : "Modifiche salvate."
       );
-      if (!res.ok) throw new Error("Errore");
-      setSuccess(
-        status === "draft"
-          ? "Bozza salvata: la pubblichi quando vuoi, anche tra giorni."
-          : form.id
-            ? "Articolo aggiornato e online."
-            : "Articolo pubblicato: è già nel gazzettino."
-      );
-      setForm(EMPTY);
+      setForm({ ...form, status: payload.status });
       onChanged();
     } catch {
-      setError("Impossibile salvare. Riprova.");
+      setMsg("Errore di rete durante il salvataggio.");
     } finally {
       setSaving(false);
     }
   };
 
-  const remove = async (a: Article) => {
-    if (!confirm(`Eliminare l'articolo "${a.title}"?`)) return;
+  const deleteArticle = async () => {
+    if (!form?.id) return;
+    if (!window.confirm(`Vuoi eliminare definitivamente "${form.title}"?`)) return;
+    setSaving(true);
     try {
-      await fetch(`/api/articles/${a.id}`, { method: "DELETE" });
-      if (form.id === a.id) setForm(EMPTY);
+      const res = await fetch(`/api/articles/${form.id}`, { method: "DELETE" });
+      if (!res.ok) {
+        setMsg("Impossibile eliminare l'articolo.");
+        return;
+      }
+      setForm(null);
       onChanged();
-    } catch {
-      setError("Impossibile eliminare.");
+    } finally {
+      setSaving(false);
     }
   };
 
-  const inputCls =
-    "w-full border border-[#2b211a]/30 bg-transparent px-3 py-2 font-sans text-sm outline-none placeholder:text-[#574a3f]/50 focus:border-[#566b3f]";
+  const bozze = articles.filter((a) => a.status === "draft");
+  const filtrati = articles.filter((a) => {
+    if (paginaAttiva === "archivio") return a.status === "draft";
+    if (paginaAttiva === "tutte") return a.status !== "draft";
+    return a.pageNumber === paginaAttiva && a.status !== "draft";
+  });
 
   return (
     <div
-      className="fixed inset-0 z-[110] flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#2b211a]/75 p-2 sm:p-4"
       onClick={onClose}
     >
       <div
-        className="animate-modal-in paper-texture flex max-h-[94vh] w-full max-w-4xl flex-col overflow-hidden shadow-2xl"
+        className="paper-texture relative flex h-[94vh] w-full max-w-[1280px] flex-col overflow-hidden border-2 border-[#2b211a] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#2b211a]/20 px-5 py-3 sm:px-7">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2b211a] bg-[#f2ead6] px-4 py-2.5">
           <div>
-            <h2 className="headline text-2xl font-black">Redazione</h2>
-            <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-[#574a3f]">
-              Versilia Watt · pubblica e gestisci gli articoli del gazzettino
-            </p>
+            <p className="eyebrow text-[10px] text-[#566b3f]">Redazione</p>
+            <h2 className="headline text-xl font-semibold leading-tight text-[#2b211a]">
+              Versilia Watt · CER Camaiore
+            </h2>
           </div>
-          <div className="flex items-center gap-2">
-            <a
-              href="/codice"
-              target="_blank"
-              rel="noreferrer"
-              className="hidden border border-[#2b211a]/40 px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] uppercase text-[#2b211a] transition-colors hover:border-[#2b211a] sm:block"
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              onClick={() => {
+                setSezione("giornale");
+                setForm(null);
+              }}
+              className={`border px-3 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors ${
+                sezione === "giornale"
+                  ? "border-[#2b211a] bg-[#2b211a] text-[#faf5e8]"
+                  : "border-[#2b211a]/40 text-[#2b211a] hover:border-[#2b211a]"
+              }`}
             >
-              Codice
-            </a>
-            <a
-              href="/carica"
-              target="_blank"
-              rel="noreferrer"
-              className="hidden border border-[#1B4B8F] bg-[#1B4B8F] px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] uppercase text-white transition-colors hover:bg-[#153a70] sm:block"
+              Gazzettino
+            </button>
+            <button
+              onClick={() => {
+                setSezione("sito");
+                setForm(null);
+              }}
+              className={`border px-3 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors ${
+                sezione === "sito"
+                  ? "border-[#2b211a] bg-[#2b211a] text-[#faf5e8]"
+                  : "border-[#2b211a]/40 text-[#2b211a] hover:border-[#2b211a]"
+              }`}
             >
-              ⇧ Archivi
-            </a>
-            <a
-              href="/redazione/contenuti"
-              target="_blank"
-              rel="noreferrer"
-              className="hidden border border-[#2b211a]/40 px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] uppercase text-[#2b211a] transition-colors hover:border-[#2b211a] sm:block"
-            >
-              Analisi testi
-            </a>
+              Pagine del sito
+            </button>
             <button
               onClick={onClose}
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#2b211a] text-lg text-[#faf5e8] transition-transform hover:scale-105"
-              aria-label="Chiudi"
+              className="border border-[#2b211a]/50 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase hover:bg-[#2b211a] hover:text-[#faf5e8]"
             >
-              ×
+              Chiudi ×
             </button>
           </div>
         </div>
 
-        <div className="grid flex-1 overflow-hidden md:grid-cols-[1fr_320px]">
-          {/* Form */}
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              save("published");
-            }}
-            className="space-y-3 overflow-y-auto px-5 py-4 sm:px-7"
-          >
-            <div>
-              <label className="font-sans text-[10px] font-bold tracking-[0.2em] uppercase text-[#574a3f]">
-                Titolo *
-              </label>
-              <input
-                value={form.title}
-                onChange={(e) => set("title", e.target.value)}
-                placeholder="Titolo dell'articolo"
-                className={inputCls}
-              />
-            </div>
-            <div>
-              <label className="font-sans text-[10px] font-bold tracking-[0.2em] uppercase text-[#574a3f]">
-                Sottotitolo
-              </label>
-              <input
-                value={form.subtitle}
-                onChange={(e) => set("subtitle", e.target.value)}
-                placeholder="Sottotitolo o sommario"
-                className={inputCls}
-              />
-            </div>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div>
-                <label className="font-sans text-[10px] font-bold tracking-[0.2em] uppercase text-[#574a3f]">
-                  Sezione
-                </label>
-                <select
-                  value={form.category}
-                  onChange={(e) => set("category", e.target.value)}
-                  className={inputCls}
-                >
-                  {CATEGORIES.map((c) => (
-                    <option key={c} value={c}>
-                      {c}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label className="font-sans text-[10px] font-bold tracking-[0.2em] uppercase text-[#574a3f]">
-                  Pagina
-                </label>
-                <select
-                  value={form.pageNumber}
-                  onChange={(e) => set("pageNumber", Number(e.target.value))}
-                  className={inputCls}
-                >
-                  {PAGES.map((p) => (
-                    <option key={p.n} value={p.n}>
-                      {p.n} · {p.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label className="font-sans text-[10px] font-bold tracking-[0.2em] uppercase text-[#574a3f]">
-                  Autore
-                </label>
-                <select
-                  value={form.author}
-                  onChange={(e) => set("author", e.target.value)}
-                  className={inputCls}
-                >
-                  {AUTHORS.map((a) => (
-                    <option key={a} value={a}>
-                      {a}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className="flex items-end pb-1">
-                <label className="flex cursor-pointer items-center gap-2 font-sans text-xs font-semibold">
-                  <input
-                    type="checkbox"
-                    checked={form.isFeatured}
-                    onChange={(e) => set("isFeatured", e.target.checked)}
-                    className="h-4 w-4 accent-[#566b3f]"
-                  />
-                  In evidenza (copertina)
-                </label>
-              </div>
-            </div>
-            <div>
-              <label className="font-sans text-[10px] font-bold tracking-[0.2em] uppercase text-[#574a3f]">
-                URL immagine
-              </label>
-              <input
-                value={form.imageUrl}
-                onChange={(e) => set("imageUrl", e.target.value)}
-                placeholder="https://..."
-                className={inputCls}
-              />
-              {form.imageUrl && (
-                <img
-                  src={form.imageUrl}
-                  alt="Anteprima"
-                  className="mt-2 aspect-[16/7] w-full object-cover"
-                />
-              )}
-            </div>
-            <div>
-              <label className="font-sans text-[10px] font-bold tracking-[0.2em] uppercase text-[#574a3f]">
-                Contenuto * (un paragrafo per riga vuota)
-              </label>
-              <textarea
-                value={form.content}
-                onChange={(e) => set("content", e.target.value)}
-                placeholder="Scrivi qui il testo dell'articolo..."
-                rows={9}
-                className={`${inputCls} font-serif leading-relaxed`}
-              />
-            </div>
-            {error && (
-              <p className="font-sans text-xs font-semibold text-[#566b3f]">
-                {error}
-              </p>
-            )}
-            {success && (
-              <p className="font-sans text-xs font-semibold text-emerald-700">
-                {success}
-              </p>
-            )}
-            <div className="flex flex-wrap items-center gap-2 pb-2">
-              <button
-                type="submit"
-                disabled={saving}
-                className="bg-[#566b3f] px-6 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#faf5e8] transition-colors hover:bg-[#3d4d2c] disabled:opacity-50"
-              >
-                {saving ? "Salvataggio..." : "Pubblica ora"}
-              </button>
-              <button
-                type="button"
-                disabled={saving}
-                onClick={() => save("draft")}
-                className="border border-[#2b211a]/50 px-5 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase transition-colors hover:border-[#2b211a] disabled:opacity-50"
-              >
-                Salva come bozza
-              </button>
-              {form.id && (
-                <button
-                  type="button"
-                  onClick={() => setForm(EMPTY)}
-                  className="px-3 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f] underline underline-offset-4 hover:text-[#2b211a]"
-                >
-                  Nuovo
-                </button>
-              )}
-            </div>
-            <p className="pb-2 text-[11px] leading-snug text-[#574a3f] italic">
-              Una bozza resta salvata nel database e non compare nel giornale
-              finché non premi «Pubblica ora».
-            </p>
-          </form>
-
-          {/* Article list */}
-          <aside className="hidden flex-col border-l border-[#2b211a]/20 md:flex">
-            <div className="border-b border-[#2b211a]/15 px-4 py-2.5">
-              <details className="mb-2">
-                <summary className="cursor-pointer text-[10px] font-bold tracking-[0.2em] uppercase text-[#1B4B8F]">
-                  Pagine del sito — modifica tutti i testi
-                </summary>
-                <EditorPagine />
-              </details>
-              <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#574a3f]">
-                Redazione ({articles.length})
-              </p>
-              <div className="mt-2 flex gap-1">
-                {(
-                  [
-                    ["all", "Tutti"],
-                    ["published", "Online"],
-                    ["draft", "Bozze"],
-                  ] as const
-                ).map(([key, label]) => {
-                  const count =
-                    key === "all"
-                      ? articles.length
-                      : articles.filter((a) =>
-                          key === "draft"
-                            ? a.status === "draft"
-                            : a.status !== "draft"
-                        ).length;
-                  return (
+        {/* Body */}
+        <div className="flex-1 overflow-y-auto p-4 sm:p-5">
+          {sezione === "sito" ? (
+            <EditorPagine onChanged={onChanged} />
+          ) : form ? (
+            /* Editor stile OpenOffice */
+            <div className="mx-auto max-w-[920px] border border-[#2b211a]/40 bg-[#faf5e8] shadow-inner">
+              {/* Barra strumenti in alto */}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2b211a]/30 bg-[#ece3cd] px-4 py-2.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    onClick={() => saveArticle()}
+                    disabled={saving}
+                    className="border border-[#2b211a] bg-[#2b211a] px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-[#faf5e8] uppercase hover:opacity-90 disabled:opacity-50"
+                  >
+                    Salva
+                  </button>
+                  <button
+                    onClick={() => saveArticle("published")}
+                    disabled={saving}
+                    className="border border-[#3f5a2c] bg-[#4c6b36] px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-white uppercase hover:opacity-90 disabled:opacity-50"
+                  >
+                    Pubblica
+                  </button>
+                  <button
+                    onClick={() => saveArticle("draft")}
+                    disabled={saving}
+                    className="border border-[#1d4ed8] bg-[#2563eb] px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-white uppercase hover:opacity-90 disabled:opacity-50"
+                  >
+                    Archivia
+                  </button>
+                  {form.id && (
                     <button
-                      key={key}
-                      onClick={() => setFilter(key)}
-                      className={`border px-2 py-1 text-[9px] font-semibold tracking-[0.14em] uppercase transition-colors ${
-                        filter === key
+                      onClick={deleteArticle}
+                      disabled={saving}
+                      className="border border-[#991b1b] bg-[#b91c1c] px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-white uppercase hover:opacity-90 disabled:opacity-50"
+                    >
+                      Elimina
+                    </button>
+                  )}
+                </div>
+                <button
+                  onClick={() => setForm(null)}
+                  className="text-[11px] font-semibold tracking-[0.14em] uppercase underline"
+                >
+                  ← Torna alle pagine
+                </button>
+              </div>
+
+              {msg && (
+                <div className="border-b border-[#566b3f]/30 bg-[#eef3e6] px-4 py-2 text-sm text-[#2b211a]">
+                  {msg}
+                </div>
+              )}
+
+              {/* Foglio di scrittura */}
+              <div className="space-y-3 p-4 sm:p-6">
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  <label className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#574a3f]">
+                    Pagina
+                    <select
+                      value={form.pageNumber}
+                      onChange={(e) => setForm({ ...form, pageNumber: Number(e.target.value) })}
+                      className="mt-1 w-full border border-[#2b211a]/40 bg-white px-2 py-1.5 text-sm font-normal normal-case tracking-normal text-[#2b211a]"
+                    >
+                      {PAGES.map((p) => (
+                        <option key={p.n} value={p.n}>
+                          Pag. {p.n} · {p.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#574a3f]">
+                    Sezione
+                    <select
+                      value={form.category}
+                      onChange={(e) => setForm({ ...form, category: e.target.value })}
+                      className="mt-1 w-full border border-[#2b211a]/40 bg-white px-2 py-1.5 text-sm font-normal normal-case tracking-normal text-[#2b211a]"
+                    >
+                      {CATEGORIES.map((c) => (
+                        <option key={c} value={c}>
+                          {c}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#574a3f]">
+                    Firma
+                    <select
+                      value={form.author}
+                      onChange={(e) => setForm({ ...form, author: e.target.value })}
+                      className="mt-1 w-full border border-[#2b211a]/40 bg-white px-2 py-1.5 text-sm font-normal normal-case tracking-normal text-[#2b211a]"
+                    >
+                      {AUTHORS.map((a) => (
+                        <option key={a} value={a}>
+                          {a}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="flex items-end gap-2 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#574a3f]">
+                    <input
+                      type="checkbox"
+                      checked={form.isFeatured}
+                      onChange={(e) => setForm({ ...form, isFeatured: e.target.checked })}
+                      className="h-4 w-4 accent-[#2b211a]"
+                    />
+                    In evidenza
+                  </label>
+                </div>
+
+                <input
+                  type="text"
+                  placeholder="Titolo dell'articolo..."
+                  value={form.title}
+                  onChange={(e) => setForm({ ...form, title: e.target.value })}
+                  className="headline w-full border-b border-[#2b211a]/30 bg-transparent py-2 text-2xl font-semibold text-[#2b211a] outline-none placeholder:text-[#2b211a]/35"
+                />
+
+                <input
+                  type="text"
+                  placeholder="Sottotitolo / occhiello..."
+                  value={form.subtitle}
+                  onChange={(e) => setForm({ ...form, subtitle: e.target.value })}
+                  className="w-full border-b border-[#2b211a]/20 bg-transparent py-1.5 text-base italic text-[#3a2f27] outline-none placeholder:text-[#3a2f27]/40"
+                />
+
+                <input
+                  type="text"
+                  placeholder="URL immagine (es. /images/cer-spiegata-semplice.jpg)"
+                  value={form.imageUrl}
+                  onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
+                  className="w-full border border-[#2b211a]/25 bg-white px-2.5 py-1.5 text-sm text-[#2b211a] outline-none"
+                />
+
+                <textarea
+                  rows={14}
+                  placeholder="Scrivi qui il testo dell'articolo..."
+                  value={form.content}
+                  onChange={(e) => setForm({ ...form, content: e.target.value })}
+                  className="w-full resize-y border border-[#2b211a]/30 bg-white p-4 font-serif text-[15px] leading-relaxed text-[#2b211a] outline-none"
+                />
+              </div>
+            </div>
+          ) : (
+            /* Vista principale: Mini-giornalino in alto + Lista articoli + Mini-sito */
+            <div className="space-y-6">
+              {/* Mini-giornalino: tutte le pagine aperte */}
+              <div>
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="headline text-base font-semibold uppercase tracking-[0.08em]">
+                    Mini-giornalino · Versilia Watt
+                  </h3>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      onClick={() => setPaginaAttiva("tutte")}
+                      className={`border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] ${
+                        paginaAttiva === "tutte"
                           ? "border-[#2b211a] bg-[#2b211a] text-[#faf5e8]"
-                          : "border-[#2b211a]/30 text-[#574a3f] hover:border-[#2b211a]"
+                          : "border-[#2b211a]/35 hover:border-[#2b211a]"
                       }`}
                     >
-                      {label} {count}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-            <div className="flex-1 overflow-y-auto">
-              {[...articles]
-                .filter((a) =>
-                  filter === "all"
-                    ? true
-                    : filter === "draft"
-                      ? a.status === "draft"
-                      : a.status !== "draft"
-                )
-                .sort((a, b) => a.pageNumber - b.pageNumber || b.id - a.id)
-                .map((a) => (
-                  <div
-                    key={a.id}
-                    className={`group flex items-start gap-2 border-b border-[#2b211a]/10 px-4 py-2.5 ${
-                      form.id === a.id ? "bg-[#566b3f]/10" : ""
-                    }`}
-                  >
-                    <button
-                      onClick={() => edit(a)}
-                      className="flex-1 text-left"
-                    >
-                      <span className="flex items-center gap-1.5 font-sans text-[9px] font-bold tracking-[0.18em] uppercase text-[#566b3f]">
-                        Pag. {a.pageNumber} · {a.category}
-                        {a.status === "draft" && (
-                          <span className="border border-[#574a3f] px-1 py-px text-[8px] tracking-[0.1em] text-[#574a3f]">
-                            BOZZA
-                          </span>
-                        )}
-                      </span>
-                      <span className="headline block text-[13px] leading-tight font-bold group-hover:underline">
-                        {a.title}
-                      </span>
+                      Tutti ({articles.length - bozze.length})
                     </button>
                     <button
-                      onClick={() => remove(a)}
-                      className="mt-0.5 shrink-0 font-sans text-[11px] text-[#574a3f] transition-colors hover:text-[#566b3f]"
-                      aria-label="Elimina"
+                      onClick={() => setPaginaAttiva("archivio")}
+                      className={`border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] ${
+                        paginaAttiva === "archivio"
+                          ? "border-[#1d4ed8] bg-[#2563eb] text-white"
+                          : "border-[#2563eb] text-[#1d4ed8] hover:bg-[#eff6ff]"
+                      }`}
                     >
-                      ✕
+                      Archivio / Bozze ({bozze.length})
+                    </button>
+                    <button
+                      onClick={() => openNew()}
+                      className="border border-[#3f5a2c] bg-[#4c6b36] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white hover:opacity-90"
+                    >
+                      + Nuovo articolo
                     </button>
                   </div>
-                ))}
+                </div>
+
+                <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 md:grid-cols-7">
+                  {PAGES.map((p) => {
+                    const count = articles.filter(
+                      (a) => a.pageNumber === p.n && a.status !== "draft"
+                    ).length;
+                    const active = paginaAttiva === p.n;
+                    return (
+                      <button
+                        key={p.n}
+                        onClick={() => setPaginaAttiva(p.n)}
+                        className={`flex flex-col items-center justify-between border p-2 text-center transition-colors ${
+                          active
+                            ? "border-[#2b211a] bg-[#2b211a] text-[#faf5e8]"
+                            : "border-[#2b211a]/30 bg-[#faf5e8] text-[#2b211a] hover:border-[#2b211a]"
+                        }`}
+                      >
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.12em] opacity-75">
+                          Pag. {p.n}
+                        </span>
+                        <span className="mt-1 line-clamp-1 text-[11px] font-semibold">
+                          {p.name}
+                        </span>
+                        <span className="mt-1 text-[10px] opacity-75">
+                          {count} {count === 1 ? "pezzo" : "pezzi"}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Elenco articoli della pagina selezionata */}
+              <div className="border-t border-[#2b211a]/25 pt-4">
+                <h4 className="eyebrow mb-2 text-[10px] text-[#574a3f]">
+                  {paginaAttiva === "archivio"
+                    ? "Archivio bozze e idee da sviluppare"
+                    : paginaAttiva === "tutte"
+                      ? "Tutti gli articoli pubblicati"
+                      : `Articoli di Pagina ${paginaAttiva}`}
+                </h4>
+                {filtrati.length === 0 ? (
+                  <p className="border border-dashed border-[#2b211a]/30 bg-[#faf5e8]/60 p-4 text-sm italic text-[#574a3f]">
+                    Nessun articolo in questa sezione. Clicca &laquo;+ Nuovo articolo&raquo; per iniziare.
+                  </p>
+                ) : (
+                  <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                    {filtrati.map((a) => (
+                      <button
+                        key={a.id}
+                        onClick={() => openEdit(a)}
+                        className="flex flex-col items-start justify-between border border-[#2b211a]/30 bg-[#faf5e8] p-3 text-left transition-colors hover:border-[#2b211a] hover:bg-white"
+                      >
+                        <div className="flex w-full items-center justify-between gap-2 text-[10px] uppercase tracking-[0.12em] text-[#566b3f]">
+                          <span>
+                            Pag. {a.pageNumber} · {a.category}
+                          </span>
+                          {a.status === "draft" && (
+                            <span className="bg-[#2563eb] px-1.5 py-0.5 text-[9px] font-semibold text-white">
+                              Bozza
+                            </span>
+                          )}
+                        </div>
+                        <p className="headline mt-1 text-sm font-semibold leading-snug text-[#2b211a]">
+                          {a.title}
+                        </p>
+                        <p className="mt-1 line-clamp-2 text-xs text-[#574a3f]">
+                          {a.subtitle || a.content}
+                        </p>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Mini-sito: accesso rapido alle pagine */}
+              <div className="border-t border-[#2b211a]/25 pt-4">
+                <h3 className="headline mb-2 text-base font-semibold uppercase tracking-[0.08em]">
+                  Mini-sito · CER Camaiore
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    "Chi siamo",
+                    "Fotovoltaico",
+                    "Attività",
+                    "Riunioni",
+                    "Burocrazia",
+                    "Partner",
+                    "Contattaci",
+                  ].map((nome) => (
+                    <button
+                      key={nome}
+                      onClick={() => setSezione("sito")}
+                      className="border border-[#2b211a]/35 bg-[#faf5e8] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#2b211a] hover:border-[#2b211a] hover:bg-[#2b211a] hover:text-[#faf5e8]"
+                    >
+                      {nome}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
-          </aside>
+          )}
         </div>
       </div>
     </div>
