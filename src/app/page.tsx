@@ -43,14 +43,23 @@ export default function Home() {
     }
   }, []);
 
+  // Ricarica gli articoli (dopo l'accesso arrivano anche le bozze) e apre il pannello.
+  const apriRedazione = useCallback(async () => {
+    await loadArticles();
+    setShowAdmin(true);
+  }, [loadArticles]);
+
   useEffect(() => {
-    // ?edit=12 apre direttamente quell'articolo nella redazione.
+    // ?edit=12 apre quell'articolo nella redazione, chiedendo la password se serve.
     const richiesto = Number(new URLSearchParams(window.location.search).get("edit"));
     if (Number.isInteger(richiesto) && richiesto > 0) {
       setEditId(richiesto);
-      setShowAdmin(true);
+      fetch("/api/redazione")
+        .then((r) => r.json())
+        .then((d) => (d.autenticata ? apriRedazione() : setChiediPassword(true)))
+        .catch(() => setChiediPassword(true));
     }
-  }, []);
+  }, [apriRedazione]);
 
   useEffect(() => {
     loadArticles();
@@ -474,7 +483,7 @@ export default function Home() {
         <RedazioneLogin
           onAutenticato={() => {
             setChiediPassword(false);
-            setShowAdmin(true);
+            apriRedazione();
           }}
           onClose={() => setChiediPassword(false)}
         />

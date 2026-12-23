@@ -3,6 +3,7 @@ import Link from "next/link";
 import { asc } from "drizzle-orm";
 import { db } from "@/db";
 import { articles } from "@/db/schema";
+import { redazioneAutenticata } from "@/lib/redazione";
 import { PAGES, readingTime } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -25,10 +26,12 @@ function dataIt(d: Date): string {
 }
 
 export default async function ContenutiPage() {
-  const righe = await db
+  const tutte = await db
     .select()
     .from(articles)
     .orderBy(asc(articles.pageNumber), asc(articles.id));
+  // Le bozze si vedono solo dopo l'accesso alla Redazione.
+  const righe = (await redazioneAutenticata()) ? tutte : tutte.filter((a) => a.status !== "draft");
 
   const pubblicati = righe.filter((a) => a.status !== "draft");
   const bozze = righe.filter((a) => a.status === "draft");
