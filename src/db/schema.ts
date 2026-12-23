@@ -59,6 +59,16 @@ export const pages = pgTable("pages", {
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 });
 
+// Contatori della Comunità: una sola riga (id = 1), modificata dalla Redazione.
+export const contatori = pgTable("contatori", {
+  id: integer("id").primaryKey(),
+  energia: text("energia").notNull(),
+  co2: text("co2").notNull(),
+  risparmio: text("risparmio").notNull(),
+  soci: text("soci").notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
 export type Member = typeof members.$inferSelect;
 export type Pagina = typeof pages.$inferSelect;
 export type NuovaPagina = typeof pages.$inferInsert;

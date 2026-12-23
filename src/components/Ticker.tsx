@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CAMPI_CONTATORI } from "@/lib/contatori";
+import { useContatori } from "@/lib/useContatori";
 
 interface Stat {
   label: string;
@@ -12,11 +14,8 @@ interface Stat {
 
 const BASE: Stat[] = [
   { label: "Produzione CER oggi", value: 312.4, unit: "kWh", decimals: 1, change: 2.4 },
-  { label: "Energia condivisa", value: 96.8, unit: "kWh", decimals: 1, change: 1.1 },
   { label: "Autoconsumo", value: 64, unit: "%", decimals: 0, change: 0.8 },
-  { label: "CO₂ evitata nel mese", value: 2.1, unit: "t", decimals: 1, change: 0.3 },
   { label: "Impianti in comunità", value: 37, unit: "", decimals: 0, change: 1 },
-  { label: "Soci", value: 128, unit: "", decimals: 0, change: 2 },
   { label: "PUN", value: 98.42, unit: "€/MWh", decimals: 2, change: -0.6 },
   { label: "Irraggiamento", value: 4.8, unit: "kWh/m²", decimals: 1, change: 0.2 },
 ];
@@ -30,6 +29,7 @@ const FIXED = [
 
 export default function Ticker() {
   const [stats, setStats] = useState<Stat[]>(BASE);
+  const contatori = useContatori();
 
   useEffect(() => {
     const t = setInterval(() => {
@@ -71,6 +71,19 @@ export default function Ticker() {
               }`}
             >
               {s.change >= 0 ? "▲" : "▼"} {Math.abs(s.change).toFixed(1)}%
+            </span>
+            <span className="text-[#2b211a]/30">●</span>
+          </span>
+        ))}
+        {/* Dati della Redazione: valori esatti, senza oscillazioni simulate */}
+        {CAMPI_CONTATORI.map(({ chiave, etichetta }) => (
+          <span
+            key={chiave}
+            className="flex items-center gap-2 text-[10px] tracking-[0.14em] whitespace-nowrap uppercase"
+          >
+            <span className="text-[#574a3f]">{etichetta}</span>
+            <span className="font-sans font-semibold normal-case text-[#2b211a]">
+              {contatori?.[chiave] ?? "—"}
             </span>
             <span className="text-[#2b211a]/30">●</span>
           </span>

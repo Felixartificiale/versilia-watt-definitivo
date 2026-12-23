@@ -385,9 +385,9 @@ export const SITO_PAGES: SitoPagina[] = [
       {
         h: "Come diventare partner",
         p: [
-          "Hai un'attività che opera nel settore fotovoltaico, elettrico, edilizio o si occupa di manutenzioni? Siamo alla costante ricerca di punti di riferimento per i nostri soci. Collabora con noi!",
-          "L'idea è semplice: stipulare un accordo con noi per garantire un vantaggio concreto ai soci — sconti sui servizi, tariffe dedicate, condizioni riservate: accordi scritti e pubblici, che valgono per tutti i soci della comunità.",
-          "Scrivici a cercamaiore@gmail.com indicando chi sei e quale vantaggio puoi riservare ai soci: valutiamo ogni proposta in consiglio direttivo e rispondiamo entro trenta giorni. Non chiediamo esclusive e non accettiamo sponsorizzazioni che condizionino i contenuti del gazzettino.",
+          "Avete un'attività nel settore fotovoltaico, elettrico o edilizio, o vi occupate di manutenzioni? Siamo alla costante ricerca di punti di riferimento per i nostri soci. Collaborate con noi!",
+          "L'idea è semplice: crescere insieme, facendo del bene al territorio. Con un accordo scritto e pubblico potete offrire ai soci un vantaggio concreto — uno sconto, una tariffa dedicata, una condizione riservata — valido per tutta la comunità. Voi portate competenza e mestiere, noi vi accogliamo in una rete di persone che crede nell'energia condivisa.",
+          "Ci farà piacere conoscervi: scriveteci a cercamaiore@gmail.com, raccontateci chi siete e quale vantaggio vi piacerebbe riservare ai soci. Leggeremo ogni proposta con attenzione in consiglio direttivo e vi risponderemo entro trenta giorni. Non chiediamo esclusive: la porta è aperta a tutti. E, per rispetto di chi ci legge, non accettiamo sponsorizzazioni che condizionino i contenuti del gazzettino.",
         ],
       },
     ],

@@ -4,6 +4,9 @@ import { useMemo } from "react";
 import type { Article } from "@/lib/types";
 import { BOLLETTINO_PAGE, PAGES, QUARTA_PAGE, RETRO_PAGE, readingTime } from "@/lib/types";
 import { SITE_LINKS } from "@/lib/pagineSito";
+import { CAMPI_CONTATORI } from "@/lib/contatori";
+import { useContatori } from "@/lib/useContatori";
+import PaginaCer from "./PaginaCer";
 import Link from "next/link";
 
 interface Props {
@@ -193,6 +196,7 @@ export default function NewspaperPage({
   memberName,
 }: Props) {
   const dateStr = dateShort(editionDate);
+  const contatori = useContatori();
 
   const pageArticles = useMemo(
     () => articles.filter((a) => a.pageNumber === pageNumber),
@@ -255,32 +259,40 @@ export default function NewspaperPage({
         </p>
         <h2 className="masthead mt-[1.5cqw] [font-size:8cqw]">Entra con noi</h2>
         <div className="rule-double mt-[2cqw]" />
-        <div className="mt-[2.5cqw] flex flex-1 flex-col items-center justify-center">
-          <p className="headline [font-size:2.6cqw] leading-snug font-semibold italic">
-            «Hai un impianto fotovoltaico a casa e hai una produzione in eccesso
-            da poter ridistribuire?»
+        <div className="flex flex-1 flex-col items-center justify-center gap-[4cqw] py-[3cqw]">
+          <img
+            src="/images/logo-cer-camaiore.svg"
+            alt="Logo CER Camaiore, Comunità Energetica Rinnovabile"
+            className="w-[30%]"
+          />
+          <p className="headline max-w-[80%] [font-size:3.6cqw] leading-snug font-semibold italic">
+            Hai un impianto e produci più di quanto consumi? O vuoi usare
+            energia pulita del territorio? C&apos;è posto anche per te.
           </p>
-          <p className="headline mt-[1.2cqw] [font-size:2.6cqw] leading-snug font-semibold italic">
-            «Ti piacerebbe avere dell&apos;energia pulita da utilizzare a costi
-            ridotti?»
-          </p>
-          <p className="mt-[2cqw] [font-size:1.9cqw] tracking-[0.08em] uppercase">
-            Entra con noi
-          </p>
-          <div className="mt-[2.5cqw] space-y-[0.7cqw] [font-size:1.7cqw] leading-relaxed text-[#3a2f27]">
+          <a
+            href="mailto:cercamaiore@gmail.com"
+            className="headline border-y border-[#2b211a] px-[3%] py-[1.2cqw] [font-size:3.2cqw] font-semibold hover:opacity-60"
+          >
+            cercamaiore@gmail.com
+          </a>
+          <div className="grid w-[86%] grid-cols-2 divide-x divide-[#2b211a]/50 [font-size:2cqw] leading-relaxed">
             <p>
-              Sportello energia · Municipio di Camaiore
+              <strong className="headline block uppercase">Sportello energia</strong>
+              Municipio di Camaiore
               <br />
               martedì e giovedì, 15–18
             </p>
-            <p>Gazebo in piazza · sabato mattina, 9–12</p>
             <p>
-              cercamaiore@gmail.com
+              <strong className="headline block uppercase">Gazebo in piazza</strong>
+              sabato mattina
               <br />
-              Comunità Ecologica di Camaiore
+              9–12
             </p>
           </div>
         </div>
+        <p className="eyebrow [font-size:1.2cqw] text-[#574a3f]">
+          Comunità Energetica Rinnovabile Camaiore
+        </p>
         <div className="rule-double mt-[2cqw]" />
       </div>
     );
@@ -353,11 +365,11 @@ export default function NewspaperPage({
         <div className="cover-grid mt-[1.4cqw] min-h-0 flex-1 overflow-hidden">
           {/* Left: logo + intro + CTA */}
           <div className="flex flex-col">
-            {/* Logo CER Camaiore: apre lo Statuto in stile gazzettino */}
+            {/* Logo CER Camaiore: apre l'atto costitutivo in stile gazzettino */}
             <Link
               href="/statuto"
               className="relative z-20 mx-auto mb-[0.8cqw] block w-[58%] max-w-[190px] cursor-pointer transition-opacity hover:opacity-80"
-              aria-label="CER Camaiore — apri lo Statuto"
+              aria-label="CER Camaiore — leggi l'atto costitutivo"
             >
               <img
                 src="/images/logo-cer-camaiore.svg"
@@ -578,17 +590,13 @@ export default function NewspaperPage({
         </div>
 
         {/* Numbers strip */}
-        <div className="np-3col mt-[1.1cqw] border-t border-[#2b211a]/30 pt-[0.8cqw]">
-          {[
-            { k: "Energia condivisa", v: "4.286 kWh" },
-            { k: "CO₂ evitata", v: "2,1 t" },
-            { k: "Risparmio soci", v: "€ 3.140" },
-          ].map((x) => (
-            <div key={x.k} className="text-center">
-              <p className="headline [font-size:2.5cqw] font-semibold">{x.v}</p>
-              <p className="eyebrow [font-size:1.05cqw] text-[#574a3f]">
-                {x.k}
+        <div className="np-4col mt-[1.1cqw] border-t border-[#2b211a]/30 pt-[0.8cqw]">
+          {CAMPI_CONTATORI.map(({ chiave, etichetta }) => (
+            <div key={chiave} className="text-center">
+              <p className="headline [font-size:2.5cqw] font-semibold">
+                {contatori?.[chiave] ?? "—"}
               </p>
+              <p className="eyebrow [font-size:1.05cqw] text-[#574a3f]">{etichetta}</p>
             </div>
           ))}
         </div>
@@ -677,6 +685,8 @@ export default function NewspaperPage({
             pannello Redazione per pubblicarne uno.
           </p>
         </div>
+      ) : pageNumber === 2 && pageArticles.length === 2 ? (
+        <PaginaCer apertura={lead} spalla={rest[0]} onOpenArticle={onOpenArticle} />
       ) : (
         <div className="mt-[1.5cqw] flex min-h-0 flex-1 flex-col overflow-hidden">
           {/* Articolo unico e lungo: testo integrale impaginato */}
@@ -889,15 +899,13 @@ export default function NewspaperPage({
       )}
 
       <div className="mt-[1cqw] border-t border-[#2b211a]/40 pt-[0.7cqw]">
-        <div className="np-3col [font-size:1.35cqw]">
-          {[
-            ["Energia condivisa", "4.286 kWh"],
-            ["Soci", "128"],
-            ["CO₂ evitata", "2,1 t"],
-          ].map(([k, v]) => (
-            <div key={k} className="flex items-baseline justify-between gap-[0.5cqw]">
-              <span className="uppercase text-[#574a3f]">{k}</span>
-              <span className="headline [font-size:1.7cqw] font-semibold">{v}</span>
+        <div className="np-4col [font-size:1.2cqw]">
+          {CAMPI_CONTATORI.map(({ chiave, etichetta }) => (
+            <div key={chiave} className="flex items-baseline justify-between gap-[0.5cqw]">
+              <span className="uppercase text-[#574a3f]">{etichetta}</span>
+              <span className="headline whitespace-nowrap [font-size:1.6cqw] font-semibold">
+                {contatori?.[chiave] ?? "—"}
+              </span>
             </div>
           ))}
         </div>

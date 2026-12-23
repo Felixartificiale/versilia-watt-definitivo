@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import type { Article } from "@/lib/types";
 import { AUTHORS, CATEGORIES, PAGES } from "@/lib/types";
+import { CAMPI_CONTATORI, LUNGHEZZA_MASSIMA, type Contatori } from "@/lib/contatori";
+import { salvaContatori, useContatori } from "@/lib/useContatori";
 import EditorPagine from "./EditorPagine";
 
 interface Props {
@@ -50,32 +52,26 @@ export default function AdminPanel({
   const [form, setForm] = useState<FormState | null>(null);
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
-  const [energia, setEnergia] = useState("4.286 kWh");
-  const [co2, setCo2] = useState("2,1 t");
-  const [risparmio, setRisparmio] = useState("€ 1.840");
-  const [contatoreMsg, setContatoreMsg] = useState<string | null>(null);
+  const contatori = useContatori();
+  const [modifiche, setModifiche] = useState<Partial<Contatori>>({});
+  const [salvandoContatori, setSalvandoContatori] = useState(false);
+  const [contatoreMsg, setContatoreMsg] = useState<{ testo: string; errore: boolean } | null>(null);
 
-  useEffect(() => {
+  const inviaContatori = async () => {
+    if (!contatori) return;
+    setSalvandoContatori(true);
+    setContatoreMsg(null);
     try {
-      const saved = localStorage.getItem("vw-contatori");
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed.energia) setEnergia(parsed.energia);
-        if (parsed.co2) setCo2(parsed.co2);
-        if (parsed.risparmio) setRisparmio(parsed.risparmio);
-      }
-    } catch {
-      /* ignore */
-    }
-  }, []);
-
-  const salvaContatori = () => {
-    try {
-      localStorage.setItem("vw-contatori", JSON.stringify({ energia, co2, risparmio }));
-      setContatoreMsg("Contatori salvati!");
-      setTimeout(() => setContatoreMsg(null), 2500);
-    } catch {
-      setContatoreMsg("Errore nel salvataggio locale.");
+      await salvaContatori({ ...contatori, ...modifiche });
+      setModifiche({});
+      setContatoreMsg({ testo: "Contatori aggiornati su tutto il sito.", errore: false });
+    } catch (e) {
+      setContatoreMsg({
+        testo: e instanceof Error ? e.message : "Salvataggio non riuscito.",
+        errore: true,
+      });
+    } finally {
+      setSalvandoContatori(false);
     }
   };
 
@@ -513,7 +509,7 @@ export default function AdminPanel({
                   ))}
                 </div>
               </div>
-              {/* Contatore CER: 3 caselle modificabili */}
+              {/* Contatori CER: 4 caselle, salvate nel database */}
               <div className="border-t border-[#2b211a]/25 pt-4">
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                   <h3 className="headline text-base font-semibold uppercase tracking-[0.08em]">
@@ -521,46 +517,43 @@ export default function AdminPanel({
                   </h3>
                   <div className="flex items-center gap-2">
                     {contatoreMsg && (
-                      <span className="text-xs font-semibold text-[#4c6b36]">
-                        {contatoreMsg}
+                      <span
+                        role="status"
+                        className={`text-xs font-semibold ${
+                          contatoreMsg.errore ? "text-[#a31621]" : "text-[#4c6b36]"
+                        }`}
+                      >
+                        {contatoreMsg.testo}
                       </span>
                     )}
                     <button
-                      onClick={salvaContatori}
-                      className="border border-[#2b211a] bg-[#2b211a] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#faf5e8] hover:opacity-90"
+                      onClick={inviaContatori}
+                      disabled={!contatori || salvandoContatori}
+                      className="disabled:opacity-50 border border-[#2b211a] bg-[#2b211a] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#faf5e8] hover:opacity-90"
                     >
-                      Salva contatori
+                      {salvandoContatori ? "Salvataggio…" : "Salva contatori"}
                     </button>
                   </div>
                 </div>
-                <div className="grid gap-3 sm:grid-cols-3">
-                  <label className="border border-[#2b211a]/30 bg-[#faf5e8] p-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#574a3f]">
-                    Energia condivisa
-                    <input
-                      type="text"
-                      value={energia}
-                      onChange={(e) => setEnergia(e.target.value)}
-                      className="mt-1.5 w-full border border-[#2b211a]/30 bg-white px-2.5 py-1.5 text-base font-semibold normal-case tracking-normal text-[#2b211a] outline-none"
-                    />
-                  </label>
-                  <label className="border border-[#2b211a]/30 bg-[#faf5e8] p-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#574a3f]">
-                    CO₂ evitata
-                    <input
-                      type="text"
-                      value={co2}
-                      onChange={(e) => setCo2(e.target.value)}
-                      className="mt-1.5 w-full border border-[#2b211a]/30 bg-white px-2.5 py-1.5 text-base font-semibold normal-case tracking-normal text-[#2b211a] outline-none"
-                    />
-                  </label>
-                  <label className="border border-[#2b211a]/30 bg-[#faf5e8] p-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#574a3f]">
-                    Risparmio soci
-                    <input
-                      type="text"
-                      value={risparmio}
-                      onChange={(e) => setRisparmio(e.target.value)}
-                      className="mt-1.5 w-full border border-[#2b211a]/30 bg-white px-2.5 py-1.5 text-base font-semibold normal-case tracking-normal text-[#2b211a] outline-none"
-                    />
-                  </label>
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  {CAMPI_CONTATORI.map(({ chiave, etichetta }) => (
+                    <label
+                      key={chiave}
+                      className="border border-[#2b211a]/30 bg-[#faf5e8] p-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#574a3f]"
+                    >
+                      {etichetta}
+                      <input
+                        type="text"
+                        value={modifiche[chiave] ?? contatori?.[chiave] ?? ""}
+                        disabled={!contatori}
+                        maxLength={LUNGHEZZA_MASSIMA}
+                        onChange={(e) =>
+                          setModifiche((prima) => ({ ...prima, [chiave]: e.target.value }))
+                        }
+                        className="mt-1.5 w-full border border-[#2b211a]/30 bg-white px-2.5 py-1.5 text-base font-semibold normal-case tracking-normal text-[#2b211a] outline-none focus:border-[#2b211a]"
+                      />
+                    </label>
+                  ))}
                 </div>
               </div>
             </div>
