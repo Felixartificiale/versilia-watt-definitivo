@@ -162,8 +162,8 @@ export default function Home() {
               {formatDateIt(editionDate)} · N. {editionNumber}
             </span>
           </div>
-          <div className="flex items-center gap-2">
-            <form onSubmit={doSearch} className="relative">
+          <div className="flex w-full flex-wrap items-center gap-2 md:w-auto md:flex-nowrap">
+            <form onSubmit={doSearch} className="relative w-full md:w-auto">
               <input
                 value={query}
                 onChange={(e) => {
@@ -171,7 +171,7 @@ export default function Home() {
                   if (!e.target.value.trim()) setResults(null);
                 }}
                 placeholder="Cerca nel gazzettino..."
-                className="w-40 border border-[#2b211a]/40 bg-transparent py-1 pr-7 pl-2 text-[11px] tracking-wider outline-none placeholder:text-[#574a3f]/60 focus:border-[#2b211a] sm:w-52"
+                className="w-full border border-[#2b211a]/40 bg-transparent py-1 pr-7 pl-2 text-[11px] tracking-wider outline-none placeholder:text-[#574a3f]/60 focus:border-[#2b211a] md:w-52"
               />
               <button
                 type="submit"
