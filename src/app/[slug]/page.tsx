@@ -7,10 +7,10 @@ import { paginaDaDb } from "@/lib/pagineDb";
 
 export const dynamic = "force-dynamic";
 
-const ISCRIVITI = "iscriviti";
+const AREA_RISERVATA = "area-riservata";
 
 export function generateStaticParams() {
-  return [...SITO_PAGES.map((p) => ({ slug: p.slug })), { slug: ISCRIVITI }];
+  return [...SITO_PAGES.map((p) => ({ slug: p.slug })), { slug: AREA_RISERVATA }];
 }
 
 export async function generateMetadata({
@@ -19,7 +19,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  if (slug === ISCRIVITI) {
+  if (slug === AREA_RISERVATA) {
     return {
       title: "Area riservata · CER Camaiore",
       description:
@@ -29,16 +29,16 @@ export async function generateMetadata({
   const page = await paginaDaDb(slug);
   return {
     title: page ? `${page.label} · CER Camaiore` : "CER Camaiore",
-    description: page?.intro,
+    description: page?.intro || undefined,
   };
 }
 
 export default async function SitoPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const iscrizione = slug === ISCRIVITI;
+  const areaRiservata = slug === AREA_RISERVATA;
   const page = await paginaDaDb(slug);
 
-  if (!iscrizione && !page) notFound();
+  if (!areaRiservata && !page) notFound();
 
   return (
     <div className="min-h-screen bg-[#e6ddc6]">
@@ -99,12 +99,12 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
             <div className="rule-double" />
 
             <p className="eyebrow mt-5 text-[10px] text-[#566b3f]">
-              {iscrizione ? "Soci" : page!.kicker}
+              {areaRiservata ? "Soci" : page!.kicker}
             </p>
             <h1 className="headline mt-2 text-[clamp(30px,4.6vw,46px)] leading-[1.05] font-semibold">
-              {iscrizione ? "Area riservata" : page!.title}
+              {areaRiservata ? "Area riservata" : page!.title}
             </h1>
-            {!iscrizione && (
+            {!areaRiservata && page!.intro && (
               <p className="mt-4 max-w-3xl text-[18px] leading-relaxed text-[#3a2f27] italic">
                 {page!.intro}
               </p>
@@ -112,7 +112,7 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
 
             <div className="rule-thin mt-6" />
 
-            {!iscrizione && page!.hero && (
+            {!areaRiservata && page!.hero && (
               <figure className="mt-6">
                 <img
                   src={page!.hero.src}
@@ -125,7 +125,7 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
               </figure>
             )}
 
-            {iscrizione ? (
+            {areaRiservata ? (
               <div className="mt-6 grid gap-8 sm:grid-cols-[1fr_320px]">
                 <div>
                   <SignupForm />
@@ -169,12 +169,16 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
             ) : (
               <>
                 {page!.documenti && page!.documenti.length > 0 && (
-                  <div className="mt-7 grid gap-4 sm:grid-cols-2">
+                  <div
+                    className={`mt-7 grid gap-4 ${
+                      page!.documenti.length === 3 ? "lg:grid-cols-3" : "sm:grid-cols-2"
+                    }`}
+                  >
                     {page!.documenti.map((d) => (
                       <a
                         key={d.url}
                         href={d.url}
-                        target="_blank"
+                        target={d.url.endsWith(".pdf") ? "_blank" : undefined}
                         rel="noopener noreferrer"
                         className="flex items-center gap-4 border border-[#2b211a]/35 p-4 transition-colors hover:bg-[#2b211a]/[0.04]"
                       >
@@ -400,9 +404,9 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
 
                 {slug !== "riunioni" && (
                   <div className="mt-8 flex flex-wrap gap-2">
-                    {slug !== "burocrazia" && (
+                    {slug !== "iscriviti" && (
                       <Link
-                        href="/burocrazia"
+                        href="/iscriviti"
                         className="bg-[#566b3f] px-5 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#faf5e8] transition-colors hover:bg-[#3d4d2c]"
                       >
                         Iscriviti
@@ -415,6 +419,15 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
                       Contattaci
                     </Link>
                   </div>
+                )}
+
+                {page!.immagineFinale && (
+                  <img
+                    src={page!.immagineFinale.src}
+                    alt={page!.immagineFinale.alt}
+                    className="np-photo mt-8 aspect-[16/9] w-full object-cover"
+                    loading="lazy"
+                  />
                 )}
               </>
             )}
