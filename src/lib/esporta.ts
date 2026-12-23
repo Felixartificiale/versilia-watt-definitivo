@@ -1,6 +1,7 @@
 import { asc, desc } from "drizzle-orm";
 import { db } from "@/db";
 import { articles, comments, members } from "@/db/schema";
+import { puoVedereDatiRiservati } from "@/lib/redazione";
 
 export const TESTATA = {
   nome: "Versilia Watt",
@@ -9,36 +10,45 @@ export const TESTATA = {
   email: "cercamaiore@gmail.com",
 };
 
+// Tutte le esportazioni passano da qui: senza accesso alla Redazione i dati dei
+// soci non vengono nemmeno letti e le bozze sono escluse.
 export async function raccogliDati() {
-  const [articoli, commenti, soci] = await Promise.all([
+  const completo = await puoVedereDatiRiservati();
+  const [tuttiArticoli, tuttiCommenti, soci] = await Promise.all([
     db.select().from(articles).orderBy(asc(articles.pageNumber), asc(articles.id)),
     db.select().from(comments).orderBy(desc(comments.id)),
-    db
-      .select({
-        id: members.id,
-        nome: members.name,
-        email: members.email,
-        ruolo: members.role,
-        iscrittoIl: members.createdAt,
-      })
-      .from(members)
-      .orderBy(asc(members.id)),
+    completo
+      ? db
+          .select({
+            id: members.id,
+            nome: members.name,
+            email: members.email,
+            ruolo: members.role,
+            iscrittoIl: members.createdAt,
+          })
+          .from(members)
+          .orderBy(asc(members.id))
+      : null,
   ]);
+  const articoli = completo ? tuttiArticoli : tuttiArticoli.filter((a) => a.status !== "draft");
+  const visibili = new Set(articoli.map((a) => a.id));
+  const commenti = tuttiCommenti.filter((c) => visibili.has(c.articleId));
 
   return {
     testata: TESTATA,
+    completo,
     esportatoIl: new Date().toISOString(),
     statistiche: {
       articoli: articoli.length,
       articoliPubblicati: articoli.filter((a) => a.status !== "draft").length,
       bozze: articoli.filter((a) => a.status === "draft").length,
       commenti: commenti.length,
-      soci: soci.length,
+      soci: soci?.length ?? null,
       letture: articoli.reduce((tot, a) => tot + (a.views ?? 0), 0),
     },
     articoli,
     commenti,
-    soci,
+    ...(soci ? { soci } : {}),
   };
 }
 
@@ -56,9 +66,11 @@ export async function generaDumpSql(): Promise<string> {
     "-- Versilia Watt — esportazione dei contenuti",
     `-- Generata il ${new Date().toLocaleString("it-IT")}`,
     "-- Ripristino: psql \"$DATABASE_URL\" -f questo-file.sql",
+    ...(dati.completo ? [] : ["-- ATTENZIONE: copia pubblica, senza bozze. Il ripristino elimina le bozze esistenti."]),
+    "-- La tabella dei soci non è inclusa e non viene modificata.",
     "",
     "BEGIN;",
-    "TRUNCATE TABLE comments, articles, members RESTART IDENTITY CASCADE;",
+    "TRUNCATE TABLE comments, articles RESTART IDENTITY CASCADE;",
     "",
   ];
 

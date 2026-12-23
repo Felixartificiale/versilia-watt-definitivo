@@ -31,8 +31,11 @@ Variabili d'ambiente richieste:
 |---|---|
 | `DATABASE_URL` | stringa di connessione PostgreSQL |
 
-Facoltativa: `AUTH_SECRET` per firmare i cookie di sessione dei soci (se assente usa un valore
-predefinito: **impostala in produzione**).
+Facoltativa: `AUTH_SECRET` per firmare i cookie di sessione dei soci (se assente viene
+ricavata da `DATABASE_URL`).
+
+**Da impostare in produzione**: `REDAZIONE_PASSWORD`. Finché vale quella predefinita, che è
+pubblica nel codice, il backup con bozze e dati dei soci resta disattivato.
 
 ---
 
