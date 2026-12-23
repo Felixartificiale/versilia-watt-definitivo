@@ -2,12 +2,14 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/db";
 import { articles } from "@/db/schema";
 import { desc, eq } from "drizzle-orm";
+import { bloccaSeNonAutenticato, redazioneAutenticata } from "@/lib/redazione";
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const category = searchParams.get("category");
   const q = searchParams.get("q");
-  const includeDrafts = searchParams.get("all") === "1";
+  // Le bozze si vedono solo dopo l'accesso alla Redazione.
+  const includeDrafts = searchParams.get("all") === "1" && (await redazioneAutenticata());
 
   let rows = await db
     .select()
@@ -35,6 +37,9 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const blocco = await bloccaSeNonAutenticato();
+  if (blocco) return blocco;
+
   const body = await req.json();
   const {
     title,
@@ -81,6 +86,9 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  const blocco = await bloccaSeNonAutenticato();
+  if (blocco) return blocco;
+
   const { searchParams } = new URL(req.url);
   const id = searchParams.get("id");
   if (!id) return NextResponse.json({ error: "id mancante" }, { status: 400 });

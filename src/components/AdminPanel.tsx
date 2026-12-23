@@ -123,7 +123,7 @@ export default function AdminPanel({
     };
     try {
       const url = form.id ? `/api/articles/${form.id}` : "/api/articles";
-      const method = form.id ? "PUT" : "POST";
+      const method = form.id ? "PATCH" : "POST";
       const res = await fetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
@@ -157,7 +157,8 @@ export default function AdminPanel({
     try {
       const res = await fetch(`/api/articles/${form.id}`, { method: "DELETE" });
       if (!res.ok) {
-        setMsg("Impossibile eliminare l'articolo.");
+        const err = await res.json().catch(() => ({}));
+        setMsg(err.error || "Impossibile eliminare l'articolo.");
         return;
       }
       setForm(null);

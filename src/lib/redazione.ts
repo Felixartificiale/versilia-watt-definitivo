@@ -1,5 +1,6 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import { NextResponse } from "next/server";
 
 // Password della Redazione: si imposta con la variabile d'ambiente
 // REDAZIONE_PASSWORD. Se non è impostata vale quella predefinita qui sotto,
@@ -43,4 +44,13 @@ export async function chiudiRedazione(): Promise<void> {
 export async function redazioneAutenticata(): Promise<boolean> {
   const store = await cookies();
   return store.get(COOKIE)?.value === gettone();
+}
+
+/** Da usare in testa alle API riservate: risponde 401 se manca l'accesso, altrimenti null. */
+export async function bloccaSeNonAutenticato(): Promise<NextResponse | null> {
+  if (await redazioneAutenticata()) return null;
+  return NextResponse.json(
+    { error: "Sessione scaduta: rientra in Redazione con la password." },
+    { status: 401 },
+  );
 }
