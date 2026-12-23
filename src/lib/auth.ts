@@ -1,10 +1,14 @@
-import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { members } from "@/db/schema";
 
-const SECRET = process.env.AUTH_SECRET ?? "versilia-watt-session-secret";
+// Chiave che firma le sessioni dei soci. Senza AUTH_SECRET si ricava da DATABASE_URL,
+// che è segreta: mai un valore fisso nel codice, che chiunque potrebbe leggere.
+const SECRET =
+  process.env.AUTH_SECRET?.trim() ||
+  createHash("sha256").update(`sessioni-soci:${process.env.DATABASE_URL}`).digest("hex");
 const COOKIE = "vw_sessione";
 const MAX_AGE = 60 * 60 * 24 * 30; // 30 giorni
 

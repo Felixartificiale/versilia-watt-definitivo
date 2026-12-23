@@ -46,6 +46,19 @@ export async function redazioneAutenticata(): Promise<boolean> {
   return store.get(COOKIE)?.value === gettone();
 }
 
+/** Vero se la password è ancora quella predefinita, leggibile da tutti nel codice. */
+export function passwordPredefinitaInUso(): boolean {
+  return passwordAttesa() === PREDEFINITA;
+}
+
+/**
+ * Bozze e dati personali dei soci: serve l'accesso alla Redazione, e la password
+ * predefinita non basta perché è pubblica.
+ */
+export async function puoVedereDatiRiservati(): Promise<boolean> {
+  return !passwordPredefinitaInUso() && (await redazioneAutenticata());
+}
+
 /** Da usare in testa alle API riservate: risponde 401 se manca l'accesso, altrimenti null. */
 export async function bloccaSeNonAutenticato(): Promise<NextResponse | null> {
   if (await redazioneAutenticata()) return null;

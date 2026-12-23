@@ -55,7 +55,7 @@ const ISTRUZIONI = (contenuti: string) => `VERSILIA WATT — il tuo giornale
 Questo archivio è stato generato dal browser, senza connessione al server.
 
 Contenuto:
-  dati/versilia-watt.json    tutti i contenuti (articoli, bozze, commenti, soci)
+  dati/versilia-watt.json    articoli e commenti (con accesso Redazione anche bozze e soci)
   dati/versilia-watt.sql     backup da ripristinare su PostgreSQL
   dati/versilia-watt.csv     tabella per Excel / Google Fogli
   LEGGIMI.txt                questo file
@@ -110,6 +110,7 @@ Versilia Watt — Comunità Ecologica di Camaiore
 `;
 
 export type Pacchetto = {
+  completo: boolean;
   json: string;
   sql: string;
   csv: string;
@@ -121,7 +122,7 @@ export type Pacchetto = {
     articoli: number;
     bozze: number;
     commenti: number;
-    soci: number;
+    soci: number | null;
     letture: number;
     fileSorgente: number;
   };
@@ -180,6 +181,7 @@ export async function creaPacchetto(): Promise<Pacchetto> {
   };
 
   return {
+    completo: dati.completo,
     json: JSON.stringify(dati, null, 2),
     sql,
     csv,
@@ -187,7 +189,8 @@ export async function creaPacchetto(): Promise<Pacchetto> {
     immagini,
     istruzioni: ISTRUZIONI(
       `${riepilogo.articoli} articoli (di cui ${riepilogo.bozze} bozze), ` +
-        `${riepilogo.commenti} commenti, ${riepilogo.soci} soci, ` +
+        `${riepilogo.commenti} commenti, ` +
+        (dati.completo ? `${riepilogo.soci} soci, ` : "copia pubblica senza bozze né soci, ") +
         `${riepilogo.letture} letture registrate.`
     ),
     istruzioniProgetto: ISTRUZIONI_PROGETTO,

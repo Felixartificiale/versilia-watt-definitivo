@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AccessoBackup from "@/components/AccessoBackup";
 import ScaricaPacchetto from "@/components/ScaricaPacchetto";
 import { getCurrentMember } from "@/lib/auth";
 import { creaPacchetto } from "@/lib/pacchetto";
+import { passwordPredefinitaInUso } from "@/lib/redazione";
 
 export const dynamic = "force-dynamic";
 
@@ -61,9 +63,9 @@ export default async function ScaricaPage() {
             <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {[
                 ["Articoli", pacchetto.riepilogo.articoli],
-                ["Bozze", pacchetto.riepilogo.bozze],
+                ["Bozze", pacchetto.completo ? pacchetto.riepilogo.bozze : "—"],
                 ["Commenti", pacchetto.riepilogo.commenti],
-                ["Soci", pacchetto.riepilogo.soci],
+                ["Soci", pacchetto.riepilogo.soci ?? "—"],
               ].map(([label, valore]) => (
                 <div key={String(label)} className="border border-[#2b211a]/35 px-3 py-2 text-center">
                   <p className="headline text-[22px] leading-none font-semibold">{valore}</p>
@@ -75,6 +77,9 @@ export default async function ScaricaPage() {
             <div className="rule-thin mt-6" />
 
             <div className="mt-6">
+              {!pacchetto.completo && (
+                <AccessoBackup passwordDaImpostare={passwordPredefinitaInUso()} />
+              )}
               <ScaricaPacchetto pacchetto={pacchetto} />
             </div>
 

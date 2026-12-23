@@ -143,7 +143,9 @@ export default function ScaricaPacchetto({ pacchetto }: Props) {
       <div className="space-y-3">
         <Riga
           titolo="Archivio contenuti (.zip)"
-          testo="Articoli, bozze, commenti e soci in tre formati: JSON leggibile, SQL per il database e CSV per Excel. Con le istruzioni di ripristino."
+          testo={`${
+            pacchetto.completo ? "Articoli, bozze, commenti e soci" : "Articoli pubblicati e commenti"
+          } in tre formati: JSON leggibile, SQL per il database e CSV per Excel. Con le istruzioni di ripristino.`}
           dettaglio={`${pesi.json + pesi.sql + pesi.csv} KB di dati · pronto all'uso`}
           azione={
             <button type="button" onClick={contenutiZip} disabled={stato === "loading"} className={primario}>
