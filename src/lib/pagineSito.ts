@@ -295,17 +295,16 @@ export const SITO_PAGES: SitoPagina[] = [
         url: "/documenti/regolamento-cer-camaiore.pdf",
       },
       {
-        // In attesa del PDF: quando c'è, caricarlo in public/documenti e cambiare url ed etichetta.
         titolo: "Statuto",
         testo: "I 21 articoli che regolano l'organizzazione dell'associazione.",
-        etichetta: "Richiedilo all'associazione",
-        url: "/contattaci",
+        etichetta: "Apri il PDF · 10 pagine",
+        url: "/documenti/statuto-associazione-cer-camaiore.pdf",
       },
       {
         titolo: "Atto costitutivo",
         testo: "La carta costitutiva dell'associazione.",
         etichetta: "Apri il PDF · 4 pagine",
-        // Il file si chiama «statuto» per ragioni storiche, ma contiene l'atto costitutivo.
+        // Nonostante il nome, questo file contiene l'atto costitutivo: lo statuto è quello qui sopra.
         url: "/documenti/statuto-cer-camaiore.pdf",
       },
     ],
