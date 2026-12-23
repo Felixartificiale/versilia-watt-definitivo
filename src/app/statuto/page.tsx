@@ -132,10 +132,15 @@ export default function StatutoPage() {
           <aside className="mt-6 border border-[#2b211a]/50 px-4 py-3 text-[14.5px] leading-relaxed">
             Gli articoli riportano il testo della copia per la pubblicazione, senza dati personali;
             i titoli e il riquadro dei fondatori sono a cura della redazione. Lo statuto di 21
-            articoli, allegato «A» dell&apos;atto, non fa parte di questa copia:{" "}
-            <Link href="/contattaci" className="font-semibold underline underline-offset-2">
-              richiedilo all&apos;associazione
-            </Link>
+            articoli, allegato «A» dell&apos;atto, è un documento a parte:{" "}
+            <a
+              href="/documenti/statuto-associazione-cer-camaiore.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline underline-offset-2"
+            >
+              apri lo statuto in PDF
+            </a>
             .
           </aside>
 
