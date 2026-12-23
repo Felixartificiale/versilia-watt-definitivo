@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import RedazioneLogin from "@/components/RedazioneLogin";
 
 type FileCaricato = { nome: string; byte: number; data: string };
 
@@ -18,6 +19,9 @@ const quando = (iso: string) =>
   });
 
 export default function DepositoFile() {
+  // null: verifica in corso; false: serve la password della Redazione
+  const [accesso, setAccesso] = useState<boolean | null>(null);
+  const [loginAperto, setLoginAperto] = useState(false);
   const [file, setFile] = useState<FileCaricato[]>([]);
   const [caricamento, setCaricamento] = useState(false);
   const [messaggio, setMessaggio] = useState("");
@@ -28,12 +32,18 @@ export default function DepositoFile() {
   const aggiorna = useCallback(async () => {
     try {
       const res = await fetch("/api/carica", { cache: "no-store" });
-      if (res.ok) {
-        const dati = await res.json();
-        setFile(dati.file ?? []);
+      if (res.status === 401) {
+        setAccesso(false);
+        setFile([]);
+        return;
       }
+      setAccesso(true);
+      const dati = await res.json();
+      if (res.ok) setFile(dati.file ?? []);
+      else setErrore(dati.error ?? "Elenco non disponibile.");
     } catch {
-      /* ignore */
+      setAccesso(true);
+      setErrore("Connessione non riuscita. Riprova.");
     }
   }, []);
 
@@ -50,6 +60,10 @@ export default function DepositoFile() {
       const modulo = new FormData();
       modulo.append("file", scelto);
       const res = await fetch("/api/carica", { method: "POST", body: modulo });
+      if (res.status === 401) {
+        setAccesso(false);
+        return;
+      }
       const dati = await res.json();
       if (!res.ok) {
         setErrore(dati.error ?? "Caricamento non riuscito.");
@@ -70,6 +84,10 @@ export default function DepositoFile() {
   const scarica = async (nome: string) => {
     try {
       const res = await fetch(`/api/carica?file=${encodeURIComponent(nome)}`);
+      if (res.status === 401) {
+        setAccesso(false);
+        return;
+      }
       if (!res.ok) throw new Error();
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
@@ -91,6 +109,38 @@ export default function DepositoFile() {
     await aggiorna();
     setMessaggio("");
   };
+
+  if (accesso === null) {
+    return <p className="text-[14px] italic text-[#574a3f]">Verifica dell&apos;accesso…</p>;
+  }
+
+  if (!accesso) {
+    return (
+      <div className="border-l-2 border-[#a31621] bg-[#a31621]/5 px-3 py-3 text-[14px] leading-snug text-[#3a2f27]">
+        <p>
+          <strong>Deposito riservato alla Redazione.</strong> Entra con la password per vedere,
+          caricare o eliminare i file.
+        </p>
+        <button
+          type="button"
+          onClick={() => setLoginAperto(true)}
+          className="mt-2 border border-[#2b211a] px-3 py-1.5 text-[10px] font-semibold tracking-[0.18em] uppercase hover:bg-[#2b211a] hover:text-[#faf5e8]"
+        >
+          Entra come Redazione
+        </button>
+        {loginAperto && (
+          <RedazioneLogin
+            onAutenticato={() => {
+              setLoginAperto(false);
+              setErrore("");
+              aggiorna();
+            }}
+            onClose={() => setLoginAperto(false)}
+          />
+        )}
+      </div>
+    );
+  }
 
   return (
     <div>

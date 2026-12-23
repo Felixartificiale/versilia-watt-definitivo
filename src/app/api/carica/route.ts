@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { mkdir, readdir, stat, unlink, writeFile, readFile } from "node:fs/promises";
 import path from "node:path";
+import { bloccaSeNonAutenticato } from "@/lib/redazione";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -8,6 +9,15 @@ export const runtime = "nodejs";
 const CARTELLA = path.join(process.cwd(), "uploads");
 const MAX_BYTE = 80 * 1024 * 1024; // 80 MB
 const AMMESSI = [".zip", ".txt", ".json", ".md", ".sql", ".csv", ".png", ".jpg", ".jpeg", ".pdf"];
+
+// Su Vercel il disco è di sola lettura: la cartella non si può creare né scrivere.
+function nonDisponibile(errore: unknown) {
+  console.error("Deposito file non disponibile:", errore);
+  return NextResponse.json(
+    { error: "Il deposito non è disponibile su questo server: qui i file non si possono salvare." },
+    { status: 503 }
+  );
+}
 
 type FileCaricato = { nome: string; byte: number; data: string };
 
@@ -29,11 +39,18 @@ async function elenco(): Promise<FileCaricato[]> {
 }
 
 export async function GET(req: Request) {
+  const blocco = await bloccaSeNonAutenticato();
+  if (blocco) return blocco;
+
   const nome = new URL(req.url).searchParams.get("file");
 
   // Senza parametro: elenco dei file
   if (!nome) {
-    return NextResponse.json({ cartella: CARTELLA, file: await elenco() });
+    try {
+      return NextResponse.json({ file: await elenco() });
+    } catch (e) {
+      return nonDisponibile(e);
+    }
   }
 
   // Con parametro: restituisce il file (usato dal pulsante di scaricamento)
@@ -56,7 +73,8 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
-  await mkdir(CARTELLA, { recursive: true });
+  const blocco = await bloccaSeNonAutenticato();
+  if (blocco) return blocco;
 
   let modulo: FormData;
   try {
@@ -89,7 +107,12 @@ export async function POST(req: Request) {
   const nome = `${marchio}__${base}`;
 
   const contenuto = Buffer.from(await file.arrayBuffer());
-  await writeFile(path.join(CARTELLA, nome), contenuto);
+  try {
+    await mkdir(CARTELLA, { recursive: true });
+    await writeFile(path.join(CARTELLA, nome), contenuto);
+  } catch (e) {
+    return nonDisponibile(e);
+  }
 
   return NextResponse.json(
     {
@@ -104,6 +127,9 @@ export async function POST(req: Request) {
 }
 
 export async function DELETE(req: Request) {
+  const blocco = await bloccaSeNonAutenticato();
+  if (blocco) return blocco;
+
   const nome = new URL(req.url).searchParams.get("file");
   if (!nome) return NextResponse.json({ error: "Nome mancante" }, { status: 400 });
 
