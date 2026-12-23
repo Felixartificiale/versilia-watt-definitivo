@@ -50,6 +50,34 @@ export default function AdminPanel({
   const [form, setForm] = useState<FormState | null>(null);
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
+  const [energia, setEnergia] = useState("4.286 kWh");
+  const [co2, setCo2] = useState("2,1 t");
+  const [risparmio, setRisparmio] = useState("€ 1.840");
+  const [contatoreMsg, setContatoreMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("vw-contatori");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.energia) setEnergia(parsed.energia);
+        if (parsed.co2) setCo2(parsed.co2);
+        if (parsed.risparmio) setRisparmio(parsed.risparmio);
+      }
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  const salvaContatori = () => {
+    try {
+      localStorage.setItem("vw-contatori", JSON.stringify({ energia, co2, risparmio }));
+      setContatoreMsg("Contatori salvati!");
+      setTimeout(() => setContatoreMsg(null), 2500);
+    } catch {
+      setContatoreMsg("Errore nel salvataggio locale.");
+    }
+  };
 
   useEffect(() => {
     if (!initialEditId) return;
@@ -483,6 +511,56 @@ export default function AdminPanel({
                       {nome}
                     </button>
                   ))}
+                </div>
+              </div>
+              {/* Contatore CER: 3 caselle modificabili */}
+              <div className="border-t border-[#2b211a]/25 pt-4">
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="headline text-base font-semibold uppercase tracking-[0.08em]">
+                    Contatori della Comunità
+                  </h3>
+                  <div className="flex items-center gap-2">
+                    {contatoreMsg && (
+                      <span className="text-xs font-semibold text-[#4c6b36]">
+                        {contatoreMsg}
+                      </span>
+                    )}
+                    <button
+                      onClick={salvaContatori}
+                      className="border border-[#2b211a] bg-[#2b211a] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#faf5e8] hover:opacity-90"
+                    >
+                      Salva contatori
+                    </button>
+                  </div>
+                </div>
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <label className="border border-[#2b211a]/30 bg-[#faf5e8] p-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#574a3f]">
+                    Energia condivisa
+                    <input
+                      type="text"
+                      value={energia}
+                      onChange={(e) => setEnergia(e.target.value)}
+                      className="mt-1.5 w-full border border-[#2b211a]/30 bg-white px-2.5 py-1.5 text-base font-semibold normal-case tracking-normal text-[#2b211a] outline-none"
+                    />
+                  </label>
+                  <label className="border border-[#2b211a]/30 bg-[#faf5e8] p-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#574a3f]">
+                    CO₂ evitata
+                    <input
+                      type="text"
+                      value={co2}
+                      onChange={(e) => setCo2(e.target.value)}
+                      className="mt-1.5 w-full border border-[#2b211a]/30 bg-white px-2.5 py-1.5 text-base font-semibold normal-case tracking-normal text-[#2b211a] outline-none"
+                    />
+                  </label>
+                  <label className="border border-[#2b211a]/30 bg-[#faf5e8] p-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#574a3f]">
+                    Risparmio soci
+                    <input
+                      type="text"
+                      value={risparmio}
+                      onChange={(e) => setRisparmio(e.target.value)}
+                      className="mt-1.5 w-full border border-[#2b211a]/30 bg-white px-2.5 py-1.5 text-base font-semibold normal-case tracking-normal text-[#2b211a] outline-none"
+                    />
+                  </label>
                 </div>
               </div>
             </div>
