@@ -11,7 +11,8 @@ export const SITE_LINKS: SitoLink[] = [
   { slug: "burocrazia", label: "Burocrazia" },
   { slug: "partner", label: "Partner" },
   { slug: "contattaci", label: "Contattaci" },
-  { slug: "iscriviti", label: "Area riservata" },
+  { slug: "iscriviti", label: "Iscriviti" },
+  { slug: "area-riservata", label: "Area riservata" },
 ];
 
 export type SitoSection = { h: string; p: string[] };
@@ -29,6 +30,8 @@ export type SitoPagina = {
   hero?: SitoFoto;
   /** Galleria fotografica sotto il testo. */
   gallery?: SitoFoto[];
+  /** Illustrazione che chiude la pagina, in basso. */
+  immagineFinale?: { src: string; alt: string };
   /** Documenti scaricabili (PDF) presentati come schede. */
   documenti?: { titolo: string; testo: string; etichetta: string; url: string; nota?: string }[];
   /** Caselle riservate ai loghi dei partner con accordo. */
@@ -282,22 +285,9 @@ export const SITO_PAGES: SitoPagina[] = [
     label: "Burocrazia",
     kicker: "Documenti",
     title: "Burocrazia",
-    intro:
-      "Qui trovi i 4 moduli necessari per diventare socio. I moduli andranno scaricati, compilati, firmati e rimandati per mail all'indirizzo cercamaiore@gmail.com.",
+    intro: "",
     bulletsAfterSections: true,
     documenti: [
-      {
-        titolo: "Modulo di adesione",
-        testo: "Il modulo da compilare e firmare.",
-        etichetta: "Apri il PDF · 2 pagine",
-        url: "/documenti/richiesta-adesione.pdf",
-      },
-      {
-        titolo: "Informativa sul trattamento dei dati",
-        testo: "Da leggere e firmare insieme alla domanda.",
-        etichetta: "Apri il PDF · 2 pagine",
-        url: "/documenti/trattamento-dati.pdf",
-      },
       {
         titolo: "Regolamento CER Camaiore",
         testo: "Il regolamento della comunità energetica.",
@@ -305,12 +295,24 @@ export const SITO_PAGES: SitoPagina[] = [
         url: "/documenti/regolamento-cer-camaiore.pdf",
       },
       {
-        titolo: "Statuto e atto costitutivo",
+        // In attesa del PDF: quando c'è, caricarlo in public/documenti e cambiare url ed etichetta.
+        titolo: "Statuto",
+        testo: "I 21 articoli che regolano l'organizzazione dell'associazione.",
+        etichetta: "Richiedilo all'associazione",
+        url: "/contattaci",
+      },
+      {
+        titolo: "Atto costitutivo",
         testo: "La carta costitutiva dell'associazione.",
         etichetta: "Apri il PDF · 4 pagine",
+        // Il file si chiama «statuto» per ragioni storiche, ma contiene l'atto costitutivo.
         url: "/documenti/statuto-cer-camaiore.pdf",
       },
     ],
+    immagineFinale: {
+      src: "/images/burocrazia.jpg",
+      alt: "Famiglie, anziani e volontari in una piazza con i tetti fotovoltaici, attorno a un tavolo con i documenti della comunità energetica",
+    },
     sections: [
       {
         h: "Le parole da conoscere",
@@ -339,6 +341,33 @@ export const SITO_PAGES: SitoPagina[] = [
       },
     ],
     closing: "Hai domande, dubbi o problemi con i moduli? Contattaci pure a cercamaiore@gmail.com.",
+  },
+  {
+    slug: "iscriviti",
+    label: "Iscriviti",
+    kicker: "Diventa socio",
+    title: "Iscriviti",
+    intro:
+      "Qui trovi i 4 moduli necessari per diventare socio. I moduli andranno scaricati, compilati, firmati e rimandati per mail all'indirizzo cercamaiore@gmail.com.",
+    documenti: [
+      {
+        titolo: "Modulo di adesione",
+        testo: "Il modulo da compilare e firmare.",
+        etichetta: "Apri il PDF · 2 pagine",
+        url: "/documenti/richiesta-adesione.pdf",
+      },
+      {
+        titolo: "Informativa sul trattamento dei dati",
+        testo: "Da leggere e firmare insieme alla domanda.",
+        etichetta: "Apri il PDF · 2 pagine",
+        url: "/documenti/trattamento-dati.pdf",
+      },
+    ],
+    sections: [],
+    immagineFinale: {
+      src: "/images/contattaci.jpg",
+      alt: "Lo sportello della CER Camaiore in piazza: due volontari accolgono un cittadino con i moduli in mano",
+    },
   },
   {
     slug: "partner",

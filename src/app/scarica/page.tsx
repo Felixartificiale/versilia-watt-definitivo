@@ -169,7 +169,7 @@ export default async function ScaricaPage() {
                 Sfoglia il gazzettino
               </Link>
               <Link
-                href="/burocrazia"
+                href="/iscriviti"
                 className="bg-[#2b211a] px-4 py-2.5 text-[10px] font-semibold tracking-[0.18em] uppercase text-[#faf5e8] transition-colors hover:bg-[#566b3f]"
               >
                 Iscriviti

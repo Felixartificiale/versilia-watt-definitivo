@@ -39,7 +39,7 @@ export default function StatutoPage() {
               href="/burocrazia"
               className="border border-[#2b211a]/40 px-2.5 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase hover:border-[#2b211a]"
             >
-              ← Iscriviti
+              ← Burocrazia
             </Link>
             <Link
               href="/#giornale"

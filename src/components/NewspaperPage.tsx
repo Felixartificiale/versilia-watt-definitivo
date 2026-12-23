@@ -450,7 +450,7 @@ export default function NewspaperPage({
               ) : (
                 <>
                   <Link
-                    href="/burocrazia"
+                    href="/iscriviti"
                     className="border border-[#566b3f] bg-[#566b3f] px-[0.5cqw] py-[0.45cqw] text-center text-[1.1cqw] font-semibold tracking-[0.16em] uppercase text-[#faf5e8] transition-colors hover:bg-[#3d4d2c]"
                   >
                     Iscriviti

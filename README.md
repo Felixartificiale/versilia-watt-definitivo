@@ -48,7 +48,8 @@ src/
     layout.tsx                  font, metadati, stili globali
     globals.css                 tema editoriale, carta, sfogliatura 3D, stampa
     [slug]/page.tsx             pagine del sito: chi-siamo, attivita, riunioni,
-                                burocrazia, partner, contattaci, iscriviti
+                                burocrazia, partner, contattaci, iscriviti,
+                                area-riservata
     scarica/page.tsx            archivio copie + backup copiabili come testo
     scarica/testo/[formato]/    JSON / SQL / CSV mostrati come testo (senza download)
     stampa/page.tsx             fascicolo in A4, stampa o "Salva come PDF"
