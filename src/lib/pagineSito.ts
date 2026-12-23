@@ -69,7 +69,7 @@ const NASCITA_CER: SitoPagina = {
       h: "L'atto di fondazione",
       p: [
         "È ufficialmente nata la Comunità Energetica Rinnovabile di Camaiore. Negli scorsi giorni, in Municipio, è stato formalmente sottoscritto l'atto di fondazione ufficiale della CER Camaiore: uno strumento che rivoluzionerà la gestione e il consumo dell'energia elettrica sul territorio comunale, con vantaggi per tutti i membri.",
-        "I soci fondatori della CER sono il Sindaco, la Pluriservizi Camaiore SpA, la Misericordia di Capezzano Pianore, l'Associazione Balneari Lido di Camaiore, l'Associazione Albergatori Lido di Camaiore e una rappresentanza di privati cittadini.",
+        "I soci fondatori della CER sono il Sindaco, la Pluriservizi Camaiore SpA, la Misericordia di Capezzano Pianore, il Consorzio Riviera Toscana Lido di Camaiore, l'Associazione Albergatori Lido di Camaiore e una rappresentanza di privati cittadini.",
         "Insieme all'atto di fondazione, è stato nominato il Consiglio Direttivo che guiderà le attività della CER Camaiore. Il Presidente sarà Nicola Raffaelli, suo vice Paolo Pardini: due cittadini esperti in materia che sapranno dare un contributo notevole all'iniziativa.",
         "Da adesso, è quindi possibile chiedere il modulo di adesione (che rimane ovviamente gratuita) all'Associazione. L'adesione permetterà fin da subito ai membri (sia cittadini che imprese) di partecipare ai bandi e ai canali di finanziamento attualmente aperti, dedicati appunto ai membri delle CER.",
       ],
@@ -216,7 +216,7 @@ export const SITO_PAGES: SitoPagina[] = [
           "CER Camaiore non è un'iniziativa calata dall'alto, ma il risultato di un percorso partecipato nato proprio nel cuore della nostra città. A dare vita all'associazione, sottoscrivendo l'atto costitutivo in Municipio nel novembre 2025, è stata una rete rappresentativa del tessuto sociale ed economico camaiorese:",
           "• Il Comune di Camaiore e Pluriservizi Camaiore SpA",
           "• Realtà del terzo settore e dell'associazionismo locale, come la Misericordia di Capezzano Pianore",
-          "• Il mondo produttivo e turistico, con l'Associazione Balneari Lido di Camaiore e l'Associazione Albergatori Lido di Camaiore",
+          "• Il mondo produttivo e turistico, con il Consorzio Riviera Toscana Lido di Camaiore e l'Associazione Albergatori Lido di Camaiore",
           "• Tutti i cittadini del territorio comunale che riusciamo a coinvolgere",
         ],
       },
@@ -309,8 +309,8 @@ export const SITO_PAGES: SitoPagina[] = [
       },
     ],
     immagineFinale: {
-      src: "/images/burocrazia.jpg",
-      alt: "Famiglie, anziani e volontari in una piazza con i tetti fotovoltaici, attorno a un tavolo con i documenti della comunità energetica",
+      src: "/images/burocrazia-archivio.jpg",
+      alt: "Un'impiegata consegna un documento a un anziano in un archivio comunale; sul tavolo tre fascicoli e dalla finestra i tetti fotovoltaici",
     },
     sections: [
       {
@@ -347,7 +347,7 @@ export const SITO_PAGES: SitoPagina[] = [
     kicker: "Diventa socio",
     title: "Iscriviti",
     intro:
-      "Qui trovi i 4 moduli necessari per diventare socio. I moduli andranno scaricati, compilati, firmati e rimandati per mail all'indirizzo cercamaiore@gmail.com.",
+      "Qui trovi i due documenti necessari per diventare socio. I documenti andranno scaricati, compilati, firmati e rimandati per mail all'indirizzo cercamaiore@gmail.com.",
     documenti: [
       {
         titolo: "Modulo di adesione",
