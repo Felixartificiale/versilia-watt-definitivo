@@ -610,20 +610,21 @@ export default function NewspaperPage({
             Colophon
           </h3>
           <div className="rule-thin mt-[0.8cqw] w-[40%]" />
-          <div className="mt-[1.6cqw] max-w-[80%] space-y-[0.8cqw] [font-size:1.65cqw] leading-[1.45]">
+          <div className="mt-[1.4cqw] max-w-[85%] space-y-[0.8cqw] [font-size:1.65cqw] leading-[1.45]">
             <p>
               <strong>Versilia Watt</strong> — Il gazzettino della transizione
-              energetica del Comune di Camaiore. Edizione n. {editionNumber}.
+              energetica del Comune di Camaiore. Edizione n. 1.
             </p>
-            <p>
-              Comunità Ecologica di Camaiore, associazione senza scopo di lucro.
-              <br />
-              Sportello energia: Municipio di Camaiore, martedì e giovedì 15–18.
+            <p className="eyebrow [font-size:1.3cqw] text-[#566b3f]">
+              Caporedattore
             </p>
-            <p>
+            <img
+              src="/images/colophon.jpg"
+              alt="Redazione Versilia Watt — CER Camaiore"
+              className="np-photo mx-auto mt-[0.6cqw] aspect-[16/9] w-[78%] object-cover"
+            />
+            <p className="pt-[0.4cqw]">
               Redazione: cercamaiore@gmail.com
-              <br />
-              Gazebo in piazza: sabato mattina, 9–12.
             </p>
             <p className="italic">
               Produci, condividi, risparmia. Nessuna promessa di guadagno: solo

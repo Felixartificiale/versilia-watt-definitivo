@@ -218,7 +218,7 @@ export const SITO_PAGES: SitoPagina[] = [
         ],
       },
     ],
-    closing: "Vuoi conoscerci di persona? Il sabato mattina siamo in piazza a Camaiore, dalle 9 alle 12.",
+    closing: "",
   },
   {
     slug: "attivita",
@@ -385,8 +385,9 @@ export const SITO_PAGES: SitoPagina[] = [
       {
         h: "Come diventare partner",
         p: [
-          "L'idea è semplice: stipulare un accordo con noi per garantire un vantaggio concreto ai soci. Sconti sui servizi, tariffe dedicate, condizioni riservate: accordi scritti e pubblici, che valgono per tutti i soci della comunità.",
-          "Scrivici indicando chi sei e quale vantaggio puoi riservare ai soci: valutiamo ogni proposta in consiglio direttivo e rispondiamo entro trenta giorni. Non chiediamo esclusive e non accettiamo sponsorizzazioni che condizionino i contenuti del gazzettino.",
+          "Hai un'attività che opera nel settore fotovoltaico, elettrico, edilizio o si occupa di manutenzioni? Siamo alla costante ricerca di punti di riferimento per i nostri soci. Collabora con noi!",
+          "L'idea è semplice: stipulare un accordo con noi per garantire un vantaggio concreto ai soci — sconti sui servizi, tariffe dedicate, condizioni riservate: accordi scritti e pubblici, che valgono per tutti i soci della comunità.",
+          "Scrivici a cercamaiore@gmail.com indicando chi sei e quale vantaggio puoi riservare ai soci: valutiamo ogni proposta in consiglio direttivo e rispondiamo entro trenta giorni. Non chiediamo esclusive e non accettiamo sponsorizzazioni che condizionino i contenuti del gazzettino.",
         ],
       },
     ],
@@ -396,33 +397,42 @@ export const SITO_PAGES: SitoPagina[] = [
     slug: "contattaci",
     label: "Contattaci",
     kicker: "Contatti",
-    title: "Dove trovarci e a chi scrivere",
+    title: "Scrivici: siamo qui per aiutarti",
     intro:
-      "Non sei solo nel percorso di adesione: ti seguiamo passo passo, dal primo dubbio alla compilazione dei moduli e alla verifica della tua utenza.",
+      "Che tu voglia entrare nella CER Camaiore, verificare la tua cabina primaria o proporre un'idea per il gazzettino Versilia Watt, il nostro unico canale ufficiale è la mail.",
     hero: {
-      src: "https://images.pexels.com/photos/6340688/pexels-photo-6340688.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
-      alt: "Le mani di persone diverse unite insieme, simbolo della voglia di partecipare al progetto",
-      caption: "Un progetto che parte dalle persone: la comunità che mette le mani insieme.",
+      src: "/images/contattaci.jpg",
+      alt: "Lo sportello informativo CER Camaiore",
+      caption: "Scrivici senza impegno: ti rispondiamo personalmente passo dopo passo.",
     },
     bullets: [
-      { title: "Sportello energia", text: "Municipio di Camaiore, cortile interno. Martedì e giovedì, 15–18." },
-      { title: "Gazebo in piazza", text: "Sabato mattina, 9–12, piazza a Camaiore. Con la pioggia, sotto i portici." },
-      { title: "Sportello estivo al Lido", text: "Mercoledì pomeriggio, nei mesi di luglio e agosto." },
-      { title: "Email", text: "cercamaiore@gmail.com — la casella unica per qualsiasi richiesta: informazioni, adesioni, gazzettino e accordi con i partner." },
-      { title: "Telefono", text: "Attivo negli orari di sportello. Fuori orario puoi lasciare un messaggio: veniamo richiamati." },
-      { title: "Cosa portare", text: "Una bolletta recente e, se vuoi parlare di installazione, le foto del tetto. Nulla di obbligatorio." },
+      {
+        title: "Email ufficiale",
+        text: "cercamaiore@gmail.com — la casella unica per informazioni, adesioni, verifica cabina primaria, articoli del gazzettino e proposte di partnership.",
+      },
+      {
+        title: "Verifica cabina primaria",
+        text: "Non sai se rientri nell'area della nostra CER? Inviaci il tuo indirizzo o una foto della prima pagina della bolletta (con il codice POD): verifichiamo gratuitamente per te.",
+      },
+      {
+        title: "Richiesta di adesione",
+        text: "L'adesione è gratuita e aperta a cittadini, imprese ed enti del territorio. Scrivici per ricevere la modulistica e le istruzioni semplici per compilare la domanda.",
+      },
+      {
+        title: "Redazione e collaborazioni",
+        text: "Hai una storia, una domanda tecnica o vuoi diventare partner della comunità? Mandaci due righe: leggiamo e rispondiamo a tutti.",
+      },
     ],
     sections: [
       {
         h: "Ti seguiamo passo passo",
         p: [
           "Dalla prima domanda alla compilazione dei moduli, dalla lettura della bolletta alla verifica dei requisiti: puoi contare su di noi in ogni fase.",
-          "Se incontri un problema o hai bisogno di chiarimenti, scrivici o passa allo sportello. Ti aiutiamo a capire cosa fare, senza tecnicismi e senza lasciarti solo davanti alla burocrazia.",
-          "La comunità nasce anche così: mettendo a disposizione tempo, ascolto e competenze per aiutare ogni socio.",
+          "Se incontri un dubbio o hai bisogno di chiarimenti, inviaci una mail a cercamaiore@gmail.com. Ti aiutiamo a capire cosa fare, senza tecnicismi e senza lasciarti solo davanti alla burocrazia.",
         ],
       },
     ],
-    closing: "Per qualsiasi necessità scrivi a cercamaiore@gmail.com: siamo a disposizione.",
+    closing: "Unico recapito ufficiale: cercamaiore@gmail.com",
   },
 ];
 
