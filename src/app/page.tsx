@@ -10,6 +10,7 @@ import ArticleModal from "@/components/ArticleModal";
 import AdminPanel from "@/components/AdminPanel";
 import AuthModal from "@/components/AuthModal";
 import RedazioneLogin from "@/components/RedazioneLogin";
+import ContatoreVisite from "@/components/ContatoreVisite";
 import type { SessionMember } from "@/lib/auth";
 
 const BOOKMARK_KEY = "versiliawatt-bookmarks";
@@ -389,6 +390,7 @@ export default function Home() {
             Associazione senza scopo di lucro · cercamaiore@gmail.com ·{" "}
             {articles.length} articoli · {totalViews.toLocaleString("it-IT")}{" "}
             letture
+            <ContatoreVisite variant="inline" />
           </p>
         </div>
       </section>
@@ -403,6 +405,9 @@ export default function Home() {
           Produci, condividi, risparmia. Nessuna promessa di guadagno: energia
           condivisa, misurata e rendicontata.
         </p>
+        <div>
+          <ContatoreVisite variant="footer" />
+        </div>
         <p className="mt-2 text-[11px] font-semibold tracking-[0.2em] uppercase text-[#566b3f]">
           versione 6
         </p>

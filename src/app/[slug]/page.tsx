@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import SignupForm from "@/components/SignupForm";
+import ContatoreVisite from "@/components/ContatoreVisite";
 import { SITE_LINKS, SITO_PAGES, getSitoPage } from "@/lib/pagineSito";
 import { paginaDaDb } from "@/lib/pagineDb";
 
@@ -460,6 +461,9 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
         <p className="mt-1 text-[10px] tracking-[0.16em] uppercase text-[#574a3f]/80">
           Produci · Condividi · Risparmia
         </p>
+        <div>
+          <ContatoreVisite variant="footer" />
+        </div>
       </footer>
     </div>
   );

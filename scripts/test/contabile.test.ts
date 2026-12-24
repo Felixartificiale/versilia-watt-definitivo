@@ -5,6 +5,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
 import { sql } from "drizzle-orm";
 import {
+  calculateCellsPreview,
   calculatePreview,
   splitAmount,
   ibanValido,
@@ -15,6 +16,7 @@ import {
   formatCurrency,
   parseLocalizedNumber,
   safeFilename,
+  type CellMemberRef,
 } from "../../src/lib/contabile";
 
 let falliti = 0;
@@ -89,6 +91,106 @@ const custom = calculatePreview(500, 0, "custom", [
   { memberId: "b", name: "B", role: "consumer" as const, energyKwh: 0, customWeight: 1 },
 ]);
 check("quote personalizzate 3:1 → 375/125", custom.allocations[0].amount === 375 && custom.allocations[1].amount === 125, JSON.stringify(custom.allocations.map((a) => a.amount)));
+
+// --- Riparto a celle 60/40 (esempio esatto dal quaderno: 100€ -> 60€ produttore, 10€ x 4 consumatori) ---
+const cellMembers = new Map<string, CellMemberRef>([
+  ["p1", { memberId: "p1", name: "Produttore Cella 1", role: "producer", energyKwh: 1000 }],
+  ["p2", { memberId: "p2", name: "Prosumer Cella 2", role: "prosumer", energyKwh: 500 }],
+  ["c1", { memberId: "c1", name: "Consumatore 1", role: "consumer", energyKwh: 100 }],
+  ["c2", { memberId: "c2", name: "Consumatore 2", role: "consumer", energyKwh: 100 }],
+  ["c3", { memberId: "c3", name: "Consumatore 3", role: "consumer", energyKwh: 100 }],
+  ["c4", { memberId: "c4", name: "Consumatore 4", role: "consumer", energyKwh: 100 }],
+]);
+const cellaQuaderno = calculateCellsPreview(
+  [
+    {
+      id: "cella-1",
+      name: "Cella 1",
+      gseAmount: 100,
+      sharePercent: 100,
+      useSplit6040: true,
+      consumerMode: "equal",
+      producerId: "p1",
+      consumerIds: ["c1", "c2", "c3", "c4"],
+    },
+  ],
+  cellMembers,
+);
+const mapQ = Object.fromEntries(cellaQuaderno.allocations.map((a) => [a.memberId, a.amount]));
+check(
+  "celle 60/40 quaderno (100€, 100%, 1 prod + 4 cons -> 60€ + 4x10€)",
+  cellaQuaderno.isValid &&
+    mapQ.p1 === 60 &&
+    mapQ.c1 === 10 &&
+    mapQ.c2 === 10 &&
+    mapQ.c3 === 10 &&
+    mapQ.c4 === 10,
+  JSON.stringify(mapQ),
+);
+
+// Due celle con percentuale spettante diversa (80% su cella 2 -> 20% trattenuto CER) + socio condiviso c1
+const dueCelle = calculateCellsPreview(
+  [
+    {
+      id: "cella-1",
+      name: "Cella 1",
+      gseAmount: 100,
+      sharePercent: 100,
+      useSplit6040: true,
+      consumerMode: "equal",
+      producerId: "p1",
+      consumerIds: ["c1", "c2"],
+    },
+    {
+      id: "cella-2",
+      name: "Cella 2",
+      gseAmount: 200,
+      sharePercent: 80, // 160€ spettanti, 40€ trattenuti CER
+      useSplit6040: true,
+      consumerMode: "equal",
+      producerId: "p2",
+      consumerIds: ["c1", "c3"], // c1 è in entrambe le celle -> 20€ + 32€ = 52€
+    },
+  ],
+  cellMembers,
+);
+const map2 = Object.fromEntries(dueCelle.allocations.map((a) => [a.memberId, a.amount]));
+check(
+  "multi-cella con % spettante e consolidamento socio condiviso (p1=60, p2=96, c1=52, c2=20, c3=32)",
+  dueCelle.isValid &&
+    dueCelle.grossCents === 30000 &&
+    dueCelle.reserveCents === 4000 &&
+    dueCelle.netCents === 26000 &&
+    map2.p1 === 60 &&
+    map2.p2 === 96 &&
+    map2.c1 === 52 &&
+    map2.c2 === 20 &&
+    map2.c3 === 32,
+  JSON.stringify({ gross: dueCelle.grossCents, net: dueCelle.netCents, map2 }),
+);
+
+// Cella senza spunta 60/40 -> parti uguali tra tutti i soci della cella
+const cellaDiretta = calculateCellsPreview(
+  [
+    {
+      id: "cella-d",
+      name: "Cella Diretta",
+      gseAmount: 100,
+      sharePercent: 100,
+      useSplit6040: false,
+      consumerMode: "equal",
+      producerId: "p1",
+      consumerIds: ["c1", "c2"],
+    },
+  ],
+  cellMembers,
+);
+check(
+  "cella senza 60/40 quadra al centesimo (3 soci -> 100€)",
+  cellaDiretta.isValid &&
+    Math.round(cellaDiretta.allocations.reduce((s, a) => s + a.amount, 0) * 100) === 10000,
+  JSON.stringify(cellaDiretta.allocations.map((a) => a.amount)),
+);
 
 console.log("— Validazione dati sensibili —");
 check("IBAN valido accettato", ibanValido("IT60 X054 2811 1010 0000 0123 456"));

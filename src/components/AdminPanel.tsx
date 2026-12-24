@@ -5,6 +5,7 @@ import type { Article } from "@/lib/types";
 import { AUTHORS, CATEGORIES, PAGES } from "@/lib/types";
 import { CAMPI_CONTATORI, LUNGHEZZA_MASSIMA, type Contatori } from "@/lib/contatori";
 import { salvaContatori, useContatori } from "@/lib/useContatori";
+import { impostaVisiteTotali, useVisite } from "@/lib/useVisite";
 import EditorPagine from "./EditorPagine";
 import ContabileUsersPanel from "./ContabileUsersPanel";
 import ContabileSociPanel from "./ContabileSociPanel";
@@ -56,9 +57,35 @@ export default function AdminPanel({
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const contatori = useContatori();
+  const visite = useVisite();
   const [modifiche, setModifiche] = useState<Partial<Contatori>>({});
   const [salvandoContatori, setSalvandoContatori] = useState(false);
   const [contatoreMsg, setContatoreMsg] = useState<{ testo: string; errore: boolean } | null>(null);
+  const [visiteBase, setVisiteBase] = useState("");
+  const [salvandoVisite, setSalvandoVisite] = useState(false);
+  const [visiteMsg, setVisiteMsg] = useState<{ testo: string; errore: boolean } | null>(null);
+
+  const salvaVisiteBase = async () => {
+    const n = Number(visiteBase.trim());
+    if (!Number.isInteger(n) || n < 0) {
+      setVisiteMsg({ testo: "Inserisci un numero intero positivo.", errore: true });
+      return;
+    }
+    setSalvandoVisite(true);
+    setVisiteMsg(null);
+    try {
+      await impostaVisiteTotali(n);
+      setVisiteBase("");
+      setVisiteMsg({ testo: "Contatore visite aggiornato.", errore: false });
+    } catch (e) {
+      setVisiteMsg({
+        testo: e instanceof Error ? e.message : "Aggiornamento non riuscito.",
+        errore: true,
+      });
+    } finally {
+      setSalvandoVisite(false);
+    }
+  };
 
   const inviaContatori = async () => {
     if (!contatori) return;
@@ -591,6 +618,52 @@ export default function AdminPanel({
                       />
                     </label>
                   ))}
+                </div>
+
+                {/* Contatore automatico visite al sito */}
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border border-[#2b211a]/30 bg-[#faf5e8] p-3">
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#566b3f]">
+                      Contatore visite del sito (automatico)
+                    </p>
+                    <p className="mt-0.5 text-sm text-[#2b211a]">
+                      Totale:{" "}
+                      <strong>{visite ? visite.total.toLocaleString("it-IT") : "—"}</strong>{" "}
+                      · Oggi:{" "}
+                      <strong>{visite ? visite.today.toLocaleString("it-IT") : "—"}</strong>{" "}
+                      <span className="text-xs text-[#574a3f]">
+                        (1 visita per sessione di navigazione; visibile nel ticker e nei piè di pagina)
+                      </span>
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {visiteMsg && (
+                      <span
+                        role="status"
+                        className={`text-xs font-semibold ${
+                          visiteMsg.errore ? "text-[#a31621]" : "text-[#4c6b36]"
+                        }`}
+                      >
+                        {visiteMsg.testo}
+                      </span>
+                    )}
+                    <input
+                      type="number"
+                      min={0}
+                      value={visiteBase}
+                      onChange={(e) => setVisiteBase(e.target.value)}
+                      placeholder="Recupera storico..."
+                      className="w-36 border border-[#2b211a]/30 bg-white px-2 py-1 text-xs text-[#2b211a] outline-none focus:border-[#2b211a]"
+                    />
+                    <button
+                      type="button"
+                      onClick={salvaVisiteBase}
+                      disabled={salvandoVisite || !visiteBase.trim()}
+                      className="border border-[#2b211a]/50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#2b211a] hover:bg-[#2b211a] hover:text-[#faf5e8] disabled:opacity-40"
+                    >
+                      {salvandoVisite ? "Salvataggio…" : "Imposta totale"}
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>

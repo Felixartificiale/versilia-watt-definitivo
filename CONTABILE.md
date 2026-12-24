@@ -62,8 +62,11 @@ modificarli.
 ### 2. Fare un riparto (Contabile → Nuovo riparto)
 
 1. Titolo, periodo di competenza, importo GSE, eventuale accantonamento %.
-2. Criterio di riparto: quote uguali, a kWh, quote personalizzate, oppure **60 e 40**
-   (60% ai produttori, 40% ai consumatori, in quote uguali o a kWh). Di default i
+2. Criterio di riparto: quote uguali, a kWh, quote personalizzate, **60 e 40**
+   (60% ai produttori, 40% ai consumatori, in quote uguali o a kWh), oppure **A celle**
+   (per ogni cella di autoconsumo: totale pagato dal GSE, percentuale spettante, casella
+   60 e 40, produttore e consumatori agganciati; con più celle in uno stesso riparto e
+   consolidamento automatico dei bonifici per socio). Di default nei 60/40 globali i
    **Prosumer** partecipano solo alla quota Produttori (60%), perché immettono in rete
    l'esubero al netto del proprio autoconsumo; se il regolamento della CER lo prevede,
    una casella permette di includerli anche nella quota Consumatori (40%).

@@ -9,7 +9,18 @@ import {
   METHOD_LABELS,
   type ContabileAllocation,
   type ContabileDistribution,
+  type SavedCellSummary,
 } from "@/lib/contabile";
+
+function parseSavedCells(raw: string | null | undefined): SavedCellSummary[] {
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as SavedCellSummary[]) : [];
+  } catch {
+    return [];
+  }
+}
 
 interface Props {
   distributions: ContabileDistribution[];
@@ -104,6 +115,33 @@ export default function ContabileHistory({ distributions, puoEliminare, onDelete
                 <p>Erogazione: <strong>{formatDate(d.paymentDate)}</strong></p>
               </div>
               {d.notes && <p className="mt-2 text-sm italic text-[#574a3f]">{d.notes}</p>}
+              {parseSavedCells(d.cellsJson).length > 0 && (
+                <div className="mt-3 space-y-1.5 border border-[#566b3f]/30 bg-[#eef3e6]/70 p-3">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#566b3f]">
+                    Dettaglio celle salvate
+                  </p>
+                  {parseSavedCells(d.cellsJson).map((c, idx) => (
+                    <div key={idx} className="border-t border-[#566b3f]/20 pt-1.5 text-xs text-[#2b211a]">
+                      <strong>{c.name}</strong> · GSE {formatCurrency(c.gseAmount)} ({formatNumber(c.sharePercent)}% →{" "}
+                      <strong>{formatCurrency(c.netAmount)}</strong>) ·{" "}
+                      {c.useSplit6040 ? "60/40" : "Riparto diretto"}
+                      {c.producerName && (
+                        <span>
+                          {" "}
+                          · Produttore: {c.producerName} (<strong>{formatCurrency(c.producerAmount)}</strong>)
+                        </span>
+                      )}
+                      {c.consumers.length > 0 && (
+                        <span>
+                          {" "}
+                          · Consumatori:{" "}
+                          {c.consumers.map((co) => `${co.name} (${formatCurrency(co.amount)})`).join(", ")}
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
               {caricando === d.id ? (
                 <p className="mt-3 text-sm text-[#574a3f]">Caricamento quote…</p>
               ) : (

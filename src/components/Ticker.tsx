@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { CAMPI_CONTATORI } from "@/lib/contatori";
 import { useContatori } from "@/lib/useContatori";
+import { useVisite } from "@/lib/useVisite";
 
 interface Stat {
   label: string;
@@ -30,6 +31,7 @@ const FIXED = [
 export default function Ticker() {
   const [stats, setStats] = useState<Stat[]>(BASE);
   const contatori = useContatori();
+  const visite = useVisite();
 
   useEffect(() => {
     const t = setInterval(() => {
@@ -88,6 +90,13 @@ export default function Ticker() {
             <span className="text-[#2b211a]/30">●</span>
           </span>
         ))}
+        <span className="flex items-center gap-2 text-[10px] tracking-[0.14em] whitespace-nowrap uppercase">
+          <span className="text-[#574a3f]">Visite al sito</span>
+          <span className="font-sans font-semibold normal-case text-[#2b211a]">
+            {visite ? visite.total.toLocaleString("it-IT") : "—"}
+          </span>
+          <span className="text-[#2b211a]/30">●</span>
+        </span>
         {FIXED.map((f) => (
           <span
             key={f}

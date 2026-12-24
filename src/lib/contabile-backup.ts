@@ -56,6 +56,7 @@ type BackupDistribution = {
   method: string;
   recipientCount: number;
   notes: string | null;
+  cellsJson: string | null;
   createdAt: Date;
 };
 
@@ -229,7 +230,7 @@ function parseDistributions(value: unknown): BackupDistribution[] {
   return array(value, "distributions").map((entry) => {
     const row = record(entry);
     const method = String(row.method ?? "");
-    if (!["equal", "energy", "custom", "split_60_40", "split_60_40_energy"].includes(method)) {
+    if (!["equal", "energy", "custom", "split_60_40", "split_60_40_energy", "cells"].includes(method)) {
       throw new Error("Un criterio di riparto nel backup non è valido.");
     }
     return {
@@ -244,6 +245,7 @@ function parseDistributions(value: unknown): BackupDistribution[] {
       method,
       recipientCount: integer(row.recipientCount, "recipientCount"),
       notes: nullableText(row.notes, "notes", 4000),
+      cellsJson: nullableText(row.cellsJson ?? row.cells_json, "cellsJson", 200_000),
       createdAt: timestamp(row.createdAt, "createdAt"),
     };
   });
@@ -370,6 +372,7 @@ export async function createBackup(): Promise<ContabileBackup> {
         method: d.method,
         recipientCount: d.recipientCount,
         notes: d.notes,
+        cellsJson: d.cellsJson ?? null,
         createdAt: d.createdAt,
       })),
       allocations: allocations.map((a) => ({
@@ -445,6 +448,7 @@ export async function restoreBackup(backup: ContabileBackup) {
           method: d.method,
           recipientCount: d.recipientCount,
           notes: d.notes,
+          cellsJson: d.cellsJson ?? null,
           createdAt: d.createdAt,
         })),
       );

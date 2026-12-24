@@ -73,6 +73,18 @@ export const contatori = pgTable("contatori", {
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 });
 
+// Contatore visite del sito: riga unica (id = 1) per il totale, più conteggio giornaliero.
+export const siteVisits = pgTable("site_visits", {
+  id: integer("id").primaryKey(),
+  totalVisits: integer("total_visits").notNull().default(0),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const siteVisitsDaily = pgTable("site_visits_daily", {
+  day: date("day").primaryKey(),
+  visits: integer("visits").notNull().default(0),
+});
+
 // ---------------------------------------------------------------------------
 // CONTABILE — riparti GSE, archivio soci con dati sensibili, accessi contabili.
 // Tabelle separate da quelle pubbliche: IBAN e codice fiscale NON compaiono
@@ -132,9 +144,10 @@ export const contabileDistributions = pgTable(
       .notNull()
       .default("0"),
     netAmount: numeric("net_amount", { precision: 14, scale: 2 }).notNull(),
-    method: text("method").notNull(), // equal | energy | custom | split_60_40 | split_60_40_energy
+    method: text("method").notNull(), // equal | energy | custom | split_60_40 | split_60_40_energy | cells
     recipientCount: integer("recipient_count").notNull().default(0),
     notes: text("notes"),
+    cellsJson: text("cells_json"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [index("contabile_distributions_created_idx").on(table.createdAt)],
