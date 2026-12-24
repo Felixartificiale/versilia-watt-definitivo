@@ -5,7 +5,8 @@ sito Versilia Watt, e la **Redazione fa da cassaforte**: è da lì che si creano
 account dei contabili e si custodiscono IBAN e codici fiscali.
 
 - **Indirizzo del Contabile:** `/contabile`
-- **Cassaforte:** Redazione (gazzettino → bottone **Contabile** in alto)
+- **Tasto in alto:** nel gazzettino, **€ Contabile** accanto a ✎ Redazione (apre `/contabile`)
+- **Cassaforte:** Redazione → sezione **Contabile** in alto (account contabili e archivio soci)
 
 ---
 

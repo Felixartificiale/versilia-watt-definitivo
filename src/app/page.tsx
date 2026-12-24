@@ -221,6 +221,12 @@ export default function Home() {
             >
               ⇧ Carica
             </Link>
+            <Link
+              href="/contabile"
+              className="border border-[#566b3f] px-2.5 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#566b3f] transition-colors hover:bg-[#566b3f] hover:text-[#faf5e8]"
+            >
+              € Contabile
+            </Link>
             <button
               onClick={() => setChiediPassword(true)}
               className="border border-[#2b211a]/40 px-2.5 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#2b211a] transition-colors hover:border-[#2b211a]"
