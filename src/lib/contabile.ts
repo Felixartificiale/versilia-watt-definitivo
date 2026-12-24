@@ -8,7 +8,8 @@ export type DistributionMethod =
   | "energy"
   | "custom"
   | "split_60_40"
-  | "split_60_40_energy";
+  | "split_60_40_energy"
+  | "cells";
 
 export type ContabileMember = {
   id: string;
@@ -53,6 +54,7 @@ export type ContabileDistribution = {
   method: DistributionMethod;
   recipientCount: number;
   notes: string | null;
+  cellsJson?: string | null;
   createdAt: string;
   allocations?: ContabileAllocation[];
 };
@@ -110,6 +112,7 @@ export const METHOD_LABELS: Record<DistributionMethod, string> = {
   custom: "Quote personalizzate",
   split_60_40: "60 e 40 (quote uguali)",
   split_60_40_energy: "60 e 40 (a kWh)",
+  cells: "A celle (produttore + consumatori agganciati)",
 };
 
 export const ROLE_LABELS: Record<MemberRole, string> = {
@@ -347,6 +350,208 @@ export function calculatePreview<
             : 0,
       amount: amountCents[index] / 100,
     })),
+  };
+}
+
+// --- Riparto a celle (produttore + consumatori agganciati) -----------------
+
+export type CellInput = {
+  id: string;
+  name: string;
+  /** Totale pagato dal GSE per questa cella (€). */
+  gseAmount: number;
+  /** Percentuale spettante da ripartire nella cella (0..100, default 100). */
+  sharePercent: number;
+  /** Se true: 60% al produttore della cella, 40% ai consumatori agganciati. */
+  useSplit6040: boolean;
+  /** Come dividere la quota consumatori (o l'intera cella se non 60/40). */
+  consumerMode: "equal" | "energy";
+  producerId: string | null;
+  consumerIds: string[];
+};
+
+export type CellMemberRef = {
+  memberId: string;
+  name: string;
+  role: MemberRole;
+  email?: string | null;
+  pod?: string | null;
+  iban?: string | null;
+  codiceFiscale?: string | null;
+  energyKwh: number;
+};
+
+export type SavedCellSummary = {
+  name: string;
+  gseAmount: number;
+  sharePercent: number;
+  netAmount: number;
+  reserveAmount: number;
+  useSplit6040: boolean;
+  consumerMode: "equal" | "energy";
+  producerId: string | null;
+  producerName: string | null;
+  producerAmount: number;
+  consumers: Array<{ memberId: string; name: string; amount: number; percentage: number }>;
+};
+
+export function calculateCellsPreview(
+  cells: CellInput[],
+  membersById: Map<string, CellMemberRef>,
+) {
+  let grossCents = 0;
+  let netCents = 0;
+  const totalsByMember = new Map<
+    string,
+    { member: CellMemberRef; amountCents: number; weight: number }
+  >();
+  const cellSummaries: SavedCellSummary[] = [];
+  const invalidCells: Array<{ index: number; name: string; reason: string }> = [];
+
+  const addMemberCents = (member: CellMemberRef, cents: number, weight: number) => {
+    const existing = totalsByMember.get(member.memberId);
+    if (existing) {
+      existing.amountCents += cents;
+      existing.weight += weight;
+    } else {
+      totalsByMember.set(member.memberId, { member, amountCents: cents, weight });
+    }
+  };
+
+  cells.forEach((cell, index) => {
+    const label = cell.name.trim() || `Cella ${index + 1}`;
+    const cellGrossCents = Math.max(0, Math.round(cell.gseAmount * 100));
+    const boundedShare = Math.min(100, Math.max(0, cell.sharePercent));
+    const cellNetCents = Math.round((cellGrossCents * boundedShare) / 100);
+    const cellReserveCents = cellGrossCents - cellNetCents;
+
+    grossCents += cellGrossCents;
+    netCents += cellNetCents;
+
+    const producer = cell.producerId ? (membersById.get(cell.producerId) ?? null) : null;
+    const seenConsumers = new Set<string>();
+    const consumers: CellMemberRef[] = [];
+    for (const cid of cell.consumerIds) {
+      if (!cid || cid === cell.producerId || seenConsumers.has(cid)) continue;
+      const found = membersById.get(cid);
+      if (found) {
+        seenConsumers.add(cid);
+        consumers.push(found);
+      }
+    }
+
+    let producerCents = 0;
+    let consumerAmounts: number[] = consumers.map(() => 0);
+
+    if (cellGrossCents <= 0) {
+      invalidCells.push({
+        index,
+        name: label,
+        reason: "Inserisci il totale ricevuto dal GSE (maggiore di zero).",
+      });
+    } else if (cellNetCents <= 0) {
+      invalidCells.push({
+        index,
+        name: label,
+        reason: "La percentuale spettante deve essere maggiore di zero.",
+      });
+    } else if (cell.useSplit6040) {
+      if (!producer) {
+        invalidCells.push({
+          index,
+          name: label,
+          reason: "Seleziona il produttore (o prosumer) della cella per il 60/40.",
+        });
+      } else if (consumers.length === 0) {
+        invalidCells.push({
+          index,
+          name: label,
+          reason: "Aggancia almeno un consumatore alla cella per il 40%.",
+        });
+      } else {
+        producerCents = Math.round((cellNetCents * 60) / 100);
+        const consumersPoolCents = cellNetCents - producerCents;
+        const rawWeights = consumers.map((c) =>
+          cell.consumerMode === "energy" ? Math.max(0, c.energyKwh) : 1,
+        );
+        const sumW = rawWeights.reduce((a, b) => a + b, 0);
+        const effWeights = sumW > 0 ? rawWeights : consumers.map(() => 1);
+        consumerAmounts = splitAmount(consumersPoolCents, effWeights);
+
+        addMemberCents(producer, producerCents, producerCents);
+        consumers.forEach((c, idx) => {
+          addMemberCents(c, consumerAmounts[idx], consumerAmounts[idx]);
+        });
+      }
+    } else {
+      const participants: CellMemberRef[] = [...(producer ? [producer] : []), ...consumers];
+      if (participants.length === 0) {
+        invalidCells.push({
+          index,
+          name: label,
+          reason: "Seleziona almeno un socio nella cella.",
+        });
+      } else {
+        const rawWeights = participants.map((p) =>
+          cell.consumerMode === "energy" ? Math.max(0, p.energyKwh) : 1,
+        );
+        const sumW = rawWeights.reduce((a, b) => a + b, 0);
+        const effWeights = sumW > 0 ? rawWeights : participants.map(() => 1);
+        const shares = splitAmount(cellNetCents, effWeights);
+        let cursor = 0;
+        if (producer) {
+          producerCents = shares[cursor++];
+          addMemberCents(producer, producerCents, producerCents);
+        }
+        consumerAmounts = consumers.map((c) => {
+          const amt = shares[cursor++];
+          addMemberCents(c, amt, amt);
+          return amt;
+        });
+      }
+    }
+
+    cellSummaries.push({
+      name: label,
+      gseAmount: cellGrossCents / 100,
+      sharePercent: boundedShare,
+      netAmount: cellNetCents / 100,
+      reserveAmount: cellReserveCents / 100,
+      useSplit6040: cell.useSplit6040,
+      consumerMode: cell.consumerMode,
+      producerId: producer?.memberId ?? null,
+      producerName: producer?.name ?? null,
+      producerAmount: producerCents / 100,
+      consumers: consumers.map((c, idx) => ({
+        memberId: c.memberId,
+        name: c.name,
+        amount: (consumerAmounts[idx] ?? 0) / 100,
+        percentage: cellNetCents > 0 ? ((consumerAmounts[idx] ?? 0) / cellNetCents) * 100 : 0,
+      })),
+    });
+  });
+
+  const reserveCents = grossCents - netCents;
+  const reservePercent = grossCents > 0 ? (reserveCents / grossCents) * 100 : 0;
+
+  const allocations = Array.from(totalsByMember.values())
+    .sort((a, b) => a.member.name.localeCompare(b.member.name, "it"))
+    .map(({ member, amountCents, weight }) => ({
+      ...member,
+      weight,
+      percentage: netCents > 0 ? (amountCents / netCents) * 100 : 0,
+      amount: amountCents / 100,
+    }));
+
+  return {
+    grossCents,
+    reserveCents,
+    reservePercent,
+    netCents,
+    cellSummaries,
+    invalidCells,
+    isValid: cells.length > 0 && invalidCells.length === 0 && allocations.length > 0 && netCents > 0,
+    allocations,
   };
 }
 

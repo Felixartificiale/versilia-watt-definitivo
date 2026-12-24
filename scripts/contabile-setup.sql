@@ -45,8 +45,10 @@ CREATE TABLE IF NOT EXISTS contabile_distributions (
   method text NOT NULL,
   recipient_count integer NOT NULL DEFAULT 0,
   notes text,
+  cells_json text,
   created_at timestamptz NOT NULL DEFAULT now()
 );
+ALTER TABLE contabile_distributions ADD COLUMN IF NOT EXISTS cells_json text;
 CREATE INDEX IF NOT EXISTS contabile_distributions_created_idx ON contabile_distributions (created_at);
 
 CREATE TABLE IF NOT EXISTS contabile_allocations (
