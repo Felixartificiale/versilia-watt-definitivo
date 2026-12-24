@@ -153,15 +153,21 @@ export async function getCurrentContabileUser(): Promise<SessionContabileUser | 
  * versilia2026 è scritta nel repository pubblico, quindi finché fosse in uso
  * chiunque potrebbe leggere l'archivio soci con IBAN e codici fiscali.
  */
-export async function getContabileAccess(): Promise<
+export type ContabileAccess =
   | { tipo: "contabile"; user: SessionContabileUser }
-  | { tipo: "redazione" }
-  | null
-> {
+  | { tipo: "redazione" };
+
+export async function getContabileAccess(): Promise<ContabileAccess | null> {
   const user = await getCurrentContabileUser();
   if (user) return { tipo: "contabile", user };
   if (await puoVedereDatiRiservati()) return { tipo: "redazione" };
   return null;
+}
+
+/** Vero per la Redazione (capo) e per un amministratore del Contabile; falso per un semplice operatore. */
+export function puoOperazioniRiservate(access: ContabileAccess | null): boolean {
+  if (!access) return false;
+  return access.tipo === "redazione" || access.user.role === "admin";
 }
 
 const MESSAGGIO_PASSWORD_PREDEFINITA =
@@ -179,6 +185,20 @@ export async function bloccaSeNonContabile(): Promise<NextResponse | null> {
     { error: "Accesso riservato: entra in Contabile con il tuo account, oppure in Redazione." },
     { status: 401 },
   );
+}
+
+/**
+ * Blocca le operazioni distruttive o sensibili (eliminazioni soci/riparti)
+ * agli operatori contabili: passano solo Redazione o Amministratore.
+ */
+export async function bloccaSeSoloOperatore(
+  messaggio = "Questa operazione è riservata alla Redazione o a un amministratore del Contabile.",
+): Promise<NextResponse | null> {
+  const blocco = await bloccaSeNonContabile();
+  if (blocco) return blocco;
+  const access = await getContabileAccess();
+  if (puoOperazioniRiservate(access)) return null;
+  return NextResponse.json({ error: messaggio }, { status: 403 });
 }
 
 /**

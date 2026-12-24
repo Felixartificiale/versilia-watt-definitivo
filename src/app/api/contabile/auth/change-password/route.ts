@@ -9,6 +9,7 @@ import {
   passwordValidationMessage,
   verifyContabilePassword,
 } from "@/lib/contabile-auth";
+import { recordAuditEvent } from "@/lib/contabile-audit";
 
 export const dynamic = "force-dynamic";
 
@@ -39,6 +40,19 @@ export async function POST(req: NextRequest) {
       .update(contabileUsers)
       .set({ passwordHash: hashContabilePassword(newPassword), updatedAt: new Date() })
       .where(eq(contabileUsers.id, user.id));
+    await recordAuditEvent({
+      actor: {
+        actorType: "contabile",
+        actorUsername: user.username,
+        actorName: user.displayName,
+        actorRole: user.role,
+      },
+      action: "password_changed",
+      targetType: "auth",
+      targetId: user.id,
+      targetLabel: `@${user.username}`,
+      details: "Password personale aggiornata autonomamente",
+    });
     return NextResponse.json({ ok: true });
   } catch (erroreDb) {
     console.error("Cambio password contabile non riuscito", erroreDb);

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { bloccaSeNonRedazione, clearContabileCookie } from "@/lib/contabile-auth";
 import { restoreBackup, validateBackup } from "@/lib/contabile-backup";
+import { recordAuditEvent } from "@/lib/contabile-audit";
 
 export const dynamic = "force-dynamic";
 
@@ -31,6 +32,13 @@ export async function POST(req: Request) {
     const backup = validateBackup(parsed);
     await restoreBackup(backup);
     await clearContabileCookie();
+    await recordAuditEvent({
+      access: { tipo: "redazione" },
+      action: "backup_imported",
+      targetType: "backup",
+      targetLabel: file.name || "Backup JSON",
+      details: `Ripristinati ${backup.data.members.length} soci, ${backup.data.distributions.length} riparti, ${backup.data.users.length} account`,
+    });
     return NextResponse.json({
       ok: true,
       counts: {

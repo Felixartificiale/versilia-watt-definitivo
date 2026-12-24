@@ -8,6 +8,8 @@ import {
   hashContabilePassword,
   passwordValidationMessage,
 } from "@/lib/contabile-auth";
+import { recordAuditEvent } from "@/lib/contabile-audit";
+import { USER_ROLE_LABELS } from "@/lib/contabile";
 
 export const dynamic = "force-dynamic";
 
@@ -75,6 +77,23 @@ export async function PATCH(req: NextRequest, ctx: Ctx) {
       .set({ displayName: displayName.slice(0, 120), role: nextRole, active: nextActive, passwordHash, updatedAt: new Date() })
       .where(eq(contabileUsers.id, target.id))
       .returning();
+    const cambi: string[] = [];
+    if (target.displayName !== row.displayName) cambi.push(`Nome: ${target.displayName} → ${row.displayName}`);
+    if (target.role !== row.role) {
+      cambi.push(
+        `Ruolo: ${USER_ROLE_LABELS[target.role as "admin" | "operator"] ?? target.role} → ${USER_ROLE_LABELS[nextRole]}`,
+      );
+    }
+    if (target.active !== row.active) cambi.push(row.active ? "Account riattivato" : "Account disattivato");
+    if (nextPassword) cambi.push("Password reimpostata dalla Redazione");
+    await recordAuditEvent({
+      access: { tipo: "redazione" },
+      action: "user_updated",
+      targetType: "user",
+      targetId: row.id,
+      targetLabel: `${row.displayName} (@${row.username})`,
+      details: cambi.length > 0 ? cambi.join(" · ") : "Account aggiornato",
+    });
     return NextResponse.json(safe(row));
   } catch (errore) {
     console.error("Modifica account contabile non riuscita", errore);
@@ -104,6 +123,14 @@ export async function DELETE(_req: NextRequest, ctx: Ctx) {
       );
     }
     await db.delete(contabileUsers).where(eq(contabileUsers.id, target.id));
+    await recordAuditEvent({
+      access: { tipo: "redazione" },
+      action: "user_deleted",
+      targetType: "user",
+      targetId: target.id,
+      targetLabel: `${target.displayName} (@${target.username})`,
+      details: `Ruolo precedente: ${USER_ROLE_LABELS[target.role as "admin" | "operator"] ?? target.role}`,
+    });
     return NextResponse.json({ ok: true });
   } catch (errore) {
     console.error("Eliminazione account contabile non riuscita", errore);

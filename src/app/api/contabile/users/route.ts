@@ -10,6 +10,8 @@ import {
   passwordValidationMessage,
   usernameValidationMessage,
 } from "@/lib/contabile-auth";
+import { recordAuditEvent } from "@/lib/contabile-audit";
+import { USER_ROLE_LABELS } from "@/lib/contabile";
 
 export const dynamic = "force-dynamic";
 
@@ -77,6 +79,14 @@ export async function POST(req: NextRequest) {
         active: body.active !== false,
       })
       .returning();
+    await recordAuditEvent({
+      access: { tipo: "redazione" },
+      action: "user_created",
+      targetType: "user",
+      targetId: row.id,
+      targetLabel: `${row.displayName} (@${row.username})`,
+      details: `Ruolo: ${USER_ROLE_LABELS[role]}`,
+    });
     return NextResponse.json(safe(row), { status: 201 });
   } catch (errore) {
     console.error("Creazione account contabile non riuscita", errore);

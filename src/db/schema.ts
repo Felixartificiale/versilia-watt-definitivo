@@ -169,6 +169,27 @@ export const contabileAllocations = pgTable(
   ],
 );
 
+// Registro delle operazioni (audit log) non cancellabile dagli operatori:
+// traccia accessi, cambi password, modifiche soci, riparti e download CSV
+// per la rendicontazione al Consiglio Direttivo.
+export const contabileAuditLog = pgTable(
+  "contabile_audit_log",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    actorType: text("actor_type").notNull(), // redazione | contabile
+    actorUsername: text("actor_username").notNull(),
+    actorName: text("actor_name").notNull(),
+    actorRole: text("actor_role").notNull(), // redazione | admin | operator
+    action: text("action").notNull(),
+    targetType: text("target_type"),
+    targetId: text("target_id"),
+    targetLabel: text("target_label"),
+    details: text("details"),
+  },
+  (table) => [index("contabile_audit_log_created_idx").on(table.createdAt)],
+);
+
 export type Member = typeof members.$inferSelect;
 export type Pagina = typeof pages.$inferSelect;
 export type NuovaPagina = typeof pages.$inferInsert;
@@ -187,3 +208,5 @@ export type ContabileDistribution = typeof contabileDistributions.$inferSelect;
 export type NewContabileDistribution = typeof contabileDistributions.$inferInsert;
 export type ContabileAllocation = typeof contabileAllocations.$inferSelect;
 export type NewContabileAllocation = typeof contabileAllocations.$inferInsert;
+export type ContabileAuditLog = typeof contabileAuditLog.$inferSelect;
+export type NewContabileAuditLog = typeof contabileAuditLog.$inferInsert;

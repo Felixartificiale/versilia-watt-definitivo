@@ -1,7 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import type { ContabileMember, MemberRole } from "@/lib/contabile";
+import {
+  ROLE_DESCRIPTIONS,
+  ROLE_LABELS,
+  type ContabileMember,
+  type MemberRole,
+} from "@/lib/contabile";
 
 interface Props {
   member: ContabileMember | null;
@@ -31,12 +36,7 @@ export default function ContabileMemberModal({
   const [pod, setPod] = useState(member?.pod ?? "");
   const [iban, setIban] = useState(member?.iban ?? "");
   const [codiceFiscale, setCodiceFiscale] = useState(member?.codiceFiscale ?? "");
-  const [isConsumer, setIsConsumer] = useState(
-    member ? member.role === "consumer" || member.role === "prosumer" : true,
-  );
-  const [isProducer, setIsProducer] = useState(
-    member ? member.role === "producer" || member.role === "prosumer" : false,
-  );
+  const [role, setRole] = useState<MemberRole>(member?.role ?? "consumer");
   const [energy, setEnergy] = useState(member?.sharedEnergyKwh ?? "");
   const [notes, setNotes] = useState(member?.notes ?? "");
   const [active, setActive] = useState(member ? member.active : true);
@@ -44,8 +44,6 @@ export default function ContabileMemberModal({
   const [error, setError] = useState("");
 
   if (!open) return null;
-
-  const role: MemberRole = isConsumer && isProducer ? "prosumer" : isProducer ? "producer" : "consumer";
 
   const salva = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -152,18 +150,39 @@ export default function ContabileMemberModal({
           )}
 
           <fieldset>
-            <legend className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]">Tipologia</legend>
-            <div className="mt-1.5 grid gap-2 sm:grid-cols-2">
-              <label className={`flex cursor-pointer items-center gap-2.5 border px-3 py-2.5 ${isConsumer ? "border-[#566b3f] bg-[#eef3e6]" : "border-[#2b211a]/30 bg-white"}`}>
-                <input type="checkbox" checked={isConsumer} onChange={(e) => setIsConsumer(e.target.checked)} className="h-4 w-4 accent-[#566b3f]" />
-                <span className="text-sm font-medium">Consumatore</span>
-              </label>
-              <label className={`flex cursor-pointer items-center gap-2.5 border px-3 py-2.5 ${isProducer ? "border-[#566b3f] bg-[#eef3e6]" : "border-[#2b211a]/30 bg-white"}`}>
-                <input type="checkbox" checked={isProducer} onChange={(e) => setIsProducer(e.target.checked)} className="h-4 w-4 accent-[#566b3f]" />
-                <span className="text-sm font-medium">Produttore</span>
-              </label>
+            <legend className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]">
+              Tipologia *
+            </legend>
+            <div className="mt-1.5 grid gap-2 sm:grid-cols-3">
+              {(["consumer", "producer", "prosumer"] as MemberRole[]).map((r) => {
+                const selected = role === r;
+                return (
+                  <label
+                    key={r}
+                    className={`flex cursor-pointer items-start gap-2.5 border px-3 py-2.5 transition-colors ${
+                      selected
+                        ? "border-[#566b3f] bg-[#eef3e6]"
+                        : "border-[#2b211a]/30 bg-white hover:border-[#2b211a]/60"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="memberRole"
+                      value={r}
+                      checked={selected}
+                      onChange={() => setRole(r)}
+                      className="mt-0.5 h-4 w-4 accent-[#566b3f]"
+                    />
+                    <span>
+                      <span className="block text-sm font-medium">{ROLE_LABELS[r]}</span>
+                      <span className="mt-0.5 block text-[11px] leading-snug text-[#574a3f]">
+                        {ROLE_DESCRIPTIONS[r]}
+                      </span>
+                    </span>
+                  </label>
+                );
+              })}
             </div>
-            <span className="mt-1 block text-[11px] text-[#574a3f]">Entrambe le caselle = prosumer.</span>
           </fieldset>
 
           <label className="block">

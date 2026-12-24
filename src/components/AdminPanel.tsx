@@ -8,6 +8,7 @@ import { salvaContatori, useContatori } from "@/lib/useContatori";
 import EditorPagine from "./EditorPagine";
 import ContabileUsersPanel from "./ContabileUsersPanel";
 import ContabileSociPanel from "./ContabileSociPanel";
+import ContabileAuditPanel from "./ContabileAuditPanel";
 
 interface Props {
   articles: Article[];
@@ -235,6 +236,16 @@ export default function AdminPanel({
               Contabile
             </button>
             <button
+              onClick={async () => {
+                await fetch("/api/redazione", { method: "DELETE" }).catch(() => null);
+                onClose();
+              }}
+              title="Chiude la sessione della Redazione su questo browser"
+              className="border border-[#a31621]/50 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase text-[#a31621] hover:bg-[#a31621] hover:text-white"
+            >
+              Esci
+            </button>
+            <button
               onClick={onClose}
               className="border border-[#2b211a]/50 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase hover:bg-[#2b211a] hover:text-[#faf5e8]"
             >
@@ -250,6 +261,9 @@ export default function AdminPanel({
               <ContabileUsersPanel />
               <div className="border-t border-[#2b211a]/25 pt-6">
                 <ContabileSociPanel />
+              </div>
+              <div className="border-t border-[#2b211a]/25 pt-6">
+                <ContabileAuditPanel />
               </div>
             </div>
           ) : sezione === "sito" ? (

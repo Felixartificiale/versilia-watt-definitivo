@@ -13,11 +13,12 @@ import {
 
 interface Props {
   distributions: ContabileDistribution[];
+  puoEliminare: boolean;
   onDeleted: (id: string) => void;
   onNotify: (message: string, type?: "success" | "error") => void;
 }
 
-export default function ContabileHistory({ distributions, onDeleted, onNotify }: Props) {
+export default function ContabileHistory({ distributions, puoEliminare, onDeleted, onNotify }: Props) {
   const [aperto, setAperto] = useState<string | null>(null);
   const [dettagli, setDettagli] = useState<Record<string, ContabileAllocation[]>>({});
   const [caricando, setCaricando] = useState<string | null>(null);
@@ -46,11 +47,12 @@ export default function ContabileHistory({ distributions, onDeleted, onNotify }:
     if (!window.confirm(`Eliminare definitivamente il riparto "${d.title}"?`)) return;
     try {
       const res = await fetch(`/api/contabile/distributions/${d.id}`, { method: "DELETE" });
-      if (!res.ok) throw new Error("Eliminazione non riuscita.");
+      const dati = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(dati.error || "Eliminazione non riuscita.");
       onDeleted(d.id);
       onNotify("Riparto eliminato.");
-    } catch {
-      onNotify("Eliminazione non riuscita.", "error");
+    } catch (e) {
+      onNotify(e instanceof Error ? e.message : "Eliminazione non riuscita.", "error");
     }
   };
 
@@ -85,9 +87,11 @@ export default function ContabileHistory({ distributions, onDeleted, onNotify }:
               <button onClick={() => scaricaCsv(d)} className="border border-[#566b3f] bg-[#566b3f] px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#faf5e8]">
                 CSV bonifici
               </button>
-              <button onClick={() => elimina(d)} className="border border-[#a31621]/50 px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a31621]">
-                Elimina
-              </button>
+              {puoEliminare && (
+                <button onClick={() => elimina(d)} className="border border-[#a31621]/50 px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a31621]">
+                  Elimina
+                </button>
+              )}
             </div>
           </div>
 

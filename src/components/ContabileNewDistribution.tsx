@@ -28,10 +28,13 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
   const [grossAmount, setGrossAmount] = useState("");
   const [reservePercent, setReservePercent] = useState("0");
   const [method, setMethod] = useState<DistributionMethod>("split_60_40_energy");
+  const [prosumerAlsoConsumer, setProsumerAlsoConsumer] = useState(false);
   const [notes, setNotes] = useState("");
   const [scelte, setScelte] = useState<Record<string, Scelta>>({});
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+
+  const isSplit6040 = method === "split_60_40" || method === "split_60_40_energy";
 
   const attivi = useMemo(() => members.filter((m) => m.active), [members]);
 
@@ -55,8 +58,8 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
     const gross = parseLocalizedNumber(grossAmount || "0");
     const reserve = parseLocalizedNumber(reservePercent || "0");
     if (selezionati.length === 0) return null;
-    return calculatePreview(gross, reserve, method, selezionati);
-  }, [grossAmount, reservePercent, method, selezionati]);
+    return calculatePreview(gross, reserve, method, selezionati, { prosumerAlsoConsumer });
+  }, [grossAmount, reservePercent, method, selezionati, prosumerAlsoConsumer]);
 
   const toggle = (member: ContabileMember) => {
     setScelte((prima) => {
@@ -95,6 +98,7 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
           grossAmount: parseLocalizedNumber(grossAmount),
           reservePercent: parseLocalizedNumber(reservePercent || "0"),
           method,
+          prosumerAlsoConsumer,
           notes,
           recipients: selezionati.map((s) => ({
             memberId: s.memberId,
@@ -155,6 +159,25 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
           <input type="date" value={paymentDate} onChange={(e) => setPaymentDate(e.target.value)} className={inputClass} />
         </label>
       </div>
+
+      {isSplit6040 && (
+        <label className="flex cursor-pointer items-start gap-3 border border-[#566b3f]/40 bg-[#eef3e6]/70 p-3">
+          <input
+            type="checkbox"
+            checked={prosumerAlsoConsumer}
+            onChange={(e) => setProsumerAlsoConsumer(e.target.checked)}
+            className="mt-0.5 h-4 w-4 accent-[#566b3f]"
+          />
+          <span>
+            <span className="block text-sm font-medium text-[#2b211a]">
+              Includi i Prosumer anche nella quota Consumatori (40%)
+            </span>
+            <span className="mt-0.5 block text-[12px] leading-relaxed text-[#3a2f27]">
+              Di default il <strong>Prosumer</strong> partecipa solo alla quota Produttori (<strong>60%</strong>), perché immette in rete l&apos;esubero al netto del proprio autoconsumo in bolletta. Spunta questa casella solo se il regolamento CER prevede che il Prosumer riceva anche una quota del 40%.
+            </span>
+          </span>
+        </label>
+      )}
 
       <label className="block">
         <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]">Note</span>
@@ -225,17 +248,41 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
             <p>Netto da ripartire: <strong>{formatCurrency(preview.netCents / 100)}</strong></p>
             <p>Beneficiari: <strong>{selezionati.length}</strong></p>
           </div>
-          <div className="mt-3 max-h-[220px] overflow-y-auto">
+          {isSplit6040 && (
+            <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1 border-t border-[#566b3f]/25 pt-2 text-[13px] text-[#3a2f27]">
+              <p>
+                Quota Produttori (60%): <strong>{formatCurrency(preview.producerPoolCents / 100)}</strong> ({preview.producerCount}{" "}
+                {preview.producerCount === 1 ? "socio" : "soci"})
+              </p>
+              <p>
+                Quota Consumatori (40%): <strong>{formatCurrency(preview.consumerPoolCents / 100)}</strong> ({preview.consumerCount}{" "}
+                {preview.consumerCount === 1 ? "socio" : "soci"})
+              </p>
+            </div>
+          )}
+          {isSplit6040 && (!preview.hasProducer || !preview.hasConsumer) && (
+            <p role="alert" className="mt-2 border-l-2 border-[#a31621] bg-[#a31621]/5 px-2.5 py-1.5 text-[13px] text-[#a31621]">
+              {!preview.hasProducer
+                ? "Per il criterio 60 e 40 serve almeno un Produttore o Prosumer tra i soci selezionati."
+                : "Per il criterio 60 e 40 serve almeno un Consumatore tra i soci selezionati (oppure spunta «Includi i Prosumer anche nella quota Consumatori»)."}
+            </p>
+          )}
+          <div className="mt-3 max-h-[240px] overflow-y-auto">
             {preview.allocations.map((a) => (
               <div key={a.memberId} className="flex items-center justify-between gap-3 border-t border-[#566b3f]/20 py-1.5 text-sm">
-                <span>{a.name}</span>
+                <span>
+                  {a.name}{" "}
+                  <span className="ml-1 border border-[#2b211a]/25 bg-white/70 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-[#574a3f]">
+                    {ROLE_LABELS[a.role]}
+                  </span>
+                </span>
                 <span className="text-[#574a3f]">{formatNumber(a.percentage)}%</span>
                 <strong>{formatCurrency(a.amount)}</strong>
               </div>
             ))}
           </div>
           <p className="mt-2 text-[12px] text-[#574a3f]">
-            La somma delle quote quadratura al centesimo. Controlla IBAN e importi prima di salvare: lo storico conserva la fotografia dei dati al momento del riparto.
+            La somma delle quote quadra al centesimo. Controlla IBAN e importi prima di salvare: lo storico conserva la fotografia dei dati al momento del riparto.
           </p>
         </div>
       )}
@@ -246,7 +293,15 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
         </p>
       )}
 
-      <button type="submit" disabled={saving || selezionati.length === 0} className="w-full bg-[#2b211a] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#faf5e8] disabled:opacity-50">
+      <button
+        type="submit"
+        disabled={
+          saving ||
+          selezionati.length === 0 ||
+          (isSplit6040 && Boolean(preview && (!preview.hasProducer || !preview.hasConsumer)))
+        }
+        className="w-full bg-[#2b211a] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#faf5e8] disabled:opacity-50"
+      >
         {saving ? "Salvataggio…" : "Salva riparto nello storico"}
       </button>
     </form>

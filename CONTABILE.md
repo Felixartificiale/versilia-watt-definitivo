@@ -14,9 +14,9 @@ account dei contabili e si custodiscono IBAN e codici fiscali.
 
 | Ruolo | Dove entra | Cosa può fare |
 |---|---|---|
-| **Capo redattore** (tu) | Redazione | Tutto: crea/disattiva gli account dei contabili, gestisce l'archivio soci **con IBAN e codice fiscale**, scarica e ripristina i backup |
-| **Amministratore contabile** | `/contabile` | Riparti, soci (anche IBAN/CF), storico e CSV bonifici |
-| **Operatore contabile** | `/contabile` | Riparti, soci (senza toccare IBAN/CF), storico e CSV bonifici |
+| **Capo redattore** (tu) | Redazione | Tutto: crea/disattiva gli account dei contabili, gestisce l'archivio soci **con IBAN e codice fiscale**, consulta e stampa il **Registro operazioni per il Consiglio**, scarica e ripristina i backup |
+| **Amministratore contabile** | `/contabile` | Riparti, soci (anche IBAN/CF ed eliminazioni), storico e CSV bonifici |
+| **Operatore contabile** | `/contabile` | Riparti, soci (senza toccare IBAN/CF e **senza poter eliminare soci né riparti**), storico e CSV bonifici, cambio della propria password |
 | **Socio del sito** | gazzettino | Legge e commenta. **Non vede mai** i dati del Contabile |
 | **Visitatore** | sito | Solo le pagine pubbliche |
 
@@ -63,7 +63,10 @@ modificarli.
 
 1. Titolo, periodo di competenza, importo GSE, eventuale accantonamento %.
 2. Criterio di riparto: quote uguali, a kWh, quote personalizzate, oppure **60 e 40**
-   (60% ai produttori, 40% ai consumatori, in quote uguali o a kWh).
+   (60% ai produttori, 40% ai consumatori, in quote uguali o a kWh). Di default i
+   **Prosumer** partecipano solo alla quota Produttori (60%), perché immettono in rete
+   l'esubero al netto del proprio autoconsumo; se il regolamento della CER lo prevede,
+   una casella permette di includerli anche nella quota Consumatori (40%).
 3. Spunta i soci beneficiari e controlla i kWh.
 4. L'anteprima mostra le quote: **la somma quadra sempre al centesimo**.
 5. Salva: il riparto finisce nello storico con la fotografia dei dati di quel momento
@@ -105,6 +108,10 @@ Il CSV contiene intestatario, **IBAN**, codice fiscale e importo pronto per l'ho
   Redazione rispondono 403.
 - **Password dei contabili** cifrate con scrypt (stesso formato di Cantabile).
 - **Cookie** `httpOnly`, 7 giorni per i contabili; sessione Redazione 12 ore.
+- **Registro operazioni per il Consiglio (Audit Log)**: ogni accesso, cambio password,
+  modifica o eliminazione di socio, riparto salvato o eliminato, download di CSV
+  bonifici e backup viene registrato nella tabella `contabile_audit_log` (non
+  cancellabile dagli operatori) e stampabile/esportabile dalla cassaforte della Redazione.
 - **L'ultimo amministratore** non si può eliminare, così il Contabile non resta senza guida.
 - I riparti passano da una **transazione**: o si salva tutto, o niente.
 
@@ -115,16 +122,17 @@ Il CSV contiene intestatario, **IBAN**, codice fiscale e importo pronto per l'ho
 ```
 src/lib/contabile.ts            tipi, calcolo riparti, validazione IBAN/CF, CSV
 src/lib/contabile-auth.ts       password scrypt, cookie, accessi e permessi
+src/lib/contabile-audit.ts      registro operazioni (append-only)
 src/lib/contabile-db.ts         creazione automatica delle tabelle
 src/lib/contabile-backup.ts     export/import JSON (compatibile Cantabile)
-src/app/api/contabile/          API: auth, users, members, distributions, backup
+src/app/api/contabile/          API: auth, users, members, distributions, backup, audit
 src/app/contabile/page.tsx      schermata di ingresso e pannello
-src/components/Contabile*.tsx   dashboard, soci, nuovo riparto, storico, accessi
+src/components/Contabile*.tsx   dashboard, soci, nuovo riparto, storico, accessi, registro
 scripts/contabile-setup.sql    SQL da lanciare a mano su Neon (facoltativo)
 ```
 
 Tabelle nuove: `contabile_users`, `contabile_members`, `contabile_distributions`,
-`contabile_allocations`. Nessuna tabella esistente è stata modificata.
+`contabile_allocations`, `contabile_audit_log`. Nessuna tabella esistente è stata modificata.
 
 ---
 

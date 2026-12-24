@@ -67,6 +67,37 @@ export type ContabileUser = {
   updatedAt: string;
 };
 
+export type AuditAction =
+  | "login"
+  | "login_failed"
+  | "password_changed"
+  | "member_created"
+  | "member_updated"
+  | "member_deleted"
+  | "members_csv_exported"
+  | "distribution_created"
+  | "distribution_deleted"
+  | "distribution_csv_exported"
+  | "user_created"
+  | "user_updated"
+  | "user_deleted"
+  | "backup_exported"
+  | "backup_imported";
+
+export type ContabileAuditEntry = {
+  id: string;
+  createdAt: string;
+  actorType: "redazione" | "contabile";
+  actorUsername: string;
+  actorName: string;
+  actorRole: "redazione" | "admin" | "operator";
+  action: AuditAction | string;
+  targetType: string | null;
+  targetId: string | null;
+  targetLabel: string | null;
+  details: string | null;
+};
+
 export type RecipientInput = {
   memberId: string;
   energyKwh: number;
@@ -87,9 +118,39 @@ export const ROLE_LABELS: Record<MemberRole, string> = {
   prosumer: "Prosumer",
 };
 
+export const ROLE_DESCRIPTIONS: Record<MemberRole, string> = {
+  consumer: "Preleva energia dalla rete",
+  producer: "Solo impianto che immette in rete",
+  prosumer: "Autoconsuma e immette l'esubero in rete",
+};
+
 export const USER_ROLE_LABELS: Record<"admin" | "operator", string> = {
   admin: "Amministratore",
   operator: "Operatore (contabile)",
+};
+
+export const AUDIT_ACTOR_ROLE_LABELS: Record<string, string> = {
+  redazione: "Redazione (capo)",
+  admin: "Amministratore",
+  operator: "Operatore",
+};
+
+export const AUDIT_ACTION_LABELS: Record<string, string> = {
+  login: "Accesso al Contabile",
+  login_failed: "Tentativo accesso fallito",
+  password_changed: "Cambio password personale",
+  member_created: "Socio aggiunto",
+  member_updated: "Socio modificato",
+  member_deleted: "Socio eliminato",
+  members_csv_exported: "Esportazione CSV soci",
+  distribution_created: "Riparto salvato",
+  distribution_deleted: "Riparto eliminato",
+  distribution_csv_exported: "Download CSV bonifici",
+  user_created: "Account contabile creato",
+  user_updated: "Account contabile modificato",
+  user_deleted: "Account contabile eliminato",
+  backup_exported: "Backup JSON scaricato",
+  backup_imported: "Backup JSON ripristinato",
 };
 
 export const currencyFormatter = new Intl.NumberFormat("it-IT", {
@@ -164,12 +225,22 @@ export function splitAmount(totalCents: number, weights: number[]) {
   return result;
 }
 
+export type CalculatePreviewOptions = {
+  /**
+   * Nel criterio 60/40, di default il Prosumer entra SOLO nella quota
+   * Produttori (60%), perché immette in rete l'esubero al netto del proprio
+   * autoconsumo fisico in sito. Impostando `true`, il Prosumer partecipa
+   * anche alla quota Consumatori (40%).
+   */
+  prosumerAlsoConsumer?: boolean;
+};
+
 export function isProducerRole(role: MemberRole) {
   return role === "producer" || role === "prosumer";
 }
 
-export function isConsumerRole(role: MemberRole) {
-  return role === "consumer" || role === "prosumer";
+export function isConsumerRole(role: MemberRole, prosumerAlsoConsumer = false) {
+  return role === "consumer" || (prosumerAlsoConsumer && role === "prosumer");
 }
 
 export function calculatePreview<
@@ -186,7 +257,9 @@ export function calculatePreview<
   reservePercent: number,
   method: DistributionMethod,
   recipients: T[],
+  options?: CalculatePreviewOptions,
 ) {
+  const prosumerAlsoConsumer = Boolean(options?.prosumerAlsoConsumer);
   const grossCents = Math.max(0, Math.round(grossAmount * 100));
   const boundedReserve = Math.min(100, Math.max(0, reservePercent));
   const reserveCents = Math.round((grossCents * boundedReserve) / 100);
@@ -195,8 +268,9 @@ export function calculatePreview<
     isProducerRole(recipient.role) ? [index] : [],
   );
   const consumerIndexes = recipients.flatMap((recipient, index) =>
-    isConsumerRole(recipient.role) ? [index] : [],
+    isConsumerRole(recipient.role, prosumerAlsoConsumer) ? [index] : [],
   );
+  const prosumerCount = recipients.filter((r) => r.role === "prosumer").length;
   const hasProducer = producerIndexes.length > 0;
   const hasConsumer = consumerIndexes.length > 0;
 
@@ -258,6 +332,8 @@ export function calculatePreview<
     hasConsumer,
     producerCount: producerIndexes.length,
     consumerCount: consumerIndexes.length,
+    prosumerCount,
+    prosumerAlsoConsumer,
     allocations: recipients.map((recipient, index) => ({
       ...recipient,
       weight: weights[index],

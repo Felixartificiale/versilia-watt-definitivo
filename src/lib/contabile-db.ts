@@ -80,6 +80,23 @@ export function ensureContabileTables(): Promise<void> {
     await db.execute(sql`
       CREATE INDEX IF NOT EXISTS contabile_allocations_member_idx
         ON contabile_allocations (member_id)`);
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS contabile_audit_log (
+        id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+        created_at timestamptz NOT NULL DEFAULT now(),
+        actor_type text NOT NULL,
+        actor_username text NOT NULL,
+        actor_name text NOT NULL,
+        actor_role text NOT NULL,
+        action text NOT NULL,
+        target_type text,
+        target_id text,
+        target_label text,
+        details text
+      )`);
+    await db.execute(sql`
+      CREATE INDEX IF NOT EXISTS contabile_audit_log_created_idx
+        ON contabile_audit_log (created_at DESC)`);
   })().catch((errore) => {
     // Se fallisce (es. database non ancora raggiungibile), si riprova
     // alla prossima richiesta invece di restare bloccati per sempre.

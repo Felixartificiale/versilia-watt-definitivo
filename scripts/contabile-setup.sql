@@ -67,3 +67,18 @@ CREATE TABLE IF NOT EXISTS contabile_allocations (
 );
 CREATE INDEX IF NOT EXISTS contabile_allocations_dist_idx ON contabile_allocations (distribution_id);
 CREATE INDEX IF NOT EXISTS contabile_allocations_member_idx ON contabile_allocations (member_id);
+
+CREATE TABLE IF NOT EXISTS contabile_audit_log (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  actor_type text NOT NULL,
+  actor_username text NOT NULL,
+  actor_name text NOT NULL,
+  actor_role text NOT NULL,
+  action text NOT NULL,
+  target_type text,
+  target_id text,
+  target_label text,
+  details text
+);
+CREATE INDEX IF NOT EXISTS contabile_audit_log_created_idx ON contabile_audit_log (created_at DESC);

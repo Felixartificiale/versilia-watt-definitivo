@@ -4,11 +4,14 @@ import { db } from "@/db";
 import { contabileMembers } from "@/db/schema";
 import { ensureContabileTables } from "@/lib/contabile-db";
 import { bloccaSeNonContabile, getContabileAccess } from "@/lib/contabile-auth";
+import { recordAuditEvent } from "@/lib/contabile-audit";
 import {
   codiceFiscaleValido,
   ibanValido,
   normaliseCodiceFiscale,
   normaliseIban,
+  ROLE_LABELS,
+  type MemberRole,
 } from "@/lib/contabile";
 
 export const dynamic = "force-dynamic";
@@ -48,6 +51,12 @@ export async function GET(req: NextRequest) {
 
     const formato = new URL(req.url).searchParams.get("formato");
     if (formato === "csv") {
+      await recordAuditEvent({
+        action: "members_csv_exported",
+        targetType: "member",
+        targetLabel: `Archivio soci (${rows.length})`,
+        details: `Esportato elenco CSV con ${rows.length} soci`,
+      });
       const csv = generaCsv(
         rows.map((r) => ({
           Nome: r.name,
@@ -55,13 +64,13 @@ export async function GET(req: NextRequest) {
           POD: r.pod ?? "",
           IBAN: r.iban ?? "",
           "Codice fiscale": r.codiceFiscale ?? "",
-          Tipologia: r.role,
+          Tipologia: ROLE_LABELS[r.role as MemberRole] ?? r.role,
           "Energia condivisa (kWh)": r.sharedEnergyKwh,
           Attivo: r.active ? "sì" : "no",
           Note: r.notes ?? "",
         })),
       );
-      return new Response(csv, {
+      return new Response(`\uFEFF${csv}`, {
         headers: {
           "Content-Type": "text/csv; charset=utf-8",
           "Content-Disposition": `attachment; filename="contabile-soci-${new Date().toISOString().slice(0, 10)}.csv"`,
@@ -151,6 +160,20 @@ export async function POST(req: NextRequest) {
         notes: cleanText(body.notes) || null,
       })
       .returning();
+    const parti = [
+      `Tipologia: ${ROLE_LABELS[role as MemberRole] ?? role}`,
+      pod ? `POD: ${pod}` : null,
+      `kWh: ${energy.toFixed(3)}`,
+      iban ? "IBAN inserito" : "senza IBAN",
+      codiceFiscale ? "CF inserito" : "senza CF",
+    ].filter(Boolean);
+    await recordAuditEvent({
+      action: "member_created",
+      targetType: "member",
+      targetId: row.id,
+      targetLabel: row.name,
+      details: parti.join(" · "),
+    });
     return NextResponse.json(row, { status: 201 });
   } catch (errore) {
     console.error("Inserimento socio contabile non riuscito", errore);
