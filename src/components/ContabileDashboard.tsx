@@ -96,7 +96,8 @@ export default function ContabileDashboard({ user, viaRedazione, onLogout }: Pro
       (m) =>
         m.name.toLowerCase().includes(q) ||
         (m.pod ?? "").toLowerCase().includes(q) ||
-        (m.email ?? "").toLowerCase().includes(q),
+        (m.email ?? "").toLowerCase().includes(q) ||
+        (m.codiceFiscale ?? "").toLowerCase().includes(q),
     );
   }, [members, query]);
 
@@ -286,22 +287,38 @@ export default function ContabileDashboard({ user, viaRedazione, onLogout }: Pro
                 <input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Cerca nome, POD, email…"
+                  placeholder="Cerca nome, POD, email, CF…"
                   className="border border-[#2b211a]/40 bg-white px-2.5 py-1.5 text-sm"
                 />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLoading(true);
+                    loadData();
+                  }}
+                  className="border border-[#2b211a]/40 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em]"
+                >
+                  Aggiorna
+                </button>
                 <button onClick={openNew} className="border border-[#3f5a2c] bg-[#4c6b36] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
                   + Nuovo socio
                 </button>
               </div>
             </div>
+            {!puoDatiSensibili && (
+              <p className="mt-3 border-l-2 border-[#566b3f] bg-[#566b3f]/5 px-3 py-2 text-[12px] text-[#3a2f27]">
+                Accesso Operatore: puoi consultare l&apos;archivio, aggiornare i kWh e calcolare i riparti. Modifiche a IBAN/codice fiscale ed eliminazioni sono riservate alla Redazione (o a un amministratore); tutte le operazioni vengono tracciate nel registro per il Consiglio.
+              </p>
+            )}
             <div className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-[820px] border-collapse text-left text-sm">
+              <table className="w-full min-w-[920px] border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-[#2b211a]/30 text-[11px] uppercase tracking-wide text-[#574a3f]">
                     <th className="py-2 pr-3 font-semibold">Socio</th>
                     <th className="py-2 pr-3 font-semibold">Tipologia</th>
                     <th className="py-2 pr-3 font-semibold">POD</th>
                     <th className="py-2 pr-3 font-semibold">IBAN</th>
+                    <th className="py-2 pr-3 font-semibold">Cod. fiscale</th>
                     <th className="py-2 pr-3 font-semibold">kWh</th>
                     <th className="py-2 pr-3 font-semibold">Stato</th>
                     <th className="py-2 text-right font-semibold">Azioni</th>
@@ -317,11 +334,14 @@ export default function ContabileDashboard({ user, viaRedazione, onLogout }: Pro
                       <td className="py-2.5 pr-3">{ROLE_LABELS[m.role]}</td>
                       <td className="py-2.5 pr-3 text-[12px]">{m.pod ?? "—"}</td>
                       <td className="py-2.5 pr-3 text-[12px]">{formatIban(m.iban)}</td>
+                      <td className="py-2.5 pr-3 text-[12px]">{m.codiceFiscale ?? "—"}</td>
                       <td className="py-2.5 pr-3">{m.sharedEnergyKwh}</td>
                       <td className="py-2.5 pr-3">{m.active ? "Attivo" : "Non attivo"}</td>
                       <td className="py-2.5 text-right">
                         <button onClick={() => openEdit(m)} className="mr-2 border border-[#2b211a]/40 px-2 py-1 text-[10px] font-semibold uppercase">Modifica</button>
-                        <button onClick={() => deleteMember(m)} className="border border-[#a31621]/50 px-2 py-1 text-[10px] font-semibold uppercase text-[#a31621]">Elimina</button>
+                        {puoDatiSensibili && (
+                          <button onClick={() => deleteMember(m)} className="border border-[#a31621]/50 px-2 py-1 text-[10px] font-semibold uppercase text-[#a31621]">Elimina</button>
+                        )}
                       </td>
                     </tr>
                   ))}
@@ -335,8 +355,14 @@ export default function ContabileDashboard({ user, viaRedazione, onLogout }: Pro
         ) : tab === "history" ? (
           <div className="paper-texture p-5">
             <h2 className="headline mb-4 text-base font-semibold uppercase tracking-[0.08em]">Storico riparti</h2>
+            {!puoDatiSensibili && (
+              <p className="mb-4 border-l-2 border-[#566b3f] bg-[#566b3f]/5 px-3 py-2 text-[12px] text-[#3a2f27]">
+                Accesso Operatore: puoi consultare i riparti e scaricare i CSV per i bonifici. L&apos;eliminazione di un riparto è riservata alla Redazione (o a un amministratore).
+              </p>
+            )}
             <ContabileHistory
               distributions={distributions}
+              puoEliminare={puoDatiSensibili}
               onDeleted={(id) => setDistributions((cur) => cur.filter((d) => d.id !== id))}
               onNotify={notify}
             />
@@ -344,7 +370,14 @@ export default function ContabileDashboard({ user, viaRedazione, onLogout }: Pro
         ) : (
           <div className="paper-texture max-w-[560px] p-5">
             <h2 className="headline text-base font-semibold uppercase tracking-[0.08em]">La tua password</h2>
-            <p className="mt-1 text-sm text-[#574a3f]">Cambia la password del tuo account contabile. Gli account si creano e si disattivano dalla Redazione.</p>
+            <p className="mt-1 text-sm text-[#574a3f]">
+              Cambia la password del tuo account contabile. Gli account si creano e si disattivano dalla Redazione; ogni cambio password viene annotato nel registro delle operazioni per il Consiglio.
+            </p>
+            {viaRedazione && (
+              <p className="mt-3 border-l-2 border-[#566b3f] bg-[#eef3e6] px-3 py-2 text-[13px] text-[#2b211a]">
+                Stai accedendo via Redazione: la password della Redazione si modifica solo dalle variabili d&apos;ambiente di Vercel (<code>REDAZIONE_PASSWORD</code>). Questo modulo serve ai contabili che entrano con il proprio account personale.
+              </p>
+            )}
             <form onSubmit={changePassword} className="mt-4 space-y-3">
               <label className="block">
                 <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]">Password attuale</span>

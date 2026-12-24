@@ -53,6 +53,37 @@ check("60/40: pool consumatori = 400€", split.consumerPoolCents === 40000, Str
 const soloProduttori = calculatePreview(1000, 0, "split_60_40", [base[0]]);
 check("60/40 senza consumatori rilevato", soloProduttori.hasProducer && !soloProduttori.hasConsumer);
 
+// Verifica divisione in 3 ruoli: 1 Prosumer + 2 Consumatori
+const prosumer2Cons = [
+  { memberId: "p", name: "Prosumer", role: "prosumer" as const, energyKwh: 500, customWeight: 0 },
+  { memberId: "c1", name: "Consumatore 1", role: "consumer" as const, energyKwh: 250, customWeight: 0 },
+  { memberId: "c2", name: "Consumatore 2", role: "consumer" as const, energyKwh: 250, customWeight: 0 },
+];
+const splitDefault = calculatePreview(1000, 0, "split_60_40", prosumer2Cons);
+check(
+  "60/40 default (Prosumer solo 60%): 600 / 200 / 200",
+  splitDefault.allocations[0].amount === 600 &&
+    splitDefault.allocations[1].amount === 200 &&
+    splitDefault.allocations[2].amount === 200,
+  JSON.stringify(splitDefault.allocations.map((a) => a.amount)),
+);
+const splitProsumerAlso = calculatePreview(1000, 0, "split_60_40", prosumer2Cons, {
+  prosumerAlsoConsumer: true,
+});
+check(
+  "60/40 con Prosumer anche nel 40%: ~73,33% / ~13,33% / ~13,33%",
+  Math.round(splitProsumerAlso.allocations[0].percentage * 100) === 7333 &&
+    Math.round(splitProsumerAlso.allocations.reduce((s, a) => s + a.amount, 0) * 100) === 100000,
+  JSON.stringify(splitProsumerAlso.allocations.map((a) => ({ pct: a.percentage, amt: a.amount }))),
+);
+
+const soloProsumer = calculatePreview(1000, 0, "split_60_40", [prosumer2Cons[0]]);
+check("60/40 con solo Prosumer (default): manca consumatore", soloProsumer.hasProducer && !soloProsumer.hasConsumer);
+const soloProsumerIncl = calculatePreview(1000, 0, "split_60_40", [prosumer2Cons[0]], {
+  prosumerAlsoConsumer: true,
+});
+check("60/40 con solo Prosumer (incluso nel 40%): entrambi i gruppi presenti", soloProsumerIncl.hasProducer && soloProsumerIncl.hasConsumer);
+
 const custom = calculatePreview(500, 0, "custom", [
   { memberId: "a", name: "A", role: "consumer" as const, energyKwh: 0, customWeight: 3 },
   { memberId: "b", name: "B", role: "consumer" as const, energyKwh: 0, customWeight: 1 },
@@ -126,9 +157,33 @@ async function main() {
           amount numeric(14,2) NOT NULL,
           created_at timestamptz NOT NULL DEFAULT now()
         )`,
+    sql`CREATE TABLE IF NOT EXISTS contabile_audit_log (
+          id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+          created_at timestamptz NOT NULL DEFAULT now(),
+          actor_type text NOT NULL,
+          actor_username text NOT NULL,
+          actor_name text NOT NULL,
+          actor_role text NOT NULL,
+          action text NOT NULL,
+          target_type text,
+          target_id text,
+          target_label text,
+          details text
+        )`,
   ];
   for (const s of ddl) await d.execute(s);
-  check("DDL tabelle Contabile eseguito su Postgres reale", true);
+  check("DDL tabelle Contabile (+ audit log) eseguito su Postgres reale", true);
+
+  await d.execute(sql`INSERT INTO contabile_audit_log
+    (actor_type, actor_username, actor_name, actor_role, action, target_type, target_label, details)
+    VALUES ('contabile','marco.test','Marco Test','operator','distribution_created','distribution','Riparto Q1','Netto 1000€')`);
+  const auditRows = await d.execute(sql`SELECT actor_username, action FROM contabile_audit_log`);
+  const firstAudit = auditRows.rows[0] as { actor_username: string; action: string };
+  check(
+    "audit log registra evento operatore",
+    firstAudit.actor_username === "marco.test" && firstAudit.action === "distribution_created",
+    JSON.stringify(firstAudit),
+  );
 
   await d.execute(sql`INSERT INTO contabile_members (name, pod, iban, codice_fiscale, role, shared_energy_kwh)
     VALUES ('Mario Rossi','IT001E12345678','IT60X0542811101000000123456','RSSMRA80A01H501U','prosumer',500)`);

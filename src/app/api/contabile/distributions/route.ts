@@ -8,7 +8,13 @@ import {
 } from "@/db/schema";
 import { ensureContabileTables } from "@/lib/contabile-db";
 import { bloccaSeNonContabile } from "@/lib/contabile-auth";
-import { calculatePreview, type DistributionMethod } from "@/lib/contabile";
+import { recordAuditEvent } from "@/lib/contabile-audit";
+import {
+  calculatePreview,
+  formatCurrency,
+  METHOD_LABELS,
+  type DistributionMethod,
+} from "@/lib/contabile";
 
 export const dynamic = "force-dynamic";
 
@@ -50,6 +56,7 @@ export async function POST(req: NextRequest) {
   const grossAmount = parseNumber(body.grossAmount);
   const reservePercent = parseNumber(body.reservePercent ?? 0);
   const method = body.method as DistributionMethod;
+  const prosumerAlsoConsumer = Boolean(body.prosumerAlsoConsumer);
   const paymentDate = cleanText(body.paymentDate);
   const recipientInput: Array<Record<string, unknown>> = Array.isArray(body.recipients)
     ? body.recipients
@@ -138,7 +145,9 @@ export async function POST(req: NextRequest) {
         };
       });
 
-      const preview = calculatePreview(grossAmount, reservePercent, method, recipients);
+      const preview = calculatePreview(grossAmount, reservePercent, method, recipients, {
+        prosumerAlsoConsumer,
+      });
       if ((method === "energy" || method === "custom") && preview.totalWeight <= 0) {
         throw new Error("INVALID_WEIGHTS");
       }
@@ -182,6 +191,27 @@ export async function POST(req: NextRequest) {
       );
       return distribution;
     });
+    const split6040 = method === "split_60_40" || method === "split_60_40_energy";
+    const dettagli = [
+      `Periodo: ${referencePeriod}`,
+      `Lordo: ${formatCurrency(result.grossAmount)}`,
+      Number(result.reservePercent) > 0 ? `Accantonamento: ${result.reservePercent}%` : null,
+      `Netto: ${formatCurrency(result.netAmount)}`,
+      `Criterio: ${METHOD_LABELS[method] ?? method}`,
+      split6040
+        ? prosumerAlsoConsumer
+          ? "Prosumer anche nel 40%"
+          : "Prosumer solo nel 60%"
+        : null,
+      `${result.recipientCount} beneficiari`,
+    ].filter(Boolean);
+    await recordAuditEvent({
+      action: "distribution_created",
+      targetType: "distribution",
+      targetId: result.id,
+      targetLabel: result.title,
+      details: dettagli.join(" · "),
+    });
     return NextResponse.json(result, { status: 201 });
   } catch (errore) {
     if (errore instanceof Error && errore.message === "MEMBER_NOT_FOUND") {
@@ -198,7 +228,10 @@ export async function POST(req: NextRequest) {
     }
     if (errore instanceof Error && errore.message === "INVALID_GROUPS") {
       return NextResponse.json(
-        { error: "Per il criterio 60 e 40 servono almeno un produttore e un consumatore tra i soci selezionati." },
+        {
+          error:
+            "Per il criterio 60 e 40 servono almeno un Produttore/Prosumer e almeno un Consumatore (oppure attiva la spunta per includere i Prosumer anche nel 40%).",
+        },
         { status: 400 },
       );
     }

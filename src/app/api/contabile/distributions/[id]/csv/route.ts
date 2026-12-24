@@ -4,7 +4,8 @@ import { db } from "@/db";
 import { contabileAllocations, contabileDistributions } from "@/db/schema";
 import { ensureContabileTables } from "@/lib/contabile-db";
 import { bloccaSeNonContabile } from "@/lib/contabile-auth";
-import { safeFilename } from "@/lib/contabile";
+import { recordAuditEvent } from "@/lib/contabile-audit";
+import { formatCurrency, safeFilename } from "@/lib/contabile";
 
 export const dynamic = "force-dynamic";
 
@@ -61,7 +62,14 @@ export async function GET(_req: NextRequest, ctx: Ctx) {
           .join(";"),
       ),
     ];
-    const csv = `﻿${lines.join("\r\n")}`;
+    await recordAuditEvent({
+      action: "distribution_csv_exported",
+      targetType: "distribution",
+      targetId: distribution.id,
+      targetLabel: distribution.title,
+      details: `Periodo: ${distribution.referencePeriod} · Netto: ${formatCurrency(distribution.netAmount)} · ${allocations.length} bonifici`,
+    });
+    const csv = `\uFEFF${lines.join("\r\n")}`;
     const nome = `bonifici-${safeFilename(distribution.title)}-${distribution.referencePeriod}.csv`;
     return new Response(csv, {
       headers: {

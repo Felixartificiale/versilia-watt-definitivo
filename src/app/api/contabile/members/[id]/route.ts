@@ -3,12 +3,19 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { contabileMembers } from "@/db/schema";
 import { ensureContabileTables } from "@/lib/contabile-db";
-import { bloccaSeNonContabile, getContabileAccess } from "@/lib/contabile-auth";
+import {
+  bloccaSeNonContabile,
+  bloccaSeSoloOperatore,
+  getContabileAccess,
+} from "@/lib/contabile-auth";
+import { recordAuditEvent } from "@/lib/contabile-audit";
 import {
   codiceFiscaleValido,
   ibanValido,
   normaliseCodiceFiscale,
   normaliseIban,
+  ROLE_LABELS,
+  type MemberRole,
 } from "@/lib/contabile";
 
 export const dynamic = "force-dynamic";
@@ -110,6 +117,37 @@ export async function PATCH(req: NextRequest, ctx: Ctx) {
       })
       .where(eq(contabileMembers.id, id))
       .returning();
+
+    const variazioni: string[] = [];
+    if (attuale.name !== row.name) variazioni.push(`Nome: ${attuale.name} → ${row.name}`);
+    if (attuale.role !== row.role) {
+      variazioni.push(
+        `Tipologia: ${ROLE_LABELS[attuale.role as MemberRole] ?? attuale.role} → ${ROLE_LABELS[row.role as MemberRole] ?? row.role}`,
+      );
+    }
+    if ((attuale.pod ?? null) !== (row.pod ?? null)) variazioni.push(`POD: ${attuale.pod ?? "—"} → ${row.pod ?? "—"}`);
+    if ((attuale.email ?? null) !== (row.email ?? null)) variazioni.push("Email aggiornata");
+    if ((attuale.iban ?? null) !== (row.iban ?? null)) {
+      variazioni.push(row.iban ? "IBAN aggiornato" : "IBAN rimosso");
+    }
+    if ((attuale.codiceFiscale ?? null) !== (row.codiceFiscale ?? null)) {
+      variazioni.push(row.codiceFiscale ? "Codice fiscale aggiornato" : "Codice fiscale rimosso");
+    }
+    if (Number(attuale.sharedEnergyKwh) !== Number(row.sharedEnergyKwh)) {
+      variazioni.push(`kWh: ${attuale.sharedEnergyKwh} → ${row.sharedEnergyKwh}`);
+    }
+    if (attuale.active !== row.active) {
+      variazioni.push(row.active ? "Riattivato" : "Disattivato");
+    }
+    if ((attuale.notes ?? null) !== (row.notes ?? null)) variazioni.push("Note aggiornate");
+
+    await recordAuditEvent({
+      action: "member_updated",
+      targetType: "member",
+      targetId: row.id,
+      targetLabel: row.name,
+      details: variazioni.length > 0 ? variazioni.join(" · ") : "Salvataggio senza variazioni",
+    });
     return NextResponse.json(row);
   } catch (errore) {
     console.error("Modifica socio contabile non riuscita", errore);
@@ -121,7 +159,9 @@ export async function PATCH(req: NextRequest, ctx: Ctx) {
 }
 
 export async function DELETE(_req: NextRequest, ctx: Ctx) {
-  const blocco = await bloccaSeNonContabile();
+  const blocco = await bloccaSeSoloOperatore(
+    "Solo la Redazione o un amministratore del Contabile può eliminare un socio dall'archivio.",
+  );
   if (blocco) return blocco;
   const { id } = await ctx.params;
   try {
@@ -131,6 +171,13 @@ export async function DELETE(_req: NextRequest, ctx: Ctx) {
       .where(eq(contabileMembers.id, id))
       .returning();
     if (!row) return NextResponse.json({ error: "Socio non trovato." }, { status: 404 });
+    await recordAuditEvent({
+      action: "member_deleted",
+      targetType: "member",
+      targetId: row.id,
+      targetLabel: row.name,
+      details: `Tipologia: ${ROLE_LABELS[row.role as MemberRole] ?? row.role}${row.pod ? ` · POD: ${row.pod}` : ""}`,
+    });
     return NextResponse.json({ ok: true });
   } catch (errore) {
     console.error("Eliminazione socio contabile non riuscita", errore);
