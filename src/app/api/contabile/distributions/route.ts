@@ -1,0 +1,211 @@
+import { NextRequest, NextResponse } from "next/server";
+import { desc, inArray } from "drizzle-orm";
+import { db } from "@/db";
+import {
+  contabileAllocations,
+  contabileDistributions,
+  contabileMembers,
+} from "@/db/schema";
+import { ensureContabileTables } from "@/lib/contabile-db";
+import { bloccaSeNonContabile } from "@/lib/contabile-auth";
+import { calculatePreview, type DistributionMethod } from "@/lib/contabile";
+
+export const dynamic = "force-dynamic";
+
+function cleanText(value: unknown) {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function parseNumber(value: unknown) {
+  if (typeof value === "number") return Number.isFinite(value) ? value : NaN;
+  if (typeof value !== "string") return NaN;
+  return Number(value.trim().replace(",", "."));
+}
+
+export async function GET() {
+  const blocco = await bloccaSeNonContabile();
+  if (blocco) return blocco;
+  try {
+    await ensureContabileTables();
+    const rows = await db
+      .select()
+      .from(contabileDistributions)
+      .orderBy(desc(contabileDistributions.createdAt));
+    return NextResponse.json(rows);
+  } catch (errore) {
+    console.error("Lettura riparti non riuscita", errore);
+    return NextResponse.json(
+      { error: "Il database non ha risposto: riprova." },
+      { status: 500 },
+    );
+  }
+}
+
+export async function POST(req: NextRequest) {
+  const blocco = await bloccaSeNonContabile();
+  if (blocco) return blocco;
+  const body = await req.json().catch(() => ({}));
+  const title = cleanText(body.title);
+  const referencePeriod = cleanText(body.referencePeriod);
+  const grossAmount = parseNumber(body.grossAmount);
+  const reservePercent = parseNumber(body.reservePercent ?? 0);
+  const method = body.method as DistributionMethod;
+  const paymentDate = cleanText(body.paymentDate);
+  const recipientInput: Array<Record<string, unknown>> = Array.isArray(body.recipients)
+    ? body.recipients
+    : [];
+
+  if (title.length < 2 || referencePeriod.length < 2) {
+    return NextResponse.json(
+      { error: "Inserisci titolo e periodo di competenza." },
+      { status: 400 },
+    );
+  }
+  if (!Number.isFinite(grossAmount) || grossAmount <= 0) {
+    return NextResponse.json(
+      { error: "Inserisci un importo GSE maggiore di zero." },
+      { status: 400 },
+    );
+  }
+  if (!Number.isFinite(reservePercent) || reservePercent < 0 || reservePercent > 100) {
+    return NextResponse.json(
+      { error: "L'accantonamento deve essere compreso tra 0 e 100%." },
+      { status: 400 },
+    );
+  }
+  if (!["equal", "energy", "custom", "split_60_40", "split_60_40_energy"].includes(method)) {
+    return NextResponse.json({ error: "Seleziona un criterio di riparto valido." }, { status: 400 });
+  }
+  if (paymentDate && !/^\d{4}-\d{2}-\d{2}$/.test(paymentDate)) {
+    return NextResponse.json({ error: "La data di erogazione non è valida." }, { status: 400 });
+  }
+  if (recipientInput.length === 0) {
+    return NextResponse.json(
+      { error: "Seleziona almeno un socio beneficiario." },
+      { status: 400 },
+    );
+  }
+
+  const normalizedRecipients = recipientInput.map(
+    (recipient: Record<string, unknown>) => ({
+      memberId: cleanText(recipient.memberId),
+      energyKwh: parseNumber(recipient.energyKwh ?? 0),
+      customWeight: parseNumber(recipient.customWeight ?? 0),
+    }),
+  );
+  if (
+    normalizedRecipients.some(
+      (r) =>
+        !r.memberId ||
+        !Number.isFinite(r.energyKwh) ||
+        r.energyKwh < 0 ||
+        !Number.isFinite(r.customWeight) ||
+        r.customWeight < 0,
+    )
+  ) {
+    return NextResponse.json({ error: "Controlla i dati dei soci beneficiari." }, { status: 400 });
+  }
+  const memberIds = normalizedRecipients.map((r) => r.memberId);
+  if (new Set(memberIds).size !== memberIds.length) {
+    return NextResponse.json(
+      { error: "Un socio è stato selezionato più di una volta." },
+      { status: 400 },
+    );
+  }
+
+  try {
+    await ensureContabileTables();
+    const result = await db.transaction(async (tx) => {
+      const memberRows = await tx
+        .select()
+        .from(contabileMembers)
+        .where(inArray(contabileMembers.id, memberIds));
+      if (memberRows.length !== memberIds.length) {
+        throw new Error("MEMBER_NOT_FOUND");
+      }
+      const memberMap = new Map(memberRows.map((m) => [m.id, m]));
+      const recipients = normalizedRecipients.map((r) => {
+        const member = memberMap.get(r.memberId);
+        if (!member) throw new Error("MEMBER_NOT_FOUND");
+        return {
+          ...r,
+          name: member.name,
+          role: member.role as "consumer" | "producer" | "prosumer",
+          email: member.email,
+          pod: member.pod,
+          iban: member.iban,
+          codiceFiscale: member.codiceFiscale,
+        };
+      });
+
+      const preview = calculatePreview(grossAmount, reservePercent, method, recipients);
+      if ((method === "energy" || method === "custom") && preview.totalWeight <= 0) {
+        throw new Error("INVALID_WEIGHTS");
+      }
+      if (
+        (method === "split_60_40" || method === "split_60_40_energy") &&
+        (!preview.hasProducer || !preview.hasConsumer)
+      ) {
+        throw new Error("INVALID_GROUPS");
+      }
+
+      const [distribution] = await tx
+        .insert(contabileDistributions)
+        .values({
+          title,
+          referencePeriod,
+          paymentDate: paymentDate || null,
+          grossAmount: (preview.grossCents / 100).toFixed(2),
+          reservePercent: reservePercent.toFixed(2),
+          reserveAmount: (preview.reserveCents / 100).toFixed(2),
+          netAmount: (preview.netCents / 100).toFixed(2),
+          method,
+          recipientCount: recipients.length,
+          notes: cleanText(body.notes) || null,
+        })
+        .returning();
+
+      await tx.insert(contabileAllocations).values(
+        preview.allocations.map((allocation) => ({
+          distributionId: distribution.id,
+          memberId: allocation.memberId,
+          memberName: allocation.name,
+          memberEmail: allocation.email,
+          memberPod: allocation.pod,
+          memberIban: allocation.iban ?? null,
+          memberCodiceFiscale: allocation.codiceFiscale ?? null,
+          energyKwh: allocation.energyKwh.toFixed(3),
+          weight: allocation.weight.toFixed(6),
+          percentage: allocation.percentage.toFixed(6),
+          amount: allocation.amount.toFixed(2),
+        })),
+      );
+      return distribution;
+    });
+    return NextResponse.json(result, { status: 201 });
+  } catch (errore) {
+    if (errore instanceof Error && errore.message === "MEMBER_NOT_FOUND") {
+      return NextResponse.json(
+        { error: "Uno dei soci selezionati non esiste più. Ricarica la pagina." },
+        { status: 400 },
+      );
+    }
+    if (errore instanceof Error && errore.message === "INVALID_WEIGHTS") {
+      return NextResponse.json(
+        { error: "Inserisci almeno un valore maggiore di zero per il criterio scelto." },
+        { status: 400 },
+      );
+    }
+    if (errore instanceof Error && errore.message === "INVALID_GROUPS") {
+      return NextResponse.json(
+        { error: "Per il criterio 60 e 40 servono almeno un produttore e un consumatore tra i soci selezionati." },
+        { status: 400 },
+      );
+    }
+    console.error("Salvataggio riparto non riuscito", errore);
+    return NextResponse.json(
+      { error: "Il database non ha risposto: riprova." },
+      { status: 500 },
+    );
+  }
+}

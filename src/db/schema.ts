@@ -5,6 +5,10 @@ import {
   integer,
   boolean,
   timestamp,
+  uuid,
+  numeric,
+  date,
+  index,
 } from "drizzle-orm/pg-core";
 
 export const articles = pgTable("articles", {
@@ -69,6 +73,102 @@ export const contatori = pgTable("contatori", {
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 });
 
+// ---------------------------------------------------------------------------
+// CONTABILE — riparti GSE, archivio soci con dati sensibili, accessi contabili.
+// Tabelle separate da quelle pubbliche: IBAN e codice fiscale NON compaiono
+// mai nelle esportazioni pubbliche del sito. Vedi CONTABILE.md.
+// ---------------------------------------------------------------------------
+
+// Account che possono entrare in /contabile (i "contabili").
+// Gestiti dalla Redazione (cassaforte): vedi ContabileUsersPanel.
+export const contabileUsers = pgTable("contabile_users", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  username: text("username").notNull().unique(),
+  displayName: text("display_name").notNull(),
+  passwordHash: text("password_hash").notNull(),
+  role: text("role").notNull().default("operator"), // admin | operator
+  active: boolean("active").notNull().default(true),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+// Archivio soci del Contabile: nome, POD, IBAN e codice fiscale servono
+// per i bonifici dei riparti GSE. Modificabile in Redazione; in Contabile
+// IBAN/CF sono consultabili e modificabili solo da admin/Redazione.
+export const contabileMembers = pgTable(
+  "contabile_members",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    name: text("name").notNull(),
+    email: text("email"),
+    pod: text("pod"),
+    iban: text("iban"),
+    codiceFiscale: text("codice_fiscale"),
+    role: text("role").notNull().default("consumer"), // consumer | producer | prosumer
+    sharedEnergyKwh: numeric("shared_energy_kwh", { precision: 14, scale: 3 })
+      .notNull()
+      .default("0"),
+    active: boolean("active").notNull().default(true),
+    notes: text("notes"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index("contabile_members_name_idx").on(table.name)],
+);
+
+// Riparti: un importo GSE ripartito tra i soci con un criterio.
+export const contabileDistributions = pgTable(
+  "contabile_distributions",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    title: text("title").notNull(),
+    referencePeriod: text("reference_period").notNull(),
+    paymentDate: date("payment_date"),
+    grossAmount: numeric("gross_amount", { precision: 14, scale: 2 }).notNull(),
+    reservePercent: numeric("reserve_percent", { precision: 5, scale: 2 })
+      .notNull()
+      .default("0"),
+    reserveAmount: numeric("reserve_amount", { precision: 14, scale: 2 })
+      .notNull()
+      .default("0"),
+    netAmount: numeric("net_amount", { precision: 14, scale: 2 }).notNull(),
+    method: text("method").notNull(), // equal | energy | custom | split_60_40 | split_60_40_energy
+    recipientCount: integer("recipient_count").notNull().default(0),
+    notes: text("notes"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index("contabile_distributions_created_idx").on(table.createdAt)],
+);
+
+// Quote di ogni riparto: fotografia di nome/IBAN/CF al momento del riparto,
+// così lo storico resta valido anche se il socio cambia dati in seguito.
+export const contabileAllocations = pgTable(
+  "contabile_allocations",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    distributionId: uuid("distribution_id")
+      .notNull()
+      .references(() => contabileDistributions.id, { onDelete: "cascade" }),
+    memberId: uuid("member_id").references(() => contabileMembers.id, {
+      onDelete: "set null",
+    }),
+    memberName: text("member_name").notNull(),
+    memberEmail: text("member_email"),
+    memberPod: text("member_pod"),
+    memberIban: text("member_iban"),
+    memberCodiceFiscale: text("member_codice_fiscale"),
+    energyKwh: numeric("energy_kwh", { precision: 14, scale: 3 }).notNull().default("0"),
+    weight: numeric("weight", { precision: 18, scale: 6 }).notNull(),
+    percentage: numeric("percentage", { precision: 12, scale: 6 }).notNull(),
+    amount: numeric("amount", { precision: 14, scale: 2 }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("contabile_allocations_dist_idx").on(table.distributionId),
+    index("contabile_allocations_member_idx").on(table.memberId),
+  ],
+);
+
 export type Member = typeof members.$inferSelect;
 export type Pagina = typeof pages.$inferSelect;
 export type NuovaPagina = typeof pages.$inferInsert;
@@ -77,3 +177,13 @@ export type Article = typeof articles.$inferSelect;
 export type NewArticle = typeof articles.$inferInsert;
 export type Comment = typeof comments.$inferSelect;
 export type NewComment = typeof comments.$inferInsert;
+
+export type ContabileUser = typeof contabileUsers.$inferSelect;
+export type NewContabileUser = typeof contabileUsers.$inferInsert;
+export type SafeContabileUser = Omit<ContabileUser, "passwordHash">;
+export type ContabileMember = typeof contabileMembers.$inferSelect;
+export type NewContabileMember = typeof contabileMembers.$inferInsert;
+export type ContabileDistribution = typeof contabileDistributions.$inferSelect;
+export type NewContabileDistribution = typeof contabileDistributions.$inferInsert;
+export type ContabileAllocation = typeof contabileAllocations.$inferSelect;
+export type NewContabileAllocation = typeof contabileAllocations.$inferInsert;
