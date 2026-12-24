@@ -10,7 +10,11 @@ import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { contabileUsers, type ContabileUser } from "@/db/schema";
-import { redazioneAutenticata } from "@/lib/redazione";
+import {
+  passwordPredefinitaInUso,
+  puoVedereDatiRiservati,
+  redazioneAutenticata,
+} from "@/lib/redazione";
 
 // Contabile: accessi separati dalla Redazione e dai soci del sito.
 // - La Redazione (capo redattore) è la cassaforte: crea e gestisce gli
@@ -144,6 +148,10 @@ export async function getCurrentContabileUser(): Promise<SessionContabileUser | 
  * Accesso al Contabile: vale la sessione di un contabile OPPURE quella
  * della Redazione (il capo redattore entra senza un secondo login).
  * Restituisce l'utente contabile, oppure "redazione", oppure null.
+ *
+ * La via della Redazione pretende che la password non sia quella predefinita:
+ * versilia2026 è scritta nel repository pubblico, quindi finché fosse in uso
+ * chiunque potrebbe leggere l'archivio soci con IBAN e codici fiscali.
  */
 export async function getContabileAccess(): Promise<
   | { tipo: "contabile"; user: SessionContabileUser }
@@ -152,21 +160,36 @@ export async function getContabileAccess(): Promise<
 > {
   const user = await getCurrentContabileUser();
   if (user) return { tipo: "contabile", user };
-  if (await redazioneAutenticata()) return { tipo: "redazione" };
+  if (await puoVedereDatiRiservati()) return { tipo: "redazione" };
   return null;
 }
 
+const MESSAGGIO_PASSWORD_PREDEFINITA =
+  "La Redazione sta ancora usando la password predefinita, che è scritta nel codice pubblico del sito. " +
+  "Per proteggere IBAN e codici fiscali il Contabile resta chiuso: imposta la variabile REDAZIONE_PASSWORD su Vercel e riprova.";
+
 export async function bloccaSeNonContabile(): Promise<NextResponse | null> {
   if (await getContabileAccess()) return null;
+  // Distingue il caso "dentro la Redazione ma con password pubblica" dal semplice
+  // "non sei entrato": così chi legge sa esattamente cosa sistemare.
+  if ((await redazioneAutenticata()) && passwordPredefinitaInUso()) {
+    return NextResponse.json({ error: MESSAGGIO_PASSWORD_PREDEFINITA }, { status: 403 });
+  }
   return NextResponse.json(
     { error: "Accesso riservato: entra in Contabile con il tuo account, oppure in Redazione." },
     { status: 401 },
   );
 }
 
-/** Solo la Redazione (cassaforte) può gestire gli account dei contabili. */
+/**
+ * Solo la Redazione (cassaforte) può gestire gli account dei contabili e
+ * l'archivio soci. Serve anche una password vera, non quella predefinita.
+ */
 export async function bloccaSeNonRedazione(): Promise<NextResponse | null> {
-  if (await redazioneAutenticata()) return null;
+  if ((await redazioneAutenticata()) && passwordPredefinitaInUso()) {
+    return NextResponse.json({ error: MESSAGGIO_PASSWORD_PREDEFINITA }, { status: 403 });
+  }
+  if (await puoVedereDatiRiservati()) return null;
   return NextResponse.json(
     { error: "Questa operazione è riservata alla Redazione (cassaforte del Contabile)." },
     { status: 403 },
