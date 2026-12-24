@@ -6,6 +6,8 @@ import { AUTHORS, CATEGORIES, PAGES } from "@/lib/types";
 import { CAMPI_CONTATORI, LUNGHEZZA_MASSIMA, type Contatori } from "@/lib/contatori";
 import { salvaContatori, useContatori } from "@/lib/useContatori";
 import EditorPagine from "./EditorPagine";
+import ContabileUsersPanel from "./ContabileUsersPanel";
+import ContabileSociPanel from "./ContabileSociPanel";
 
 interface Props {
   articles: Article[];
@@ -47,7 +49,7 @@ export default function AdminPanel({
   onChanged,
   initialEditId,
 }: Props) {
-  const [sezione, setSezione] = useState<"giornale" | "sito">("giornale");
+  const [sezione, setSezione] = useState<"giornale" | "sito" | "contabile">("giornale");
   const [paginaAttiva, setPaginaAttiva] = useState<number | "archivio" | "tutte">("tutte");
   const [form, setForm] = useState<FormState | null>(null);
   const [saving, setSaving] = useState(false);
@@ -220,6 +222,19 @@ export default function AdminPanel({
               Pagine del sito
             </button>
             <button
+              onClick={() => {
+                setSezione("contabile");
+                setForm(null);
+              }}
+              className={`border px-3 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors ${
+                sezione === "contabile"
+                  ? "border-[#2b211a] bg-[#2b211a] text-[#faf5e8]"
+                  : "border-[#2b211a]/40 text-[#2b211a] hover:border-[#2b211a]"
+              }`}
+            >
+              Contabile
+            </button>
+            <button
               onClick={onClose}
               className="border border-[#2b211a]/50 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase hover:bg-[#2b211a] hover:text-[#faf5e8]"
             >
@@ -230,7 +245,14 @@ export default function AdminPanel({
 
         {/* Body */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-5">
-          {sezione === "sito" ? (
+          {sezione === "contabile" ? (
+            <div className="mx-auto max-w-[1280px] space-y-8">
+              <ContabileUsersPanel />
+              <div className="border-t border-[#2b211a]/25 pt-6">
+                <ContabileSociPanel />
+              </div>
+            </div>
+          ) : sezione === "sito" ? (
             <EditorPagine />
           ) : form ? (
             /* Editor stile OpenOffice */
