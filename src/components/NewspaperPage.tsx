@@ -65,7 +65,7 @@ function CorpoLungo({ testo, onOpenArticle }: { testo: string; onOpenArticle: ()
           return (
             <p
               key={i}
-              className="mb-[0.5cqw] break-inside-avoid border-l-2 border-[#566b3f] pl-[0.5cqw] [font-size:1.42cqw] leading-[1.33] text-justify"
+              className="mb-[0.5cqw] break-inside-avoid border-l-2 border-[#4a5f34] pl-[0.5cqw] [font-size:15px] leading-[1.33] text-left"
             >
               <strong className="font-semibold">{etichetta}</strong>
               {resto.length > 0 ? `:${resto.join(":")}` : ""}
@@ -77,7 +77,7 @@ function CorpoLungo({ testo, onOpenArticle }: { testo: string; onOpenArticle: ()
           return (
             <p
               key={i}
-              className="headline mt-[0.6cqw] mb-[0.3cqw] break-after-avoid [font-size:2cqw] leading-tight font-semibold"
+              className="headline mt-[0.6cqw] mb-[0.3cqw] break-after-avoid [font-size:17px] leading-tight font-semibold"
             >
               {corpo}
             </p>
@@ -88,7 +88,7 @@ function CorpoLungo({ testo, onOpenArticle }: { testo: string; onOpenArticle: ()
           return (
             <p
               key={i}
-              className="headline mb-[0.3cqw] break-inside-avoid border-y border-[#2b211a] py-[0.3cqw] [font-size:1.75cqw] leading-tight font-semibold"
+              className="headline mb-[0.3cqw] break-inside-avoid border-y border-[#241c16] py-[0.3cqw] [font-size:15px] leading-tight font-semibold"
             >
               {corpo}
             </p>
@@ -96,7 +96,7 @@ function CorpoLungo({ testo, onOpenArticle }: { testo: string; onOpenArticle: ()
         }
 
         return (
-          <p key={i} className="mb-[0.45cqw] [font-size:1.42cqw] leading-[1.33] text-justify">
+          <p key={i} className="mb-[0.45cqw] [font-size:15px] leading-[1.33] text-left">
             {corpo}
           </p>
         );
@@ -104,7 +104,7 @@ function CorpoLungo({ testo, onOpenArticle }: { testo: string; onOpenArticle: ()
       <p className="mt-[0.3cqw]">
         <button
           onClick={onOpenArticle}
-          className="eyebrow [font-size:1.1cqw] underline underline-offset-2 hover:opacity-60"
+          className="eyebrow [font-size:12px] underline underline-offset-2 hover:opacity-60"
         >
           Leggi l&apos;articolo completo
         </button>
@@ -132,7 +132,7 @@ const TABELLE: Record<string, { titolo: string; righe: [string, string, string][
 
 function Byline({ a }: { a: Article }) {
   return (
-    <p className="eyebrow [font-size:1.15cqw] text-[#574a3f]">
+    <p className="eyebrow [font-size:12px] text-[#44392f]">
       di {a.author} · {readingTime(a.content)}′
     </p>
   );
@@ -149,18 +149,18 @@ function SectionHead({
 }) {
   return (
     <div>
-      <div className="eyebrow flex items-baseline justify-between [font-size:1.25cqw] text-[#574a3f]">
+      <div className="eyebrow flex items-baseline justify-between [font-size:12.5px] text-[#44392f]">
         <span>Versilia Watt</span>
         <span>{dateStr}</span>
       </div>
       <div className="rule-double mt-[0.6cqw]" />
       <div className="mt-[0.9cqw] text-center">
-        <h2 className="headline [font-size:4.4cqw] leading-none font-semibold tracking-[0.02em] uppercase">
+        <h2 className="headline [font-size:26px] leading-none font-semibold tracking-[0.02em] uppercase">
           {name}
         </h2>
       </div>
       <div className="rule-double mt-[0.8cqw]" />
-      <div className="eyebrow flex items-baseline justify-between [font-size:1.15cqw] text-[#574a3f]">
+      <div className="eyebrow flex items-baseline justify-between [font-size:12px] text-[#44392f]">
         <span>Il gazzettino della transizione energetica</span>
         <span>Pag. {n}</span>
       </div>
@@ -172,7 +172,7 @@ function PageFoot({ n, name }: { n: number; name: string }) {
   return (
     <>
       <div className="mt-auto pt-[0.8cqw]">
-        <div className="eyebrow flex items-baseline justify-between [font-size:1.1cqw] text-[#574a3f]">
+        <div className="eyebrow flex items-baseline justify-between [font-size:12px] text-[#44392f]">
           <span>
             Pag. {n} — {name}
           </span>
@@ -206,11 +206,11 @@ export default function NewspaperPage({
   /* ---------------- Sommario ---------------- */
   if (pageNumber === 0) {
     return (
-      <div className="np-page paper-texture flex h-full flex-col px-[5%] py-[4%]">
+      <div className="np-page paper-texture flex min-h-full flex-col px-[5%] py-[4%]">
         <div className="rule-double" />
         <div className="mt-[2.5cqw] text-center">
-          <h2 className="masthead [font-size:7cqw]">Sommario</h2>
-          <p className="headline mt-[0.6cqw] [font-size:2.2cqw] italic text-[#574a3f]">
+          <h2 className="masthead [font-size:32px]">Sommario</h2>
+          <p className="headline mt-[0.6cqw] [font-size:18px] italic text-[#44392f]">
             Il gazzettino della transizione energetica del Comune di Camaiore
           </p>
         </div>
@@ -224,13 +224,13 @@ export default function NewspaperPage({
                 onClick={() => onJumpToPage(p.n)}
                 className="dotted-leader group py-[0.85cqw] text-left"
               >
-                <span className="headline [font-size:2.1cqw] font-semibold text-[#2b211a]">
+                <span className="headline [font-size:17px] font-semibold text-[#241c16]">
                   {p.n}
                 </span>
-                <span className="headline [font-size:2.1cqw] group-hover:underline">
+                <span className="headline [font-size:17px] group-hover:underline">
                   {p.name}
                 </span>
-                <span className="eyebrow whitespace-nowrap [font-size:1.1cqw] text-[#574a3f]">
+                <span className="eyebrow whitespace-nowrap [font-size:12px] text-[#44392f]">
                   {count > 0 ? `${count} articoli` : "—"}
                 </span>
               </button>
@@ -239,7 +239,7 @@ export default function NewspaperPage({
         </div>
         <div className="mt-[1.5cqw]">
           <div className="rule-thin" />
-          <p className="eyebrow mt-[1cqw] text-center [font-size:1.2cqw] text-[#574a3f]">
+          <p className="eyebrow mt-[1cqw] text-center [font-size:12.5px] text-[#44392f]">
             Produci · Condividi · Risparmia — sfoglia con le frecce o toccando i
             bordi delle pagine
           </p>
@@ -252,12 +252,12 @@ export default function NewspaperPage({
   /* ---------------- Quarta di copertina ---------------- */
   if (pageNumber === QUARTA_PAGE) {
     return (
-      <div className="np-page paper-texture-dark flex h-full flex-col px-[6%] py-[4%] text-center">
+      <div className="np-page paper-texture-dark flex min-h-full flex-col px-[6%] py-[4%] text-center">
         <div className="rule-double" />
-        <p className="eyebrow mt-[2.5cqw] [font-size:1.4cqw] text-[#574a3f]">
+        <p className="eyebrow mt-[2.5cqw] [font-size:13px] text-[#44392f]">
           Versilia Watt · Edizione n. {editionNumber} · {dateStr}
         </p>
-        <h2 className="masthead mt-[1.5cqw] [font-size:8cqw]">Entra con noi</h2>
+        <h2 className="masthead mt-[1.5cqw] [font-size:34px]">Entra con noi</h2>
         <div className="rule-double mt-[2cqw]" />
         <div className="flex flex-1 flex-col items-center justify-center gap-[4cqw] py-[3cqw]">
           <img
@@ -265,17 +265,17 @@ export default function NewspaperPage({
             alt="Logo CER Camaiore, Comunità Energetica Rinnovabile"
             className="w-[30%]"
           />
-          <p className="headline max-w-[80%] [font-size:3.6cqw] leading-snug font-semibold italic">
+          <p className="headline max-w-[80%] [font-size:23px] leading-snug font-semibold italic">
             Hai un impianto e produci più di quanto consumi? O vuoi usare
             energia pulita del territorio? C&apos;è posto anche per te.
           </p>
           <a
             href="mailto:cercamaiore@gmail.com"
-            className="headline border-y border-[#2b211a] px-[3%] py-[1.2cqw] [font-size:3.2cqw] font-semibold hover:opacity-60"
+            className="headline border-y border-[#241c16] px-[3%] py-[1.2cqw] [font-size:22px] font-semibold hover:opacity-60"
           >
             cercamaiore@gmail.com
           </a>
-          <div className="grid w-[86%] grid-cols-2 divide-x divide-[#2b211a]/50 [font-size:2cqw] leading-relaxed">
+          <div className="grid w-[86%] grid-cols-2 divide-x divide-[#241c16]/50 [font-size:17px] leading-relaxed">
             <p>
               <strong className="headline block uppercase">Sportello energia</strong>
               Municipio di Camaiore
@@ -290,7 +290,7 @@ export default function NewspaperPage({
             </p>
           </div>
         </div>
-        <p className="eyebrow [font-size:1.2cqw] text-[#574a3f]">
+        <p className="eyebrow [font-size:12.5px] text-[#44392f]">
           Comunità Energetica Rinnovabile Camaiore
         </p>
         <div className="rule-double mt-[2cqw]" />
@@ -308,16 +308,16 @@ export default function NewspaperPage({
     const restParas = (featured?.content ?? "").split(/\n\s*\n/).slice(4, 6);
 
     return (
-      <div className="np-page paper-texture flex h-full flex-col overflow-hidden px-[4.5%] py-[3%]">
+      <div className="np-page paper-texture flex min-h-full flex-col px-[4.5%] py-[3%]">
         {/* Double rule top */}
         <div className="rule-double" />
 
         {/* Masthead */}
-        <h1 className="masthead mt-[2.2cqw] text-center [font-size:9.8cqw] text-[#2b211a]">
+        <h1 className="masthead mt-[2.2cqw] text-center [font-size:34px] text-[#241c16]">
           Versilia Watt
         </h1>
 
-        <p className="mt-[1.6cqw] text-center [font-size:2.35cqw] leading-tight">
+        <p className="mt-[1.6cqw] text-center [font-size:16px] leading-tight">
           Il gazzettino della transizione energetica del Comune di Camaiore
         </p>
 
@@ -328,9 +328,9 @@ export default function NewspaperPage({
           {["Produci", "Condividi", "Risparmia"].map((t, i) => (
             <span key={t} className="flex items-center gap-[0.9cqw]">
               {i > 0 && (
-                <span className="[font-size:1.6cqw] leading-none">●</span>
+                <span className="[font-size:13px] leading-none">●</span>
               )}
-              <span className="eyebrow [font-size:1.75cqw] tracking-[0.3em] text-[#2b211a]">
+              <span className="eyebrow [font-size:15px] tracking-[0.12em] text-[#241c16]">
                 {t}
               </span>
             </span>
@@ -339,7 +339,7 @@ export default function NewspaperPage({
         <div className="rule-thin mt-[1.1cqw]" />
 
         {/* Big title */}
-        <h2 className="headline mt-[1.4cqw] text-center [font-size:9.4cqw] leading-[0.92] font-semibold tracking-[-0.01em] uppercase">
+        <h2 className="headline mt-[1.4cqw] text-center [font-size:32px] leading-[0.92] font-semibold tracking-[-0.01em] uppercase">
           CER Camaiore
         </h2>
 
@@ -348,13 +348,13 @@ export default function NewspaperPage({
         {/* Collegamenti alle pagine del sito */}
         <nav
           aria-label="Collegamenti"
-          className="mt-[0.7cqw] flex flex-wrap items-center justify-center gap-x-[1.35cqw] gap-y-[0.35cqw] border-b border-[#2b211a]/60 pb-[0.45cqw]"
+          className="mt-[0.7cqw] flex flex-wrap items-center justify-center gap-x-[1.35cqw] gap-y-[0.35cqw] border-b border-[#241c16]/60 pb-[0.45cqw]"
         >
           {SITE_LINKS.map((l) => (
             <Link
               key={l.slug}
               href={`/${l.slug}`}
-              className="eyebrow [font-size:1.02cqw] tracking-[0.2em] text-[#2b211a] underline-offset-4 hover:underline"
+              className="eyebrow [font-size:12px] tracking-[0.07em] text-[#241c16] underline-offset-4 hover:underline"
             >
               {l.label}
             </Link>
@@ -362,7 +362,7 @@ export default function NewspaperPage({
         </nav>
 
         {/* Three columns */}
-        <div className="cover-grid mt-[1.4cqw] min-h-0 flex-1 overflow-hidden">
+        <div className="cover-grid mt-[1.4cqw] flex-1">
           {/* Left: logo + intro + CTA */}
           <div className="flex flex-col">
             {/* Logo CER Camaiore: apre l'atto costitutivo in stile gazzettino */}
@@ -377,10 +377,10 @@ export default function NewspaperPage({
                 className="w-full"
               />
             </Link>
-            <p className="eyebrow mb-[0.5cqw] text-center [font-size:1.05cqw] text-[#566b3f]">
+            <p className="eyebrow mb-[0.5cqw] text-center [font-size:12px] text-[#4a5f34]">
               A cura della Comunità Ecologica di Camaiore
             </p>
-            <div className="space-y-[0.7cqw] [font-size:1.95cqw] leading-[1.32]">
+            <div className="space-y-[0.7cqw] [font-size:15px] leading-[1.32]">
               {introParas.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
@@ -394,28 +394,28 @@ export default function NewspaperPage({
                   key={q}
                   data-articolo={featured?.id}
                   onClick={() => (featured ? onOpenArticle(featured) : null)}
-                  className="headline block w-full [font-size:2.1cqw] leading-snug tracking-[0.02em] uppercase underline decoration-1 underline-offset-[0.25em] transition-opacity hover:opacity-60"
+                  className="headline block w-full [font-size:17px] leading-snug tracking-[0.02em] uppercase underline decoration-1 underline-offset-[0.25em] transition-opacity hover:opacity-60"
                 >
                   {q}
                 </button>
               ))}
               <button
                 onClick={() => onJumpToPage(QUARTA_PAGE)}
-                className="headline block w-full [font-size:2.1cqw] tracking-[0.06em] uppercase underline decoration-1 underline-offset-[0.25em] transition-opacity hover:opacity-60"
+                className="headline block w-full [font-size:17px] tracking-[0.06em] uppercase underline decoration-1 underline-offset-[0.25em] transition-opacity hover:opacity-60"
               >
                 Entra con noi
               </button>
             </div>
           </div>
 
-          {/* Center: boxed heading + uppercase text */}
+          {/* Center: boxed heading + testo di apertura */}
           <div className="flex flex-col">
-            <div className="border border-[#2b211a] px-[0.9cqw] py-[0.7cqw] text-center">
-              <p className="headline [font-size:1.85cqw] leading-tight font-semibold tracking-[0.02em] uppercase italic">
+            <div className="border border-[#241c16] px-[0.9cqw] py-[0.7cqw] text-center">
+              <p className="headline [font-size:16px] leading-tight font-semibold tracking-[0.02em] uppercase italic">
                 Perché entrare a far parte della nostra associazione
               </p>
             </div>
-            <div className="mt-[0.9cqw] space-y-[0.55cqw] text-justify [font-size:1.4cqw] leading-[1.35] uppercase">
+            <div className="mt-3 space-y-3 text-left [font-size:15px] leading-[1.48]">
               {[
                 "Negli ultimi anni si sente parlare sempre più spesso di transizione ecologica e di risparmio in bolletta, ma c'è uno strumento concreto che permette a cittadini, imprese ed enti locali di diventare protagonisti attivi del cambiamento.",
                 "Non serve stravolgere le proprie abitudini né cambiare fornitore di energia elettrica: si continua a pagare la propria bolletta come sempre, ma si entra in un circuito virtuoso che premia l'energia condivisa a livello locale.",
@@ -426,7 +426,7 @@ export default function NewspaperPage({
             </div>
             <button
               onClick={() => onJumpToPage(2)}
-              className="eyebrow mt-[0.9cqw] self-start [font-size:1.15cqw] underline underline-offset-2 hover:opacity-60"
+              className="eyebrow mt-[0.9cqw] self-start [font-size:12px] underline underline-offset-2 hover:opacity-60"
             >
               Leggi la pagina 2
             </button>
@@ -435,7 +435,7 @@ export default function NewspaperPage({
           {/* Right: iscrizione + illustrazione + bollettino */}
           <div className="flex flex-col">
             {memberName ? (
-              <p className="eyebrow mb-[0.6cqw] text-center [font-size:1.05cqw] text-[#574a3f]">
+              <p className="eyebrow mb-[0.6cqw] text-center [font-size:12px] text-[#44392f]">
                 Ciao, {memberName} · sei dei nostri
               </p>
             ) : null}
@@ -443,7 +443,7 @@ export default function NewspaperPage({
               {memberName ? (
                 <button
                   onClick={onSignup}
-                  className="col-span-2 border border-[#2b211a]/50 px-[0.5cqw] py-[0.45cqw] text-center text-[1.1cqw] font-semibold tracking-[0.16em] uppercase transition-colors hover:border-[#2b211a]"
+                  className="col-span-2 border border-[#241c16]/50 px-2 py-2 text-center text-[12px] font-semibold tracking-[0.06em] uppercase transition-colors hover:border-[#241c16]"
                 >
                   Il mio profilo
                 </button>
@@ -451,13 +451,13 @@ export default function NewspaperPage({
                 <>
                   <Link
                     href="/iscriviti"
-                    className="border border-[#566b3f] bg-[#566b3f] px-[0.5cqw] py-[0.45cqw] text-center text-[1.1cqw] font-semibold tracking-[0.16em] uppercase text-[#faf5e8] transition-colors hover:bg-[#3d4d2c]"
+                    className="border border-[#4a5f34] bg-[#4a5f34] px-2 py-2 text-center text-[12px] font-semibold tracking-[0.06em] uppercase text-[#faf5e8] transition-colors hover:bg-[#3d4d2c]"
                   >
                     Iscriviti
                   </Link>
                   <button
                     onClick={onLogin}
-                    className="border border-[#2b211a] px-[0.5cqw] py-[0.45cqw] text-center text-[1.1cqw] font-semibold tracking-[0.16em] uppercase transition-colors hover:bg-[#2b211a] hover:text-[#faf5e8]"
+                    className="border border-[#241c16] px-2 py-2 text-center text-[12px] font-semibold tracking-[0.06em] uppercase transition-colors hover:bg-[#241c16] hover:text-[#faf5e8]"
                   >
                     Accedi
                   </button>
@@ -477,17 +477,17 @@ export default function NewspaperPage({
             </button>
             <button
               onClick={() => onJumpToPage(BOLLETTINO_PAGE)}
-              className="headline mt-[1.1cqw] text-center [font-size:3.4cqw] leading-[1.05] font-semibold uppercase underline decoration-1 underline-offset-[0.18em]"
+              className="headline mt-[1.1cqw] text-center [font-size:23px] leading-[1.05] font-semibold uppercase underline decoration-1 underline-offset-[0.18em]"
             >
               Il Bollettino
               <br />
               del Sole
             </button>
-            <div className="cover-sole mt-[0.8cqw] space-y-[0.25cqw] [font-size:1.2cqw]">
+            <div className="cover-sole mt-[0.8cqw] space-y-[0.25cqw] [font-size:12.5px]">
               {SOLE.map((s) => (
                 <div
                   key={s.label}
-                  className="flex items-baseline justify-between border-b border-[#2b211a]/25 pb-[0.15cqw]"
+                  className="flex items-baseline justify-between border-b border-[#241c16]/25 pb-[0.15cqw]"
                 >
                   <span className="uppercase">{s.label}</span>
                   <span className="font-semibold">{s.value}</span>
@@ -498,7 +498,7 @@ export default function NewspaperPage({
         </div>
 
         <div className="mt-[0.9cqw]">
-          <div className="eyebrow flex items-baseline justify-between [font-size:1.05cqw] text-[#574a3f]">
+          <div className="eyebrow flex items-baseline justify-between [font-size:12px] text-[#44392f]">
             <span>
               Anno III · N. {editionNumber} · {dateStr}
             </span>
@@ -513,38 +513,38 @@ export default function NewspaperPage({
   /* ---------------- Il Bollettino del Sole (ultima pagina) ---------------- */
   if (def.kind === "last") {
     return (
-      <div className="np-page paper-texture flex h-full flex-col overflow-hidden px-[4.5%] py-[3%]">
+      <div className="np-page paper-texture flex min-h-full flex-col px-[4.5%] py-[3%]">
         <SectionHead name="Il Bollettino del Sole" n={BOLLETTINO_PAGE} dateStr={dateStr} />
 
         <div className="mt-[1.4cqw] text-center">
-          <p className="headline [font-size:2.1cqw] italic text-[#3a2f27]">
+          <p className="headline [font-size:17px] italic text-[#2f251e]">
             «Dati, non promesse: il sole di Camaiore mese per mese.»
           </p>
         </div>
 
-        <div className="np-2col mt-[1.4cqw] min-h-0 flex-1 overflow-hidden">
+        <div className="np-2col mt-[1.4cqw] flex-1">
           {/* Sole data */}
-          <div className="border border-[#2b211a] px-[2%] py-[1.2cqw]">
-            <h3 className="headline [font-size:2.4cqw] font-semibold uppercase">
+          <div className="border border-[#241c16] px-[2%] py-[1.2cqw]">
+            <h3 className="headline [font-size:19px] font-semibold uppercase">
               Il sole di oggi
             </h3>
             <div className="rule-thin mt-[0.5cqw] mb-[0.6cqw]" />
-            <div className="space-y-[0.45cqw] [font-size:1.55cqw]">
+            <div className="space-y-[0.45cqw] [font-size:14.5px]">
               {SOLE.map((s) => (
                 <div
                   key={s.label}
-                  className="flex items-baseline justify-between border-b border-[#2b211a]/20 pb-[0.25cqw]"
+                  className="flex items-baseline justify-between border-b border-[#241c16]/20 pb-[0.25cqw]"
                 >
                   <span className="uppercase">{s.label}</span>
                   <span className="font-semibold">{s.value}</span>
                 </div>
               ))}
             </div>
-            <h3 className="headline mt-[1.2cqw] [font-size:2.2cqw] font-semibold uppercase">
+            <h3 className="headline mt-[1.2cqw] [font-size:18px] font-semibold uppercase">
               Meteo
             </h3>
             <div className="rule-thin mt-[0.5cqw] mb-[0.6cqw]" />
-            <div className="space-y-[0.35cqw] [font-size:1.5cqw]">
+            <div className="space-y-[0.35cqw] [font-size:14px]">
               {METEO.map((m) => (
                 <div key={m.city} className="flex items-baseline justify-between">
                   <span className="uppercase">{m.city}</span>
@@ -554,35 +554,35 @@ export default function NewspaperPage({
                 </div>
               ))}
             </div>
-            <p className="mt-[1cqw] [font-size:1.35cqw] leading-snug italic text-[#3a2f27]">
+            <p className="mt-[1cqw] [font-size:13px] leading-snug italic text-[#2f251e]">
               Cielo sereno, brezza da ovest nel pomeriggio. Condizioni ottimali
               per la produzione fotovoltaica.
             </p>
           </div>
 
           {/* Articles */}
-          <div className="flex flex-col gap-[0.9cqw] overflow-hidden">
+          <div className="flex flex-col gap-[0.9cqw]">
             {pageArticles.map((a) => (
               <article
                 key={a.id}
-                className="group cursor-pointer border-b border-[#2b211a]/20 pb-[0.8cqw] last:border-0"
+                className="group cursor-pointer border-b border-[#241c16]/20 pb-[0.8cqw] last:border-0"
                 data-articolo={a.id}
                   onClick={() => onOpenArticle(a)}
               >
-                <span className="eyebrow [font-size:1.05cqw] text-[#574a3f]">
+                <span className="eyebrow [font-size:12px] text-[#44392f]">
                   {a.category}
                 </span>
-                <h4 className="headline [font-size:2.15cqw] leading-tight font-semibold group-hover:underline">
+                <h4 className="headline [font-size:18px] leading-tight font-semibold group-hover:underline">
                   {a.title}
                 </h4>
-                <p className="mt-[0.3cqw] line-clamp-3 [font-size:1.45cqw] leading-[1.3]">
+                <p className="mt-[0.3cqw] line-clamp-3 [font-size:15px] leading-[1.3]">
                   {a.subtitle}
                 </p>
                 <Byline a={a} />
               </article>
             ))}
             {pageArticles.length === 0 && (
-              <p className="[font-size:1.6cqw] italic text-[#574a3f]">
+              <p className="[font-size:13px] italic text-[#44392f]">
                 Nessun articolo in questa pagina.
               </p>
             )}
@@ -590,13 +590,13 @@ export default function NewspaperPage({
         </div>
 
         {/* Numbers strip */}
-        <div className="np-4col mt-[1.1cqw] border-t border-[#2b211a]/30 pt-[0.8cqw]">
+        <div className="np-4col mt-[1.1cqw] border-t border-[#241c16]/30 pt-[0.8cqw]">
           {CAMPI_CONTATORI.map(({ chiave, etichetta }) => (
             <div key={chiave} className="text-center">
-              <p className="headline [font-size:2.5cqw] font-semibold">
+              <p className="headline [font-size:21px] font-semibold">
                 {contatori?.[chiave] ?? "—"}
               </p>
-              <p className="eyebrow [font-size:1.05cqw] text-[#574a3f]">{etichetta}</p>
+              <p className="eyebrow [font-size:12px] text-[#44392f]">{etichetta}</p>
             </div>
           ))}
         </div>
@@ -609,19 +609,19 @@ export default function NewspaperPage({
   /* ---------------- Retro / colophon ---------------- */
   if (def.kind === "back") {
     return (
-      <div className="np-page paper-texture-dark flex h-full flex-col px-[6%] py-[3.5%]">
+      <div className="np-page paper-texture-dark flex min-h-full flex-col px-[6%] py-[3.5%]">
         <SectionHead name="Retro" n={RETRO_PAGE} dateStr={dateStr} />
         <div className="mt-[2cqw] flex flex-1 flex-col items-center justify-center text-center">
-          <h3 className="headline [font-size:3.2cqw] font-semibold uppercase">
+          <h3 className="headline [font-size:22px] font-semibold uppercase">
             Colophon
           </h3>
           <div className="rule-thin mt-[0.8cqw] w-[40%]" />
-          <div className="mt-[1.4cqw] max-w-[85%] space-y-[0.8cqw] [font-size:1.65cqw] leading-[1.45]">
+          <div className="mt-[1.4cqw] max-w-[85%] space-y-[0.8cqw] [font-size:15px] leading-[1.45]">
             <p>
               <strong>Versilia Watt</strong> — Il gazzettino della transizione
               energetica del Comune di Camaiore. Edizione n. 1.
             </p>
-            <p className="eyebrow [font-size:1.3cqw] text-[#566b3f]">
+            <p className="eyebrow [font-size:15px] text-[#4a5f34]">
               Caporedattore
             </p>
             <img
@@ -646,19 +646,19 @@ export default function NewspaperPage({
                   key={a.id}
                   data-articolo={a.id}
                   onClick={() => onOpenArticle(a)}
-                  className="border border-[#2b211a]/40 px-[0.8cqw] py-[0.6cqw] text-left transition-colors hover:bg-[#2b211a]/5"
+                  className="border border-[#241c16]/40 px-[0.8cqw] py-[0.6cqw] text-left transition-colors hover:bg-[#241c16]/5"
                 >
-                  <span className="eyebrow [font-size:0.95cqw] text-[#574a3f]">
+                  <span className="eyebrow [font-size:11.5px] text-[#44392f]">
                     {a.category}
                   </span>
-                  <span className="headline block [font-size:1.5cqw] leading-tight font-semibold">
+                  <span className="headline block [font-size:14px] leading-tight font-semibold">
                     {a.title}
                   </span>
                 </button>
               ))}
           </div>
 
-          <p className="mt-[1.8cqw] [font-size:1.4cqw] italic text-[#574a3f]">
+          <p className="mt-[1.8cqw] [font-size:13px] italic text-[#44392f]">
             Arrivederci al prossimo bollettino.
           </p>
         </div>
@@ -672,15 +672,15 @@ export default function NewspaperPage({
   const rest = pageArticles.slice(1);
 
   return (
-    <div className="np-page paper-texture flex h-full flex-col overflow-hidden px-[4.5%] py-[3%]">
+    <div className="np-page paper-texture flex min-h-full flex-col px-[4.5%] py-[3%]">
       <SectionHead name={def.name} n={def.n} dateStr={dateStr} />
 
       {pageArticles.length === 0 ? (
         <div className="flex flex-1 flex-col items-center justify-center text-center">
-          <p className="headline [font-size:3cqw] font-semibold italic">
+          <p className="headline [font-size:22px] font-semibold italic">
             Pagina in allestimento
           </p>
-          <p className="mt-[1cqw] max-w-[70%] [font-size:1.8cqw] text-[#574a3f]">
+          <p className="mt-[1cqw] max-w-[70%] [font-size:15px] text-[#44392f]">
             La redazione sta preparando gli articoli di questa sezione. Apri il
             pannello Redazione per pubblicarne uno.
           </p>
@@ -693,10 +693,10 @@ export default function NewspaperPage({
           {pageArticles.length === 1 && pageArticles[0].content.length > 2000 ? (
             <article data-articolo={pageArticles[0].id}
             onClick={() => onOpenArticle(pageArticles[0])}>
-              <h2 className="headline [font-size:3.5cqw] leading-[1.02] font-semibold">
+              <h2 className="headline [font-size:24px] leading-[1.02] font-semibold">
                 {pageArticles[0].title}
               </h2>
-              <p className="mt-[0.4cqw] [font-size:1.9cqw] leading-snug italic text-[#3a2f27]">
+              <p className="mt-[0.4cqw] [font-size:15px] leading-snug italic text-[#2f251e]">
                 {pageArticles[0].subtitle}
               </p>
               <div className="mt-[0.35cqw] flex items-center gap-[0.7cqw]">
@@ -704,11 +704,11 @@ export default function NewspaperPage({
                   <img
                     src={pageArticles[0].imageUrl}
                     alt={pageArticles[0].title}
-                    className="np-photo h-[6.5cqw] w-[24%] shrink-0 object-cover"
+                    className="np-photo h-20 w-[24%] shrink-0 object-cover"
                     loading="lazy"
                   />
                 )}
-                <p className="[font-size:1.25cqw] leading-[1.3] text-[#574a3f]">
+                <p className="[font-size:12.5px] leading-[1.3] text-[#44392f]">
                   Testo integrale, senza tagli. Categoria: {pageArticles[0].category} ·{" "}
                   {pageArticles[0].content.split(/\s+/).length} parole · a cura di{" "}
                   {pageArticles[0].author}. Tocca il titolo per la lettura a schermo intero.
@@ -719,12 +719,12 @@ export default function NewspaperPage({
                 .filter(([chiave]) => pageArticles[0].title.startsWith(chiave))
                 .map(([chiave, t]) => (
                   <div key={chiave} className="mt-[0.3cqw]">
-                    <p className="headline [font-size:1.5cqw] font-semibold uppercase">
+                    <p className="headline [font-size:14px] font-semibold uppercase">
                       {t.titolo}
                     </p>
-                    <table className="mt-[0.2cqw] w-full border-collapse [font-size:1.05cqw]">
+                    <table className="mt-[0.2cqw] w-full border-collapse [font-size:12px]">
                       <thead>
-                        <tr className="border-y border-[#2b211a]">
+                        <tr className="border-y border-[#241c16]">
                           {t.righe[0].map((c, i) => (
                             <th
                               key={i}
@@ -739,7 +739,7 @@ export default function NewspaperPage({
                       </thead>
                       <tbody>
                         {t.righe.slice(1).map((r, ri) => (
-                          <tr key={ri} className="border-b border-[#2b211a]/20">
+                          <tr key={ri} className="border-b border-[#241c16]/20">
                             {r.map((c, ci) => (
                               <td
                                 key={ci}
@@ -754,7 +754,7 @@ export default function NewspaperPage({
                         ))}
                       </tbody>
                     </table>
-                    <p className="mt-[0.15cqw] [font-size:0.9cqw] italic text-[#574a3f]">
+                    <p className="mt-[0.15cqw] [font-size:11.5px] italic text-[#44392f]">
                       Stime indicative su tariffe medie italiane; gli importi dipendono da statuto,
                       prezzi e zona. Non sono una garanzia di guadagno.
                     </p>
@@ -772,18 +772,18 @@ export default function NewspaperPage({
               data-articolo={lead.id}
               onClick={() => onOpenArticle(lead)}
             >
-              <p className="eyebrow [font-size:1.3cqw] text-[#566b3f]">
+              <p className="eyebrow [font-size:15px] text-[#4a5f34]">
                 {lead.category || def.name}
               </p>
-              <h2 className="headline mt-[0.3cqw] [font-size:4.2cqw] leading-[1.03] font-semibold group-hover:underline">
+              <h2 className="headline mt-[0.3cqw] [font-size:26px] leading-[1.03] font-semibold group-hover:underline">
                 {lead.title}
               </h2>
               {lead.subtitle && (
-                <p className="mt-[0.5cqw] [font-size:2.1cqw] leading-snug italic text-[#3a2f27]">
+                <p className="mt-[0.5cqw] [font-size:17px] leading-snug italic text-[#2f251e]">
                   {lead.subtitle}
                 </p>
               )}
-              <div className="mt-[0.6cqw] border-y border-[#2b211a]/25 py-[0.35cqw]">
+              <div className="mt-[0.6cqw] border-y border-[#241c16]/25 py-[0.35cqw]">
                 <Byline a={lead} />
               </div>
               {lead.imageUrl && (
@@ -794,14 +794,14 @@ export default function NewspaperPage({
                   loading="lazy"
                 />
               )}
-              <div className="np-2col mt-[1cqw] flex-1 overflow-hidden [font-size:1.75cqw] leading-[1.42] text-justify">
+              <div className="np-2col mt-[1cqw] flex-1 overflow-hidden [font-size:15px] leading-[1.42] text-left">
                 {lead.content.split(/\n\s*\n/).map((para, i) => (
                   <p key={i} className="mb-[0.65cqw]">
                     {para.trim()}
                   </p>
                 ))}
               </div>
-              <p className="mt-[0.5cqw] text-right [font-size:1.25cqw] italic text-[#566b3f]">
+              <p className="mt-[0.5cqw] text-right [font-size:12.5px] italic text-[#4a5f34]">
                 Clicca per aprire l’articolo a tutto schermo →
               </p>
             </article>
@@ -811,10 +811,10 @@ export default function NewspaperPage({
               data-articolo={lead.id}
               onClick={() => onOpenArticle(lead)}
             >
-              <h2 className="headline [font-size:4.1cqw] leading-[1.02] font-semibold group-hover:underline">
+              <h2 className="headline [font-size:25px] leading-[1.02] font-semibold group-hover:underline">
                 {lead.title}
               </h2>
-              <p className="mt-[0.6cqw] [font-size:2.2cqw] leading-snug italic text-[#3a2f27]">
+              <p className="mt-[0.6cqw] [font-size:18px] leading-snug italic text-[#2f251e]">
                 {lead.subtitle}
               </p>
               <div className="mt-[1cqw] flex gap-[1.2cqw]">
@@ -827,7 +827,7 @@ export default function NewspaperPage({
                   />
                 )}
                 <div className="min-w-0 flex-1">
-                  <p className="[font-size:1.95cqw] leading-[1.38] text-justify">
+                  <p className="[font-size:15px] leading-[1.38] text-left">
                     {lead.content.split(/\n\s*\n/).slice(0, 3).join(" ")}
                   </p>
                   <div className="mt-[0.6cqw]">
@@ -839,7 +839,7 @@ export default function NewspaperPage({
           ) : null}
 
           {/* Rest */}
-          <div className="mt-[1.2cqw] border-t border-[#2b211a]/30 pt-[0.9cqw]">
+          <div className="mt-[1.2cqw] border-t border-[#241c16]/30 pt-[0.9cqw]">
             {rest.length > 0 && (
               <article
                 className="group cursor-pointer"
@@ -856,14 +856,14 @@ export default function NewspaperPage({
                     />
                   )}
                   <div className="min-w-0 flex-1">
-                    <h3 className="headline [font-size:2.4cqw] leading-tight font-semibold group-hover:underline">
+                    <h3 className="headline [font-size:19px] leading-tight font-semibold group-hover:underline">
                       {rest[0].title}
                     </h3>
-                    <p className="mt-[0.3cqw] [font-size:1.5cqw] leading-[1.3] italic text-[#3a2f27]">
+                    <p className="mt-[0.3cqw] [font-size:14px] leading-[1.3] italic text-[#2f251e]">
                       {rest[0].subtitle}
                     </p>
                     <div className="mt-[0.4cqw]">
-                      <p className="line-clamp-[5] [font-size:1.75cqw] leading-[1.36] text-justify">
+                      <p className="line-clamp-[5] [font-size:15px] leading-[1.36] text-left">
                         {rest[0].content.split(/\n\s*\n/).slice(0, 2).join(" ")}
                       </p>
                       <Byline a={rest[0]} />
@@ -873,7 +873,7 @@ export default function NewspaperPage({
               </article>
             )}
             {rest.length > 1 && (
-              <div className="np-2col mt-[1cqw] border-t border-[#2b211a]/20 pt-[0.9cqw]">
+              <div className="np-2col mt-[1cqw] border-t border-[#241c16]/20 pt-[0.9cqw]">
                 {rest.slice(1).map((a) => (
                   <article
                     key={a.id}
@@ -881,10 +881,10 @@ export default function NewspaperPage({
                     data-articolo={a.id}
                   onClick={() => onOpenArticle(a)}
                   >
-                    <h3 className="headline [font-size:2.2cqw] leading-tight font-semibold group-hover:underline">
+                    <h3 className="headline [font-size:18px] leading-tight font-semibold group-hover:underline">
                       {a.title}
                     </h3>
-                    <p className="mt-[0.3cqw] [font-size:1.75cqw] leading-[1.34] text-justify">
+                    <p className="mt-[0.3cqw] [font-size:15px] leading-[1.34] text-left">
                       {a.content.split(/\n\s*\n/)[0]}
                     </p>
                     <Byline a={a} />
@@ -898,18 +898,18 @@ export default function NewspaperPage({
         </div>
       )}
 
-      <div className="mt-[1cqw] border-t border-[#2b211a]/40 pt-[0.7cqw]">
-        <div className="np-4col [font-size:1.2cqw]">
+      <div className="mt-[1cqw] border-t border-[#241c16]/40 pt-[0.7cqw]">
+        <div className="np-4col [font-size:12.5px]">
           {CAMPI_CONTATORI.map(({ chiave, etichetta }) => (
             <div key={chiave} className="flex items-baseline justify-between gap-[0.5cqw]">
-              <span className="uppercase text-[#574a3f]">{etichetta}</span>
-              <span className="headline whitespace-nowrap [font-size:1.6cqw] font-semibold">
+              <span className="uppercase text-[#44392f]">{etichetta}</span>
+              <span className="headline whitespace-nowrap [font-size:13px] font-semibold">
                 {contatori?.[chiave] ?? "—"}
               </span>
             </div>
           ))}
         </div>
-        <p className="mt-[0.5cqw] text-center [font-size:1.25cqw] italic text-[#574a3f]">
+        <p className="mt-[0.5cqw] text-center [font-size:12.5px] italic text-[#44392f]">
           Sportello energia: martedì e giovedì 15–18 · sabato in piazza 9–12
         </p>
       </div>

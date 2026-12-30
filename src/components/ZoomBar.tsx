@@ -33,14 +33,14 @@ export default function ZoomBar({
   const su = () => onChange(arrotonda(Math.min(max, value + step)));
   const testo = percent ? `${Math.round(value * 100)}%` : String(value);
 
-  const pulsante = `flex items-center justify-center border border-[#2b211a]/45 transition-colors hover:border-[#2b211a] hover:bg-[#2b211a] hover:text-[#faf5e8] disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-inherit ${
+  const pulsante = `flex items-center justify-center border border-[#241c16]/45 transition-colors hover:border-[#241c16] hover:bg-[#241c16] hover:text-[#faf5e8] disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-inherit ${
     compact ? "h-7 w-7 text-[13px]" : "h-8 w-8 text-[15px]"
   }`;
 
   return (
     <div className="flex items-center gap-1.5">
       {label && (
-        <span className="eyebrow mr-0.5 text-[9px] whitespace-nowrap text-[#574a3f]">{label}</span>
+        <span className="eyebrow mr-0.5 text-[12px] whitespace-nowrap text-[#44392f]">{label}</span>
       )}
       <button
         type="button"
@@ -51,7 +51,7 @@ export default function ZoomBar({
       >
         −
       </button>
-      <span className="min-w-[42px] text-center text-[11px] font-semibold tabular-nums">
+      <span className="min-w-[46px] text-center text-[13px] font-semibold tabular-nums">
         {testo}
       </span>
       <button
@@ -67,7 +67,7 @@ export default function ZoomBar({
         <button
           type="button"
           onClick={onReset}
-          className="ml-1 border border-[#2b211a]/30 px-2 py-1 text-[9px] font-semibold tracking-[0.14em] uppercase text-[#574a3f] transition-colors hover:border-[#2b211a] hover:text-[#2b211a]"
+          className="ml-1 border border-[#241c16]/30 px-2.5 py-1 text-[12px] font-semibold tracking-[0.06em] uppercase text-[#44392f] transition-colors hover:border-[#241c16] hover:text-[#241c16]"
         >
           {resetLabel}
         </button>

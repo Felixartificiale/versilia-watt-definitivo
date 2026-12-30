@@ -52,15 +52,15 @@ export default function Ticker() {
   const items = [...stats, ...stats];
 
   return (
-    <div className="relative overflow-hidden border-b border-[#2b211a] bg-[#f2ead6]">
+    <div className="relative overflow-hidden border-b border-[#241c16] bg-[#efe7d2]">
       <div className="ticker-track flex w-max items-center gap-7 py-1.5 pr-7">
         {items.map((s, i) => (
           <span
             key={i}
-            className="flex items-center gap-2 text-[10px] tracking-[0.14em] whitespace-nowrap uppercase"
+            className="flex items-center gap-2 text-[12.5px] tracking-[0.05em] whitespace-nowrap uppercase"
           >
-            <span className="text-[#574a3f]">{s.label}</span>
-            <span className="font-sans font-semibold text-[#2b211a]">
+            <span className="text-[#44392f]">{s.label}</span>
+            <span className="font-sans font-semibold text-[#241c16]">
               {s.value.toLocaleString("it-IT", {
                 minimumFractionDigits: s.decimals,
                 maximumFractionDigits: s.decimals,
@@ -69,46 +69,46 @@ export default function Ticker() {
             </span>
             <span
               className={`font-sans font-semibold ${
-                s.change >= 0 ? "text-[#566b3f]" : "text-[#a31621]"
+                s.change >= 0 ? "text-[#4a5f34]" : "text-[#a31621]"
               }`}
             >
               {s.change >= 0 ? "▲" : "▼"} {Math.abs(s.change).toFixed(1)}%
             </span>
-            <span className="text-[#2b211a]/30">●</span>
+            <span className="text-[#241c16]/30">●</span>
           </span>
         ))}
         {/* Dati della Redazione: valori esatti, senza oscillazioni simulate */}
         {CAMPI_CONTATORI.map(({ chiave, etichetta }) => (
           <span
             key={chiave}
-            className="flex items-center gap-2 text-[10px] tracking-[0.14em] whitespace-nowrap uppercase"
+            className="flex items-center gap-2 text-[12.5px] tracking-[0.05em] whitespace-nowrap uppercase"
           >
-            <span className="text-[#574a3f]">{etichetta}</span>
-            <span className="font-sans font-semibold normal-case text-[#2b211a]">
+            <span className="text-[#44392f]">{etichetta}</span>
+            <span className="font-sans font-semibold normal-case text-[#241c16]">
               {contatori?.[chiave] ?? "—"}
             </span>
-            <span className="text-[#2b211a]/30">●</span>
+            <span className="text-[#241c16]/30">●</span>
           </span>
         ))}
-        <span className="flex items-center gap-2 text-[10px] tracking-[0.14em] whitespace-nowrap uppercase">
-          <span className="text-[#574a3f]">Visite al sito</span>
-          <span className="font-sans font-semibold normal-case text-[#2b211a]">
+        <span className="flex items-center gap-2 text-[12.5px] tracking-[0.05em] whitespace-nowrap uppercase">
+          <span className="text-[#44392f]">Visite al sito</span>
+          <span className="font-sans font-semibold normal-case text-[#241c16]">
             {visite ? visite.total.toLocaleString("it-IT") : "—"}
           </span>
-          <span className="text-[#2b211a]/30">●</span>
+          <span className="text-[#241c16]/30">●</span>
         </span>
         {FIXED.map((f) => (
           <span
             key={f}
-            className="flex items-center gap-3 text-[10px] tracking-[0.14em] whitespace-nowrap uppercase text-[#574a3f]"
+            className="flex items-center gap-3 text-[12.5px] tracking-[0.05em] whitespace-nowrap uppercase text-[#44392f]"
           >
             {f}
-            <span className="text-[#2b211a]/30">●</span>
+            <span className="text-[#241c16]/30">●</span>
           </span>
         ))}
       </div>
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-[#f2ead6] to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[#f2ead6] to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-[#efe7d2] to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[#efe7d2] to-transparent" />
     </div>
   );
 }

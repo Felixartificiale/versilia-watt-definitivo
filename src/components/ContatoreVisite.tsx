@@ -18,18 +18,18 @@ export default function ContatoreVisite({ variant = "footer" }: Props) {
   return (
     <div
       aria-label="Contatore visite del sito"
-      className="mt-3 inline-flex flex-wrap items-center justify-center gap-2 border border-[#2b211a]/35 bg-[#faf5e8] px-3 py-1 text-[11px] tracking-[0.14em] uppercase text-[#574a3f]"
+      className="mt-3 inline-flex flex-wrap items-center justify-center gap-2 border border-[#241c16]/35 bg-[#faf5e8] px-3 py-1 text-[13px] tracking-[0.14em] uppercase text-[#44392f]"
     >
       <span>Visite al sito</span>
-      <strong className="font-sans text-[12px] font-semibold tracking-normal text-[#2b211a]">
+      <strong className="font-sans text-[12px] font-semibold tracking-normal text-[#241c16]">
         {visite ? visite.total.toLocaleString("it-IT") : "—"}
       </strong>
       {visite && (
         <>
-          <span className="text-[#2b211a]/30">·</span>
+          <span className="text-[#241c16]/30">·</span>
           <span>
             Oggi{" "}
-            <strong className="font-sans font-semibold tracking-normal text-[#566b3f]">
+            <strong className="font-sans font-semibold tracking-normal text-[#4a5f34]">
               {visite.today.toLocaleString("it-IT")}
             </strong>
           </span>

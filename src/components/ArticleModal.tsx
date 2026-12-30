@@ -106,7 +106,7 @@ export default function ArticleModal({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-end justify-center bg-[#2b211a]/75 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+      className="fixed inset-0 z-[100] flex items-end justify-center bg-[#241c16]/75 p-0 backdrop-blur-sm sm:items-center sm:p-6"
       onClick={onClose}
     >
       <div
@@ -114,12 +114,12 @@ export default function ArticleModal({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between gap-2 border-b border-[#2b211a]/25 px-4 py-3 sm:px-8">
+        <div className="flex items-center justify-between gap-2 border-b border-[#241c16]/25 px-4 py-3 sm:px-8">
           <div className="flex items-baseline gap-3">
-            <span className="eyebrow text-[10px] text-[#2b211a]">
+            <span className="eyebrow text-[12.5px] text-[#241c16]">
               {article.category}
             </span>
-            <span className="eyebrow text-[10px] text-[#574a3f]">
+            <span className="eyebrow text-[12.5px] text-[#44392f]">
               Pag. {article.pageNumber}
             </span>
           </div>
@@ -139,23 +139,23 @@ export default function ArticleModal({
             </div>
             <button
               onClick={() => onToggleBookmark(article.id)}
-              className={`h-8 border px-3 text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors ${
+              className={`h-8 border px-3 text-[12.5px] font-semibold tracking-[0.06em] uppercase transition-colors ${
                 bookmarked
-                  ? "border-[#2b211a] bg-[#2b211a] text-[#faf5e8]"
-                  : "border-[#2b211a]/40 text-[#2b211a] hover:border-[#2b211a]"
+                  ? "border-[#241c16] bg-[#241c16] text-[#faf5e8]"
+                  : "border-[#241c16]/40 text-[#241c16] hover:border-[#241c16]"
               }`}
             >
               {bookmarked ? "★ Salvato" : "☆ Segnalibro"}
             </button>
             <button
               onClick={share}
-              className="hidden h-8 border border-[#2b211a]/40 px-3 text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors hover:border-[#2b211a] sm:block"
+              className="hidden h-8 border border-[#241c16]/40 px-3 text-[12.5px] font-semibold tracking-[0.06em] uppercase transition-colors hover:border-[#241c16] sm:block"
             >
               {copied ? "✓ Copiato" : "Condividi"}
             </button>
             <button
               onClick={onClose}
-              className="flex h-8 w-8 items-center justify-center border border-[#2b211a] bg-[#2b211a] text-base text-[#faf5e8]"
+              className="flex h-8 w-8 items-center justify-center border border-[#241c16] bg-[#241c16] text-base text-[#faf5e8]"
               aria-label="Chiudi"
             >
               ×
@@ -170,21 +170,21 @@ export default function ArticleModal({
           </h2>
           {article.subtitle && (
             <p
-              className="headline mt-3 leading-snug text-[#3a2f27] italic"
+              className="headline mt-3 leading-snug text-[#2f251e] italic"
               style={{ fontSize: `${(19 * fontScale).toFixed(1)}px` }}
             >
               {article.subtitle}
             </p>
           )}
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 border-y border-[#2b211a]/25 py-2">
-            <span className="eyebrow text-[10px] text-[#574a3f]">
-              di <strong className="text-[#2b211a]">{article.author}</strong>
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 border-y border-[#241c16]/25 py-2">
+            <span className="eyebrow text-[12.5px] text-[#44392f]">
+              di <strong className="text-[#241c16]">{article.author}</strong>
             </span>
-            <span className="eyebrow text-[10px] text-[#574a3f]">
+            <span className="eyebrow text-[12.5px] text-[#44392f]">
               {formatDateShort(article.publishedAt)}
             </span>
-            <span className="eyebrow text-[10px] text-[#574a3f]">
+            <span className="eyebrow text-[12.5px] text-[#44392f]">
               {readingTime(article.content)}′ di lettura
             </span>
           </div>
@@ -196,7 +196,7 @@ export default function ArticleModal({
                 alt={article.title}
                 className="np-photo aspect-[16/9] w-full object-cover"
               />
-              <figcaption className="eyebrow mt-1.5 text-[9px] text-[#574a3f]">
+              <figcaption className="eyebrow mt-1.5 text-[12px] text-[#44392f]">
                 Immagine: archivio · {article.author}
               </figcaption>
             </figure>
@@ -223,14 +223,14 @@ export default function ArticleModal({
             {paragraphs.map((p, i) => (
               <p
                 key={i}
-                className={`leading-[1.75] text-[#2b211a] ${i === 0 ? "drop-cap" : ""}`}
+                className={`leading-[1.75] text-[#241c16] ${i === 0 ? "drop-cap" : ""}`}
               >
                 {p}
               </p>
             ))}
           </div>
 
-          <div className="mt-8 border-t-2 border-[#2b211a] pt-1" />
+          <div className="mt-8 border-t-2 border-[#241c16] pt-1" />
 
           {/* Comments */}
           <div className="mt-6">
@@ -245,19 +245,19 @@ export default function ArticleModal({
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Il tuo nome"
                   maxLength={60}
-                  className="w-full border border-[#2b211a]/35 bg-transparent px-3 py-2 text-sm outline-none placeholder:text-[#574a3f]/60 focus:border-[#2b211a] sm:w-44"
+                  className="w-full border border-[#241c16]/35 bg-transparent px-3 py-2 text-sm outline-none placeholder:text-[#44392f]/60 focus:border-[#241c16] sm:w-44"
                 />
                 <input
                   value={text}
                   onChange={(e) => setText(e.target.value)}
                   placeholder="Scrivi un commento..."
                   maxLength={1000}
-                  className="flex-1 border border-[#2b211a]/35 bg-transparent px-3 py-2 text-sm outline-none placeholder:text-[#574a3f]/60 focus:border-[#2b211a]"
+                  className="flex-1 border border-[#241c16]/35 bg-transparent px-3 py-2 text-sm outline-none placeholder:text-[#44392f]/60 focus:border-[#241c16]"
                 />
                 <button
                   type="submit"
                   disabled={sending || !name.trim() || !text.trim()}
-                  className="shrink-0 bg-[#2b211a] px-4 py-2 text-[10px] font-semibold tracking-[0.18em] uppercase text-[#faf5e8] transition-colors hover:bg-[#566b3f] disabled:opacity-40"
+                  className="shrink-0 bg-[#241c16] px-4 py-2 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#faf5e8] transition-colors hover:bg-[#4a5f34] disabled:opacity-40"
                 >
                   {sending ? "..." : "Invia"}
                 </button>
@@ -269,18 +269,18 @@ export default function ArticleModal({
 
             <div className="mt-4 space-y-3">
               {comments.length === 0 && (
-                <p className="text-sm text-[#574a3f] italic">
+                <p className="text-sm text-[#44392f] italic">
                   Nessun commento ancora. Sii il primo a dire la tua.
                 </p>
               )}
               {comments.map((c) => (
                 <div
                   key={c.id}
-                  className="border-l-2 border-[#566b3f] bg-[#2b211a]/[0.04] px-3 py-2"
+                  className="border-l-2 border-[#4a5f34] bg-[#241c16]/[0.04] px-3 py-2"
                 >
-                  <p className="eyebrow text-[10px] text-[#2b211a]">
+                  <p className="eyebrow text-[12.5px] text-[#241c16]">
                     {c.authorName}
-                    <span className="ml-2 font-normal text-[#574a3f]">
+                    <span className="ml-2 font-normal text-[#44392f]">
                       {formatDateShort(c.createdAt)}
                     </span>
                   </p>

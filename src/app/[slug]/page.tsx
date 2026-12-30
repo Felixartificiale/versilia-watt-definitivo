@@ -42,7 +42,7 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
   if (!areaRiservata && !page) notFound();
 
   return (
-    <div className="min-h-screen bg-[#e6ddc6]">
+    <div className="min-h-screen bg-[#ece4d0]">
       <div
         className="pointer-events-none fixed inset-0 opacity-50"
         style={{
@@ -51,21 +51,21 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
         }}
       />
 
-      <header className="relative z-10 border-b border-[#2b211a] bg-[#f2ead6]">
+      <header className="relative z-10 border-b border-[#241c16] bg-[#f2ead6]">
         <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-3 px-4 py-2">
-          <Link href="/" className="masthead text-[15px] tracking-[0.16em] text-[#2b211a]">
+          <Link href="/" className="masthead text-[15px] tracking-[0.06em] text-[#241c16]">
             CER Camaiore
           </Link>
           <Link
             href="/#giornale"
-            className="bg-[#2b211a] px-3 py-1.5 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#faf5e8] transition-colors hover:bg-[#566b3f]"
+            className="bg-[#241c16] px-3 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#faf5e8] transition-colors hover:bg-[#4a5f34]"
           >
             📰 Gazzettino
           </Link>
         </div>
       </header>
 
-      <nav aria-label="Sezioni del sito" className="relative z-10 border-b border-[#2b211a] bg-[#faf5e8]">
+      <nav aria-label="Sezioni del sito" className="relative z-10 border-b border-[#241c16] bg-[#faf5e8]">
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-center gap-x-5 gap-y-1 px-3 py-2">
           {SITE_LINKS.map((l) => {
             const active = l.slug === slug;
@@ -74,10 +74,10 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
                 key={l.slug}
                 href={`/${l.slug}`}
                 aria-current={active ? "page" : undefined}
-                className={`text-[11.5px] font-semibold tracking-[0.2em] uppercase transition-colors ${
+                className={`text-[11.5px] font-semibold tracking-[0.07em] uppercase transition-colors ${
                   active
-                    ? "text-[#2b211a] underline decoration-[#566b3f] decoration-2 underline-offset-4"
-                    : "text-[#574a3f] hover:text-[#2b211a]"
+                    ? "text-[#241c16] underline decoration-[#4a5f34] decoration-2 underline-offset-4"
+                    : "text-[#44392f] hover:text-[#241c16]"
                 }`}
               >
                 {l.label}
@@ -90,8 +90,8 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
       <main className="relative z-10 px-4 py-8">
         <div className="mx-auto max-w-[1200px]">
           <div className="mb-6 text-center">
-            <p className="masthead text-[clamp(28px,5vw,44px)] text-[#2b211a]">CER Camaiore</p>
-            <p className="mt-1 text-[13px] tracking-[0.12em] uppercase text-[#574a3f]">
+            <p className="masthead text-[clamp(28px,5vw,44px)] text-[#241c16]">CER Camaiore</p>
+            <p className="mt-1 text-[13px] tracking-[0.12em] uppercase text-[#44392f]">
               Il gazzettino della transizione energetica del Comune di Camaiore
             </p>
           </div>
@@ -99,14 +99,14 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
           <div className="paper-texture px-5 py-8 shadow-[0_18px_40px_-24px_rgba(43,33,26,0.5)] sm:px-10 sm:py-12">
             <div className="rule-double" />
 
-            <p className="eyebrow mt-5 text-[10px] text-[#566b3f]">
+            <p className="eyebrow mt-5 text-[12.5px] text-[#4a5f34]">
               {areaRiservata ? "Soci" : page!.kicker}
             </p>
             <h1 className="headline mt-2 text-[clamp(30px,4.6vw,46px)] leading-[1.05] font-semibold">
               {areaRiservata ? "Area riservata" : page!.title}
             </h1>
             {!areaRiservata && page!.intro && (
-              <p className="mt-4 max-w-3xl text-[18px] leading-relaxed text-[#3a2f27] italic">
+              <p className="mt-4 max-w-3xl text-[18px] leading-relaxed text-[#2f251e] italic">
                 {page!.intro}
               </p>
             )}
@@ -120,7 +120,7 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
                   alt={page!.hero.alt}
                   className="np-photo aspect-[16/9] w-full object-cover"
                 />
-                <figcaption className="eyebrow mt-1.5 text-[9px] text-[#574a3f]">
+                <figcaption className="eyebrow mt-1.5 text-[12px] text-[#44392f]">
                   {page!.hero.caption}
                 </figcaption>
               </figure>
@@ -133,7 +133,7 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
                 </div>
                 <aside className="flex flex-col gap-4">
                 {/* Mappa delle cabine primarie — in basso a destra */}
-                <figure className="border border-[#2b211a]/40 p-3">
+                <figure className="border border-[#241c16]/40 p-3">
                   <a
                     href="https://mappe.gse.it/portal/apps/experiencebuilder/experience/?id=7cdfc4cfb0bb4beead292e9290fdeebd"
                     target="_blank"
@@ -148,7 +148,7 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
                       loading="lazy"
                     />
                   </a>
-                  <figcaption className="mt-2 text-[12px] leading-snug text-[#3a2f27]">
+                  <figcaption className="mt-2 text-[12px] leading-snug text-[#2f251e]">
                     <strong>Cerca la tua cabina primaria</strong> e verifica che si colleghi a
                     questo sito. La mappa indica le aree di copertura: zona litorale (Lido,
                     Capezzano) e zona collinare (centro, Orbicciano).
@@ -156,11 +156,11 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
                       href="https://mappe.gse.it/portal/apps/experiencebuilder/experience/?id=7cdfc4cfb0bb4beead292e9290fdeebd"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-1.5 block text-[11px] font-semibold tracking-[0.14em] uppercase text-[#566b3f] underline underline-offset-4 hover:text-[#3d4d2c]"
+                      className="mt-1.5 block text-[13px] font-semibold tracking-[0.14em] uppercase text-[#4a5f34] underline underline-offset-4 hover:text-[#3d4d2c]"
                     >
                       Apri la mappa sul sito del GSE ↗
                     </a>
-                    <span className="mt-1 block text-[10px] text-[#574a3f]">
+                    <span className="mt-1 block text-[12.5px] text-[#44392f]">
                       mappe.gse.it · portale ufficiale
                     </span>
                   </figcaption>
@@ -181,7 +181,7 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
                         href={d.url}
                         target={d.url.endsWith(".pdf") ? "_blank" : undefined}
                         rel="noopener noreferrer"
-                        className="flex items-center gap-4 border border-[#2b211a]/35 p-4 transition-colors hover:bg-[#2b211a]/[0.04]"
+                        className="flex items-center gap-4 border border-[#241c16]/35 p-4 transition-colors hover:bg-[#241c16]/[0.04]"
                       >
                         <svg viewBox="0 0 40 52" aria-hidden="true" className="h-14 w-11 shrink-0">
                           <path d="M2 2h24l12 12v36H2Z" fill="#e3eada" stroke="#526957" />
@@ -189,8 +189,8 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
                         </svg>
                         <span className="min-w-0">
                           <strong className="headline block text-[17px] leading-tight">{d.titolo}</strong>
-                          <span className="mt-1 block text-[13.5px] leading-snug text-[#3a2f27]">{d.testo}</span>
-                          <span className="eyebrow mt-1.5 block text-[9px] text-[#566b3f]">{d.etichetta} →</span>
+                          <span className="mt-1 block text-[13.5px] leading-snug text-[#2f251e]">{d.testo}</span>
+                          <span className="eyebrow mt-1.5 block text-[12px] text-[#4a5f34]">{d.etichetta} →</span>
                         </span>
                       </a>
                     ))}
@@ -200,11 +200,11 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
                 {page!.bullets && !page!.bulletsAfterSections && (
                   <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {page!.bullets.map((b) => (
-                      <div key={b.title} className="border border-[#2b211a]/35 p-4">
+                      <div key={b.title} className="border border-[#241c16]/35 p-4">
                         <h2 className="headline text-[17px] leading-tight font-semibold uppercase">
                           {b.title}
                         </h2>
-                        <p className="mt-2 text-[14px] leading-snug text-[#3a2f27]">{b.text}</p>
+                        <p className="mt-2 text-[14px] leading-snug text-[#2f251e]">{b.text}</p>
                       </div>
                     ))}
                   </div>
@@ -218,7 +218,7 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
                         key={s.h}
                         className={
                           numerata
-                            ? "border-t-2 border-[#2b211a] pt-4 first:border-t-0 first:pt-0"
+                            ? "border-t-2 border-[#241c16] pt-4 first:border-t-0 first:pt-0"
                             : ""
                         }
                       >
@@ -233,7 +233,7 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
                             return voce ? (
                               <p
                                 key={i}
-                                className="border-l-2 border-[#566b3f] pl-3 text-[15.5px] leading-[1.7] text-[#2b211a]"
+                                className="border-l-2 border-[#4a5f34] pl-3 text-[15.5px] leading-[1.7] text-[#241c16]"
                               >
                                 <strong className="headline text-[17px] font-semibold">
                                   {testoForte}
@@ -241,7 +241,7 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
                                 <span>: {resto.join(":").trim()}</span>
                               </p>
                             ) : (
-                              <p key={i} className="text-[17.5px] leading-[1.75] text-[#2b211a]">
+                              <p key={i} className="text-[17.5px] leading-[1.75] text-[#241c16]">
                                 {par}
                               </p>
                             );
@@ -255,11 +255,11 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
                 {page!.bullets && page!.bulletsAfterSections && (
                   <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {page!.bullets.map((b) => (
-                      <div key={b.title} className="border border-[#2b211a]/35 p-4">
+                      <div key={b.title} className="border border-[#241c16]/35 p-4">
                         <h2 className="headline text-[17px] leading-tight font-semibold uppercase">
                           {b.title}
                         </h2>
-                        <p className="mt-2 text-[14px] leading-snug text-[#3a2f27]">{b.text}</p>
+                        <p className="mt-2 text-[14px] leading-snug text-[#2f251e]">{b.text}</p>
                       </div>
                     ))}
                   </div>
@@ -270,10 +270,10 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
                     {page!.loghi.map((l, i) => (
                       <div
                         key={i}
-                        className="flex min-h-[150px] flex-col items-center justify-center border border-dashed border-[#2b211a]/40 p-4 text-center"
+                        className="flex min-h-[150px] flex-col items-center justify-center border border-dashed border-[#241c16]/40 p-4 text-center"
                       >
-                        <p className="eyebrow text-[10px] text-[#574a3f]">{l.nome}</p>
-                        <p className="mt-2 text-[13px] leading-snug text-[#3a2f27]">{l.testo}</p>
+                        <p className="eyebrow text-[12.5px] text-[#44392f]">{l.nome}</p>
+                        <p className="mt-2 text-[13px] leading-snug text-[#2f251e]">{l.testo}</p>
                       </div>
                     ))}
                   </div>
@@ -290,18 +290,18 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
                       className="h-28 w-28 shrink-0 object-contain sm:h-32 sm:w-32"
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="eyebrow text-[9px] text-[#1B4B8F]">Documento</p>
+                      <p className="eyebrow text-[12px] text-[#1B4B8F]">Documento</p>
                       <h2 className="headline mt-1 text-[22px] leading-tight font-semibold">
                         {page!.documento.titolo}
                       </h2>
-                      <p className="mt-1 text-[14px] leading-snug text-[#3a2f27]">
+                      <p className="mt-1 text-[14px] leading-snug text-[#2f251e]">
                         {page!.documento.testo}
                       </p>
-                      <span className="mt-2 inline-block bg-[#1B4B8F] px-4 py-2 text-[10px] font-semibold tracking-[0.18em] uppercase text-white">
+                      <span className="mt-2 inline-block bg-[#1B4B8F] px-4 py-2 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-white">
                         {page!.documento.etichetta} →
                       </span>
                       {page!.documento.nota && (
-                        <p className="mt-1.5 text-[10px] text-[#574a3f] italic">
+                        <p className="mt-1.5 text-[12.5px] text-[#44392f] italic">
                           {page!.documento.nota}
                         </p>
                       )}
@@ -310,12 +310,12 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
                 )}
 
                 {page!.elenco && (
-                  <div className="mt-7 border-t-2 border-[#2b211a] pt-4">
+                  <div className="mt-7 border-t-2 border-[#241c16] pt-4">
                     <h2 className="headline text-[22px] font-semibold">{page!.elenco.titolo}</h2>
                     <ul className="mt-2 grid gap-x-6 gap-y-1 sm:grid-cols-2">
                       {page!.elenco.voci.map((v) => (
                         <li key={v} className="flex gap-2 text-[16px] leading-snug">
-                          <span className="text-[#566b3f]">●</span>
+                          <span className="text-[#4a5f34]">●</span>
                           <span>{v}</span>
                         </li>
                       ))}
@@ -324,15 +324,15 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
                 )}
 
                 {page!.citazione && (
-                  <blockquote className="mt-7 border-y-2 border-[#2b211a] py-4">
+                  <blockquote className="mt-7 border-y-2 border-[#241c16] py-4">
                     <p className="headline text-[20px] leading-snug italic sm:text-[23px]">
                       «{page!.citazione.testo}»
                     </p>
                     <footer className="mt-3">
-                      <span className="eyebrow block text-[10px] text-[#2b211a]">
+                      <span className="eyebrow block text-[12.5px] text-[#241c16]">
                         {page!.citazione.autore}
                       </span>
-                      <span className="block text-[13px] text-[#574a3f]">
+                      <span className="block text-[13px] text-[#44392f]">
                         {page!.citazione.ruolo}
                       </span>
                     </footer>
@@ -340,17 +340,17 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
                 )}
 
                 {page!.riquadro && (
-                  <div className="mt-7 border-2 border-[#2b211a] p-4 sm:p-5">
+                  <div className="mt-7 border-2 border-[#241c16] p-4 sm:p-5">
                     <h2 className="headline text-[20px] leading-tight font-semibold uppercase">
                       {page!.riquadro.titolo}
                     </h2>
-                    <p className="mt-2 text-[15px] leading-relaxed text-[#3a2f27]">
+                    <p className="mt-2 text-[15px] leading-relaxed text-[#2f251e]">
                       {page!.riquadro.testo}
                     </p>
                     {page!.riquadro.email && (
                       <a
                         href={`mailto:${page!.riquadro.email}?subject=Richiesta modulo adesione CER Camaiore`}
-                        className="mt-3 inline-flex flex-wrap items-center gap-2 bg-[#566b3f] px-4 py-2.5 text-[10px] font-semibold tracking-[0.18em] uppercase text-[#faf5e8] transition-colors hover:bg-[#3d4d2c]"
+                        className="mt-3 inline-flex flex-wrap items-center gap-2 bg-[#4a5f34] px-4 py-2.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#faf5e8] transition-colors hover:bg-[#3d4d2c]"
                       >
                         {page!.riquadro.emailLabel ?? "Scrivi una mail"}
                         <span className="normal-case tracking-normal underline underline-offset-2">
@@ -372,7 +372,7 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
                             className="np-photo aspect-[4/3] w-full object-cover"
                             loading="lazy"
                           />
-                          <figcaption className="eyebrow mt-1.5 text-[9px] text-[#574a3f]">
+                          <figcaption className="eyebrow mt-1.5 text-[12px] text-[#44392f]">
                             {foto.caption}
                           </figcaption>
                         </figure>
@@ -382,21 +382,21 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
                 )}
 
                 {page!.closing && (
-                  <div className="mt-8 border border-[#2b211a]/40 bg-[#2b211a]/[0.03] p-4">
-                    <p className="text-[15px] leading-relaxed text-[#2b211a] italic">
+                  <div className="mt-8 border border-[#241c16]/40 bg-[#241c16]/[0.03] p-4">
+                    <p className="text-[15px] leading-relaxed text-[#241c16] italic">
                       {page!.closing}
                     </p>
                   </div>
                 )}
 
                 {page!.fonte && (
-                  <p className="mt-5 border-t border-[#2b211a]/30 pt-3 text-[12px] leading-snug text-[#574a3f]">
+                  <p className="mt-5 border-t border-[#241c16]/30 pt-3 text-[12px] leading-snug text-[#44392f]">
                     {page!.fonte.testo}{" "}
                     <a
                       href={page!.fonte.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold underline underline-offset-4 hover:text-[#2b211a]"
+                      className="font-semibold underline underline-offset-4 hover:text-[#241c16]"
                     >
                       {page!.fonte.etichetta} ↗
                     </a>
@@ -408,14 +408,14 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
                     {slug !== "iscriviti" && (
                       <Link
                         href="/iscriviti"
-                        className="bg-[#566b3f] px-5 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#faf5e8] transition-colors hover:bg-[#3d4d2c]"
+                        className="bg-[#4a5f34] px-5 py-2.5 text-[12.5px] font-semibold tracking-[0.07em] uppercase text-[#faf5e8] transition-colors hover:bg-[#3d4d2c]"
                       >
                         Iscriviti
                       </Link>
                     )}
                     <Link
                       href="/contattaci"
-                      className="border border-[#2b211a]/50 px-5 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase transition-colors hover:border-[#2b211a]"
+                      className="border border-[#241c16]/50 px-5 py-2.5 text-[12.5px] font-semibold tracking-[0.07em] uppercase transition-colors hover:border-[#241c16]"
                     >
                       Contattaci
                     </Link>
@@ -434,7 +434,7 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
             )}
 
             <div className="rule-double mt-8" />
-            <p className="mt-3 text-center text-[11px] tracking-[0.18em] uppercase text-[#574a3f]">
+            <p className="mt-3 text-center text-[13px] tracking-[0.06em] uppercase text-[#44392f]">
               Produci · Condividi · Risparmia
             </p>
           </div>
@@ -444,7 +444,7 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
               <Link
                 key={l.slug}
                 href={`/${l.slug}`}
-                className="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#574a3f] hover:text-[#2b211a]"
+                className="text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#44392f] hover:text-[#241c16]"
               >
                 {l.label}
               </Link>
@@ -453,12 +453,12 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
         </div>
       </main>
 
-      <footer className="relative z-10 border-t border-[#2b211a] bg-[#f2ead6] px-4 py-5 text-center">
-        <p className="masthead text-[20px] text-[#2b211a]">CER Camaiore</p>
-        <p className="mt-1 text-[11px] tracking-[0.14em] uppercase text-[#574a3f]">
+      <footer className="relative z-10 border-t border-[#241c16] bg-[#f2ead6] px-4 py-5 text-center">
+        <p className="masthead text-[20px] text-[#241c16]">CER Camaiore</p>
+        <p className="mt-1 text-[13px] tracking-[0.14em] uppercase text-[#44392f]">
           Comunità Ecologica di Camaiore · cercamaiore@gmail.com
         </p>
-        <p className="mt-1 text-[10px] tracking-[0.16em] uppercase text-[#574a3f]/80">
+        <p className="mt-1 text-[12.5px] tracking-[0.06em] uppercase text-[#44392f]/80">
           Produci · Condividi · Risparmia
         </p>
         <div>

@@ -24,27 +24,27 @@ export default async function StampaPage() {
   const edizione = new Date();
 
   return (
-    <div className="min-h-screen bg-[#e6ddc6]">
-      <div className="no-print sticky top-0 z-20 border-b border-[#2b211a] bg-[#f2ead6]">
+    <div className="min-h-screen bg-[#ece4d0]">
+      <div className="no-print sticky top-0 z-20 border-b border-[#241c16] bg-[#f2ead6]">
         <div className="mx-auto flex max-w-[1000px] flex-wrap items-center justify-between gap-2 px-4 py-2">
-          <span className="masthead text-[15px] tracking-[0.16em]">Versilia Watt — stampa</span>
+          <span className="masthead text-[15px] tracking-[0.06em]">Versilia Watt — stampa</span>
           <div className="flex flex-wrap items-center gap-2">
             <PrintButton />
             <Link
               href="/scarica"
-              className="border border-[#2b211a]/50 px-4 py-2 text-[10px] font-semibold tracking-[0.18em] uppercase hover:border-[#2b211a]"
+              className="border border-[#241c16]/50 px-4 py-2 text-[12.5px] font-semibold tracking-[0.06em] uppercase hover:border-[#241c16]"
             >
               Altri download
             </Link>
             <Link
               href="/"
-              className="px-2 py-2 text-[10px] font-semibold tracking-[0.18em] uppercase text-[#574a3f] underline underline-offset-4 hover:text-[#2b211a]"
+              className="px-2 py-2 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#44392f] underline underline-offset-4 hover:text-[#241c16]"
             >
               ← Gazzettino
             </Link>
           </div>
         </div>
-        <p className="mx-auto max-w-[1000px] px-4 pb-2 text-[11px] text-[#574a3f] italic">
+        <p className="mx-auto max-w-[1000px] px-4 pb-2 text-[13px] text-[#44392f] italic">
           Nel pannello di stampa scegli «Salva come PDF» per ottenere il file da inviare ai soci.
         </p>
       </div>

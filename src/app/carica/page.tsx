@@ -11,22 +11,22 @@ export const metadata: Metadata = {
 
 export default function CaricaPage() {
   return (
-    <div className="min-h-screen bg-[#e6ddc6]">
-      <header className="border-b border-[#2b211a] bg-[#f2ead6]">
+    <div className="min-h-screen bg-[#ece4d0]">
+      <header className="border-b border-[#241c16] bg-[#f2ead6]">
         <div className="mx-auto flex max-w-[860px] flex-wrap items-center justify-between gap-2 px-4 py-2">
-          <Link href="/" className="masthead text-[15px] tracking-[0.16em] text-[#2b211a]">
+          <Link href="/" className="masthead text-[15px] tracking-[0.06em] text-[#241c16]">
             CER Camaiore
           </Link>
           <div className="flex items-center gap-2">
             <Link
               href="/"
-              className="border border-[#2b211a]/40 px-2.5 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase hover:border-[#2b211a]"
+              className="border border-[#241c16]/40 px-2.5 py-1 text-[12.5px] font-semibold tracking-[0.06em] uppercase hover:border-[#241c16]"
             >
               Redazione
             </Link>
             <Link
               href="/"
-              className="border border-[#2b211a]/40 px-2.5 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase hover:border-[#2b211a]"
+              className="border border-[#241c16]/40 px-2.5 py-1 text-[12.5px] font-semibold tracking-[0.06em] uppercase hover:border-[#241c16]"
             >
               ← Gazzettino
             </Link>
@@ -37,16 +37,16 @@ export default function CaricaPage() {
       <main className="mx-auto max-w-[860px] px-4 py-8">
         <div className="paper-texture px-5 py-8 shadow-[0_18px_40px_-24px_rgba(43,33,26,0.5)] sm:px-9">
           <div className="rule-double" />
-          <p className="eyebrow mt-5 text-[10px] text-[#566b3f]">Passaggio di lavoro</p>
+          <p className="eyebrow mt-5 text-[12.5px] text-[#4a5f34]">Passaggio di lavoro</p>
           <h1 className="headline mt-2 text-[clamp(27px,4.2vw,38px)] leading-tight font-semibold">
             Deposito file
           </h1>
-          <p className="mt-2 max-w-2xl text-[15.5px] leading-relaxed text-[#3a2f27] italic">
+          <p className="mt-2 max-w-2xl text-[15.5px] leading-relaxed text-[#2f251e] italic">
             Carica qui un archivio: viene salvato nella cartella <code>uploads/</code> del
             progetto. Al messaggio successivo potrò aprirlo, leggerlo e modificarlo.
           </p>
 
-          <div className="mt-5 border-l-2 border-[#566b3f] bg-[#566b3f]/5 px-3 py-2.5 text-[13px] leading-snug text-[#3a2f27]">
+          <div className="mt-5 border-l-2 border-[#4a5f34] bg-[#4a5f34]/5 px-3 py-2.5 text-[13px] leading-snug text-[#2f251e]">
             <strong>Deposito della redazione.</strong> Carica qui le immagini e i documenti da
             inserire nel gazzettino. Dopo il caricamento, indica in chat o per email il nome del
             file: verrà impaginato nella pagina scelta.&nbsp;
@@ -63,8 +63,8 @@ export default function CaricaPage() {
             <DepositoFile />
           </div>
 
-          <div className="mt-7 border border-[#2b211a]/35 p-3">
-            <p className="text-[12px] leading-snug text-[#3a2f27]">
+          <div className="mt-7 border border-[#241c16]/35 p-3">
+            <p className="text-[12px] leading-snug text-[#2f251e]">
               <strong>Attenzione:</strong> il deposito vive nello stesso ambiente di lavoro del
               progetto. Se l&apos;ambiente viene azzerato, i file caricati spariscono. Tieni sempre
               una copia sul tuo computer: il deposito serve per lavorare insieme, non come backup.
@@ -72,7 +72,7 @@ export default function CaricaPage() {
           </div>
 
           <div className="rule-double mt-7" />
-          <p className="mt-3 text-center text-[11px] tracking-[0.18em] uppercase text-[#574a3f]">
+          <p className="mt-3 text-center text-[13px] tracking-[0.06em] uppercase text-[#44392f]">
             Produci · Condividi · Risparmia
           </p>
         </div>

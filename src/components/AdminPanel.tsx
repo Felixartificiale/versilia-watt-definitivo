@@ -207,18 +207,18 @@ export default function AdminPanel({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#2b211a]/75 p-2 sm:p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#241c16]/75 p-2 sm:p-4"
       onClick={onClose}
     >
       <div
-        className="paper-texture relative flex h-[94vh] w-full max-w-[1280px] flex-col overflow-hidden border-2 border-[#2b211a] shadow-2xl"
+        className="paper-texture relative flex h-[94vh] w-full max-w-[1280px] flex-col overflow-hidden border-2 border-[#241c16] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2b211a] bg-[#f2ead6] px-4 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#241c16] bg-[#f2ead6] px-4 py-2.5">
           <div>
-            <p className="eyebrow text-[10px] text-[#566b3f]">Redazione</p>
-            <h2 className="headline text-xl font-semibold leading-tight text-[#2b211a]">
+            <p className="eyebrow text-[12.5px] text-[#4a5f34]">Redazione</p>
+            <h2 className="headline text-xl font-semibold leading-tight text-[#241c16]">
               Versilia Watt · CER Camaiore
             </h2>
           </div>
@@ -228,10 +228,10 @@ export default function AdminPanel({
                 setSezione("giornale");
                 setForm(null);
               }}
-              className={`border px-3 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors ${
+              className={`border px-3 py-1 text-[13px] font-semibold tracking-[0.14em] uppercase transition-colors ${
                 sezione === "giornale"
-                  ? "border-[#2b211a] bg-[#2b211a] text-[#faf5e8]"
-                  : "border-[#2b211a]/40 text-[#2b211a] hover:border-[#2b211a]"
+                  ? "border-[#241c16] bg-[#241c16] text-[#faf5e8]"
+                  : "border-[#241c16]/40 text-[#241c16] hover:border-[#241c16]"
               }`}
             >
               Gazzettino
@@ -241,10 +241,10 @@ export default function AdminPanel({
                 setSezione("sito");
                 setForm(null);
               }}
-              className={`border px-3 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors ${
+              className={`border px-3 py-1 text-[13px] font-semibold tracking-[0.14em] uppercase transition-colors ${
                 sezione === "sito"
-                  ? "border-[#2b211a] bg-[#2b211a] text-[#faf5e8]"
-                  : "border-[#2b211a]/40 text-[#2b211a] hover:border-[#2b211a]"
+                  ? "border-[#241c16] bg-[#241c16] text-[#faf5e8]"
+                  : "border-[#241c16]/40 text-[#241c16] hover:border-[#241c16]"
               }`}
             >
               Pagine del sito
@@ -254,10 +254,10 @@ export default function AdminPanel({
                 setSezione("contabile");
                 setForm(null);
               }}
-              className={`border px-3 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors ${
+              className={`border px-3 py-1 text-[13px] font-semibold tracking-[0.14em] uppercase transition-colors ${
                 sezione === "contabile"
-                  ? "border-[#2b211a] bg-[#2b211a] text-[#faf5e8]"
-                  : "border-[#2b211a]/40 text-[#2b211a] hover:border-[#2b211a]"
+                  ? "border-[#241c16] bg-[#241c16] text-[#faf5e8]"
+                  : "border-[#241c16]/40 text-[#241c16] hover:border-[#241c16]"
               }`}
             >
               Contabile
@@ -268,13 +268,13 @@ export default function AdminPanel({
                 onClose();
               }}
               title="Chiude la sessione della Redazione su questo browser"
-              className="border border-[#a31621]/50 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase text-[#a31621] hover:bg-[#a31621] hover:text-white"
+              className="border border-[#a31621]/50 px-3 py-1 text-[13px] font-semibold tracking-[0.14em] uppercase text-[#a31621] hover:bg-[#a31621] hover:text-white"
             >
               Esci
             </button>
             <button
               onClick={onClose}
-              className="border border-[#2b211a]/50 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase hover:bg-[#2b211a] hover:text-[#faf5e8]"
+              className="border border-[#241c16]/50 px-3 py-1 text-[13px] font-semibold tracking-[0.14em] uppercase hover:bg-[#241c16] hover:text-[#faf5e8]"
             >
               Chiudi ×
             </button>
@@ -286,10 +286,10 @@ export default function AdminPanel({
           {sezione === "contabile" ? (
             <div className="mx-auto max-w-[1280px] space-y-8">
               <ContabileUsersPanel />
-              <div className="border-t border-[#2b211a]/25 pt-6">
+              <div className="border-t border-[#241c16]/25 pt-6">
                 <ContabileSociPanel />
               </div>
-              <div className="border-t border-[#2b211a]/25 pt-6">
+              <div className="border-t border-[#241c16]/25 pt-6">
                 <ContabileAuditPanel />
               </div>
             </div>
@@ -297,28 +297,28 @@ export default function AdminPanel({
             <EditorPagine />
           ) : form ? (
             /* Editor stile OpenOffice */
-            <div className="mx-auto max-w-[920px] border border-[#2b211a]/40 bg-[#faf5e8] shadow-inner">
+            <div className="mx-auto max-w-[920px] border border-[#241c16]/40 bg-[#faf5e8] shadow-inner">
               {/* Barra strumenti in alto */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2b211a]/30 bg-[#ece3cd] px-4 py-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#241c16]/30 bg-[#ece3cd] px-4 py-2.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     onClick={() => saveArticle()}
                     disabled={saving}
-                    className="border border-[#2b211a] bg-[#2b211a] px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-[#faf5e8] uppercase hover:opacity-90 disabled:opacity-50"
+                    className="border border-[#241c16] bg-[#241c16] px-3.5 py-1.5 text-[13px] font-semibold tracking-[0.14em] text-[#faf5e8] uppercase hover:opacity-90 disabled:opacity-50"
                   >
                     Salva
                   </button>
                   <button
                     onClick={() => saveArticle("published")}
                     disabled={saving}
-                    className="border border-[#3f5a2c] bg-[#4c6b36] px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-white uppercase hover:opacity-90 disabled:opacity-50"
+                    className="border border-[#3f5a2c] bg-[#4c6b36] px-3.5 py-1.5 text-[13px] font-semibold tracking-[0.14em] text-white uppercase hover:opacity-90 disabled:opacity-50"
                   >
                     Pubblica
                   </button>
                   <button
                     onClick={() => saveArticle("draft")}
                     disabled={saving}
-                    className="border border-[#1d4ed8] bg-[#2563eb] px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-white uppercase hover:opacity-90 disabled:opacity-50"
+                    className="border border-[#1d4ed8] bg-[#2563eb] px-3.5 py-1.5 text-[13px] font-semibold tracking-[0.14em] text-white uppercase hover:opacity-90 disabled:opacity-50"
                   >
                     Archivia
                   </button>
@@ -326,7 +326,7 @@ export default function AdminPanel({
                     <button
                       onClick={deleteArticle}
                       disabled={saving}
-                      className="border border-[#991b1b] bg-[#b91c1c] px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-white uppercase hover:opacity-90 disabled:opacity-50"
+                      className="border border-[#991b1b] bg-[#b91c1c] px-3.5 py-1.5 text-[13px] font-semibold tracking-[0.14em] text-white uppercase hover:opacity-90 disabled:opacity-50"
                     >
                       Elimina
                     </button>
@@ -334,14 +334,14 @@ export default function AdminPanel({
                 </div>
                 <button
                   onClick={() => setForm(null)}
-                  className="text-[11px] font-semibold tracking-[0.14em] uppercase underline"
+                  className="text-[13px] font-semibold tracking-[0.14em] uppercase underline"
                 >
                   ← Torna alle pagine
                 </button>
               </div>
 
               {msg && (
-                <div className="border-b border-[#566b3f]/30 bg-[#eef3e6] px-4 py-2 text-sm text-[#2b211a]">
+                <div className="border-b border-[#4a5f34]/30 bg-[#eef3e6] px-4 py-2 text-sm text-[#241c16]">
                   {msg}
                 </div>
               )}
@@ -349,12 +349,12 @@ export default function AdminPanel({
               {/* Foglio di scrittura */}
               <div className="space-y-3 p-4 sm:p-6">
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  <label className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#574a3f]">
+                  <label className="text-[13px] font-semibold uppercase tracking-[0.12em] text-[#44392f]">
                     Pagina
                     <select
                       value={form.pageNumber}
                       onChange={(e) => setForm({ ...form, pageNumber: Number(e.target.value) })}
-                      className="mt-1 w-full border border-[#2b211a]/40 bg-white px-2 py-1.5 text-sm font-normal normal-case tracking-normal text-[#2b211a]"
+                      className="mt-1 w-full border border-[#241c16]/40 bg-white px-2 py-1.5 text-sm font-normal normal-case tracking-normal text-[#241c16]"
                     >
                       {PAGES.map((p) => (
                         <option key={p.n} value={p.n}>
@@ -363,12 +363,12 @@ export default function AdminPanel({
                       ))}
                     </select>
                   </label>
-                  <label className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#574a3f]">
+                  <label className="text-[13px] font-semibold uppercase tracking-[0.12em] text-[#44392f]">
                     Sezione
                     <select
                       value={form.category}
                       onChange={(e) => setForm({ ...form, category: e.target.value })}
-                      className="mt-1 w-full border border-[#2b211a]/40 bg-white px-2 py-1.5 text-sm font-normal normal-case tracking-normal text-[#2b211a]"
+                      className="mt-1 w-full border border-[#241c16]/40 bg-white px-2 py-1.5 text-sm font-normal normal-case tracking-normal text-[#241c16]"
                     >
                       {CATEGORIES.map((c) => (
                         <option key={c} value={c}>
@@ -377,12 +377,12 @@ export default function AdminPanel({
                       ))}
                     </select>
                   </label>
-                  <label className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#574a3f]">
+                  <label className="text-[13px] font-semibold uppercase tracking-[0.12em] text-[#44392f]">
                     Firma
                     <select
                       value={form.author}
                       onChange={(e) => setForm({ ...form, author: e.target.value })}
-                      className="mt-1 w-full border border-[#2b211a]/40 bg-white px-2 py-1.5 text-sm font-normal normal-case tracking-normal text-[#2b211a]"
+                      className="mt-1 w-full border border-[#241c16]/40 bg-white px-2 py-1.5 text-sm font-normal normal-case tracking-normal text-[#241c16]"
                     >
                       {AUTHORS.map((a) => (
                         <option key={a} value={a}>
@@ -391,12 +391,12 @@ export default function AdminPanel({
                       ))}
                     </select>
                   </label>
-                  <label className="flex items-end gap-2 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#574a3f]">
+                  <label className="flex items-end gap-2 pb-1.5 text-[13px] font-semibold uppercase tracking-[0.12em] text-[#44392f]">
                     <input
                       type="checkbox"
                       checked={form.isFeatured}
                       onChange={(e) => setForm({ ...form, isFeatured: e.target.checked })}
-                      className="h-4 w-4 accent-[#2b211a]"
+                      className="h-4 w-4 accent-[#241c16]"
                     />
                     In evidenza
                   </label>
@@ -407,7 +407,7 @@ export default function AdminPanel({
                   placeholder="Titolo dell'articolo..."
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
-                  className="headline w-full border-b border-[#2b211a]/30 bg-transparent py-2 text-2xl font-semibold text-[#2b211a] outline-none placeholder:text-[#2b211a]/35"
+                  className="headline w-full border-b border-[#241c16]/30 bg-transparent py-2 text-2xl font-semibold text-[#241c16] outline-none placeholder:text-[#241c16]/35"
                 />
 
                 <input
@@ -415,7 +415,7 @@ export default function AdminPanel({
                   placeholder="Sottotitolo / occhiello..."
                   value={form.subtitle}
                   onChange={(e) => setForm({ ...form, subtitle: e.target.value })}
-                  className="w-full border-b border-[#2b211a]/20 bg-transparent py-1.5 text-base italic text-[#3a2f27] outline-none placeholder:text-[#3a2f27]/40"
+                  className="w-full border-b border-[#241c16]/20 bg-transparent py-1.5 text-base italic text-[#2f251e] outline-none placeholder:text-[#2f251e]/40"
                 />
 
                 <input
@@ -423,7 +423,7 @@ export default function AdminPanel({
                   placeholder="URL immagine (es. /images/cer-spiegata-semplice.jpg)"
                   value={form.imageUrl}
                   onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
-                  className="w-full border border-[#2b211a]/25 bg-white px-2.5 py-1.5 text-sm text-[#2b211a] outline-none"
+                  className="w-full border border-[#241c16]/25 bg-white px-2.5 py-1.5 text-sm text-[#241c16] outline-none"
                 />
 
                 <textarea
@@ -431,7 +431,7 @@ export default function AdminPanel({
                   placeholder="Scrivi qui il testo dell'articolo..."
                   value={form.content}
                   onChange={(e) => setForm({ ...form, content: e.target.value })}
-                  className="w-full resize-y border border-[#2b211a]/30 bg-white p-4 font-serif text-[15px] leading-relaxed text-[#2b211a] outline-none"
+                  className="w-full resize-y border border-[#241c16]/30 bg-white p-4 font-serif text-[15px] leading-relaxed text-[#241c16] outline-none"
                 />
               </div>
             </div>
@@ -447,17 +447,17 @@ export default function AdminPanel({
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       onClick={() => setPaginaAttiva("tutte")}
-                      className={`border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] ${
+                      className={`border px-2.5 py-1 text-[12.5px] font-semibold uppercase tracking-[0.14em] ${
                         paginaAttiva === "tutte"
-                          ? "border-[#2b211a] bg-[#2b211a] text-[#faf5e8]"
-                          : "border-[#2b211a]/35 hover:border-[#2b211a]"
+                          ? "border-[#241c16] bg-[#241c16] text-[#faf5e8]"
+                          : "border-[#241c16]/35 hover:border-[#241c16]"
                       }`}
                     >
                       Tutti ({articles.length - bozze.length})
                     </button>
                     <button
                       onClick={() => setPaginaAttiva("archivio")}
-                      className={`border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] ${
+                      className={`border px-2.5 py-1 text-[12.5px] font-semibold uppercase tracking-[0.14em] ${
                         paginaAttiva === "archivio"
                           ? "border-[#1d4ed8] bg-[#2563eb] text-white"
                           : "border-[#2563eb] text-[#1d4ed8] hover:bg-[#eff6ff]"
@@ -467,7 +467,7 @@ export default function AdminPanel({
                     </button>
                     <button
                       onClick={() => openNew()}
-                      className="border border-[#3f5a2c] bg-[#4c6b36] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white hover:opacity-90"
+                      className="border border-[#3f5a2c] bg-[#4c6b36] px-3 py-1 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-white hover:opacity-90"
                     >
                       + Nuovo articolo
                     </button>
@@ -486,17 +486,17 @@ export default function AdminPanel({
                         onClick={() => setPaginaAttiva(p.n)}
                         className={`flex flex-col items-center justify-between border p-2 text-center transition-colors ${
                           active
-                            ? "border-[#2b211a] bg-[#2b211a] text-[#faf5e8]"
-                            : "border-[#2b211a]/30 bg-[#faf5e8] text-[#2b211a] hover:border-[#2b211a]"
+                            ? "border-[#241c16] bg-[#241c16] text-[#faf5e8]"
+                            : "border-[#241c16]/30 bg-[#faf5e8] text-[#241c16] hover:border-[#241c16]"
                         }`}
                       >
-                        <span className="text-[10px] font-semibold uppercase tracking-[0.12em] opacity-75">
+                        <span className="text-[12.5px] font-semibold uppercase tracking-[0.12em] opacity-75">
                           Pag. {p.n}
                         </span>
-                        <span className="mt-1 line-clamp-1 text-[11px] font-semibold">
+                        <span className="mt-1 line-clamp-1 text-[13px] font-semibold">
                           {p.name}
                         </span>
-                        <span className="mt-1 text-[10px] opacity-75">
+                        <span className="mt-1 text-[12.5px] opacity-75">
                           {count} {count === 1 ? "pezzo" : "pezzi"}
                         </span>
                       </button>
@@ -506,8 +506,8 @@ export default function AdminPanel({
               </div>
 
               {/* Elenco articoli della pagina selezionata */}
-              <div className="border-t border-[#2b211a]/25 pt-4">
-                <h4 className="eyebrow mb-2 text-[10px] text-[#574a3f]">
+              <div className="border-t border-[#241c16]/25 pt-4">
+                <h4 className="eyebrow mb-2 text-[12.5px] text-[#44392f]">
                   {paginaAttiva === "archivio"
                     ? "Archivio bozze e idee da sviluppare"
                     : paginaAttiva === "tutte"
@@ -515,7 +515,7 @@ export default function AdminPanel({
                       : `Articoli di Pagina ${paginaAttiva}`}
                 </h4>
                 {filtrati.length === 0 ? (
-                  <p className="border border-dashed border-[#2b211a]/30 bg-[#faf5e8]/60 p-4 text-sm italic text-[#574a3f]">
+                  <p className="border border-dashed border-[#241c16]/30 bg-[#faf5e8]/60 p-4 text-sm italic text-[#44392f]">
                     Nessun articolo in questa sezione. Clicca &laquo;+ Nuovo articolo&raquo; per iniziare.
                   </p>
                 ) : (
@@ -524,22 +524,22 @@ export default function AdminPanel({
                       <button
                         key={a.id}
                         onClick={() => openEdit(a)}
-                        className="flex flex-col items-start justify-between border border-[#2b211a]/30 bg-[#faf5e8] p-3 text-left transition-colors hover:border-[#2b211a] hover:bg-white"
+                        className="flex flex-col items-start justify-between border border-[#241c16]/30 bg-[#faf5e8] p-3 text-left transition-colors hover:border-[#241c16] hover:bg-white"
                       >
-                        <div className="flex w-full items-center justify-between gap-2 text-[10px] uppercase tracking-[0.12em] text-[#566b3f]">
+                        <div className="flex w-full items-center justify-between gap-2 text-[12.5px] uppercase tracking-[0.12em] text-[#4a5f34]">
                           <span>
                             Pag. {a.pageNumber} · {a.category}
                           </span>
                           {a.status === "draft" && (
-                            <span className="bg-[#2563eb] px-1.5 py-0.5 text-[9px] font-semibold text-white">
+                            <span className="bg-[#2563eb] px-1.5 py-0.5 text-[12px] font-semibold text-white">
                               Bozza
                             </span>
                           )}
                         </div>
-                        <p className="headline mt-1 text-sm font-semibold leading-snug text-[#2b211a]">
+                        <p className="headline mt-1 text-sm font-semibold leading-snug text-[#241c16]">
                           {a.title}
                         </p>
-                        <p className="mt-1 line-clamp-2 text-xs text-[#574a3f]">
+                        <p className="mt-1 line-clamp-2 text-xs text-[#44392f]">
                           {a.subtitle || a.content}
                         </p>
                       </button>
@@ -549,7 +549,7 @@ export default function AdminPanel({
               </div>
 
               {/* Mini-sito: accesso rapido alle pagine */}
-              <div className="border-t border-[#2b211a]/25 pt-4">
+              <div className="border-t border-[#241c16]/25 pt-4">
                 <h3 className="headline mb-2 text-base font-semibold uppercase tracking-[0.08em]">
                   Mini-sito · CER Camaiore
                 </h3>
@@ -566,7 +566,7 @@ export default function AdminPanel({
                     <button
                       key={nome}
                       onClick={() => setSezione("sito")}
-                      className="border border-[#2b211a]/35 bg-[#faf5e8] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#2b211a] hover:border-[#2b211a] hover:bg-[#2b211a] hover:text-[#faf5e8]"
+                      className="border border-[#241c16]/35 bg-[#faf5e8] px-3 py-1.5 text-[13px] font-semibold uppercase tracking-[0.12em] text-[#241c16] hover:border-[#241c16] hover:bg-[#241c16] hover:text-[#faf5e8]"
                     >
                       {nome}
                     </button>
@@ -574,7 +574,7 @@ export default function AdminPanel({
                 </div>
               </div>
               {/* Contatori CER: 4 caselle, salvate nel database */}
-              <div className="border-t border-[#2b211a]/25 pt-4">
+              <div className="border-t border-[#241c16]/25 pt-4">
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                   <h3 className="headline text-base font-semibold uppercase tracking-[0.08em]">
                     Contatori della Comunità
@@ -593,7 +593,7 @@ export default function AdminPanel({
                     <button
                       onClick={inviaContatori}
                       disabled={!contatori || salvandoContatori}
-                      className="disabled:opacity-50 border border-[#2b211a] bg-[#2b211a] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#faf5e8] hover:opacity-90"
+                      className="disabled:opacity-50 border border-[#241c16] bg-[#241c16] px-3 py-1 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#faf5e8] hover:opacity-90"
                     >
                       {salvandoContatori ? "Salvataggio…" : "Salva contatori"}
                     </button>
@@ -603,7 +603,7 @@ export default function AdminPanel({
                   {CAMPI_CONTATORI.map(({ chiave, etichetta }) => (
                     <label
                       key={chiave}
-                      className="border border-[#2b211a]/30 bg-[#faf5e8] p-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#574a3f]"
+                      className="border border-[#241c16]/30 bg-[#faf5e8] p-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-[#44392f]"
                     >
                       {etichetta}
                       <input
@@ -614,24 +614,24 @@ export default function AdminPanel({
                         onChange={(e) =>
                           setModifiche((prima) => ({ ...prima, [chiave]: e.target.value }))
                         }
-                        className="mt-1.5 w-full border border-[#2b211a]/30 bg-white px-2.5 py-1.5 text-base font-semibold normal-case tracking-normal text-[#2b211a] outline-none focus:border-[#2b211a]"
+                        className="mt-1.5 w-full border border-[#241c16]/30 bg-white px-2.5 py-1.5 text-base font-semibold normal-case tracking-normal text-[#241c16] outline-none focus:border-[#241c16]"
                       />
                     </label>
                   ))}
                 </div>
 
                 {/* Contatore automatico visite al sito */}
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border border-[#2b211a]/30 bg-[#faf5e8] p-3">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border border-[#241c16]/30 bg-[#faf5e8] p-3">
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#566b3f]">
+                    <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-[#4a5f34]">
                       Contatore visite del sito (automatico)
                     </p>
-                    <p className="mt-0.5 text-sm text-[#2b211a]">
+                    <p className="mt-0.5 text-sm text-[#241c16]">
                       Totale:{" "}
                       <strong>{visite ? visite.total.toLocaleString("it-IT") : "—"}</strong>{" "}
                       · Oggi:{" "}
                       <strong>{visite ? visite.today.toLocaleString("it-IT") : "—"}</strong>{" "}
-                      <span className="text-xs text-[#574a3f]">
+                      <span className="text-xs text-[#44392f]">
                         (1 visita per sessione di navigazione; visibile nel ticker e nei piè di pagina)
                       </span>
                     </p>
@@ -653,13 +653,13 @@ export default function AdminPanel({
                       value={visiteBase}
                       onChange={(e) => setVisiteBase(e.target.value)}
                       placeholder="Recupera storico..."
-                      className="w-36 border border-[#2b211a]/30 bg-white px-2 py-1 text-xs text-[#2b211a] outline-none focus:border-[#2b211a]"
+                      className="w-36 border border-[#241c16]/30 bg-white px-2 py-1 text-xs text-[#241c16] outline-none focus:border-[#241c16]"
                     />
                     <button
                       type="button"
                       onClick={salvaVisiteBase}
                       disabled={salvandoVisite || !visiteBase.trim()}
-                      className="border border-[#2b211a]/50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#2b211a] hover:bg-[#2b211a] hover:text-[#faf5e8] disabled:opacity-40"
+                      className="border border-[#241c16]/50 px-2.5 py-1 text-[12.5px] font-semibold uppercase tracking-[0.12em] text-[#241c16] hover:bg-[#241c16] hover:text-[#faf5e8] disabled:opacity-40"
                     >
                       {salvandoVisite ? "Salvataggio…" : "Imposta totale"}
                     </button>

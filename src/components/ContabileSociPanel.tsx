@@ -122,7 +122,7 @@ export default function ContabileSociPanel() {
     <div className="space-y-5">
       <div>
         <h3 className="headline text-base font-semibold uppercase tracking-[0.08em]">Contabile · Archivio soci (cassaforte)</h3>
-        <p className="mt-1 max-w-3xl text-sm leading-relaxed text-[#574a3f]">
+        <p className="mt-1 max-w-3xl text-sm leading-relaxed text-[#44392f]">
           Qui la Redazione custodisce i dati sensibili dei soci: <strong>IBAN e codice fiscale</strong> per i bonifici, oltre a POD ed email.
           In Contabile questi dati si consultano per pagare, ma si modificano solo da qui (o da un amministratore del Contabile).
           Il file di backup qui sotto è la copia da consegnare al prossimo incaricato a fine mandato: invialo via WhatsApp o su chiavetta, è un JSON.
@@ -130,36 +130,36 @@ export default function ContabileSociPanel() {
       </div>
 
       {error && <p role="alert" className="border-l-2 border-[#a31621] bg-[#a31621]/5 px-2 py-1.5 text-[13px] text-[#a31621]">{error}</p>}
-      {msg && <p role="status" className="border-l-2 border-[#566b3f] bg-[#eef3e6] px-2 py-1.5 text-[13px]">{msg}</p>}
+      {msg && <p role="status" className="border-l-2 border-[#4a5f34] bg-[#eef3e6] px-2 py-1.5 text-[13px]">{msg}</p>}
 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Cerca nome, POD, email, codice fiscale…"
-          className="w-full max-w-[340px] border border-[#2b211a]/40 bg-white px-2.5 py-1.5 text-sm"
+          className="w-full max-w-[340px] border border-[#241c16]/40 bg-white px-2.5 py-1.5 text-sm"
         />
         <div className="flex flex-wrap gap-2">
-          <button onClick={scaricaCsv} className="border border-[#2b211a]/40 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em]">
+          <button onClick={scaricaCsv} className="border border-[#241c16]/40 px-3 py-1.5 text-[12.5px] font-semibold uppercase tracking-[0.14em]">
             Esporta CSV soci
           </button>
-          <button onClick={openNew} className="border border-[#3f5a2c] bg-[#4c6b36] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
+          <button onClick={openNew} className="border border-[#3f5a2c] bg-[#4c6b36] px-3 py-1.5 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-white">
             + Nuovo socio
           </button>
         </div>
       </div>
 
       {loading ? (
-        <p className="text-sm italic text-[#574a3f]">Caricamento archivio…</p>
+        <p className="text-sm italic text-[#44392f]">Caricamento archivio…</p>
       ) : filtrati.length === 0 ? (
-        <p className="border border-dashed border-[#2b211a]/30 bg-[#faf5e8]/60 p-4 text-sm italic text-[#574a3f]">
+        <p className="border border-dashed border-[#241c16]/30 bg-[#faf5e8]/60 p-4 text-sm italic text-[#44392f]">
           Nessun socio in archivio: aggiungi il primo qui sopra, oppure ripristina un backup di Cantabile qui sotto.
         </p>
       ) : (
-        <div className="overflow-x-auto border border-[#2b211a]/30 bg-white">
+        <div className="overflow-x-auto border border-[#241c16]/30 bg-white">
           <table className="w-full min-w-[860px] border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-[#2b211a]/30 bg-[#f2ead6] text-[11px] uppercase tracking-wide text-[#574a3f]">
+              <tr className="border-b border-[#241c16]/30 bg-[#f2ead6] text-[13px] uppercase tracking-wide text-[#44392f]">
                 <th className="px-4 py-2.5 font-semibold">Socio</th>
                 <th className="px-4 py-2.5 font-semibold">Tipologia</th>
                 <th className="px-4 py-2.5 font-semibold">POD</th>
@@ -171,10 +171,10 @@ export default function ContabileSociPanel() {
             </thead>
             <tbody>
               {filtrati.map((m) => (
-                <tr key={m.id} className="border-b border-[#2b211a]/10 hover:bg-[#faf5e8]">
+                <tr key={m.id} className="border-b border-[#241c16]/10 hover:bg-[#faf5e8]">
                   <td className="px-4 py-3">
                     <p className="font-medium">{m.name}</p>
-                    <p className="text-[11px] text-[#574a3f]">{m.email ?? ""}</p>
+                    <p className="text-[13px] text-[#44392f]">{m.email ?? ""}</p>
                   </td>
                   <td className="px-4 py-3">{ROLE_LABELS[m.role]}</td>
                   <td className="px-4 py-3 text-[12px]">{m.pod ?? "—"}</td>
@@ -182,8 +182,8 @@ export default function ContabileSociPanel() {
                   <td className="px-4 py-3 text-[12px]">{m.codiceFiscale ?? "—"}</td>
                   <td className="px-4 py-3">{m.active ? "Attivo" : "Non attivo"}</td>
                   <td className="px-4 py-3 text-right">
-                    <button onClick={() => openEdit(m)} className="mr-2 border border-[#2b211a]/40 px-2 py-1 text-[10px] font-semibold uppercase">Modifica</button>
-                    <button onClick={() => elimina(m)} className="border border-[#a31621]/50 px-2 py-1 text-[10px] font-semibold uppercase text-[#a31621]">Elimina</button>
+                    <button onClick={() => openEdit(m)} className="mr-2 border border-[#241c16]/40 px-2 py-1 text-[12.5px] font-semibold uppercase">Modifica</button>
+                    <button onClick={() => elimina(m)} className="border border-[#a31621]/50 px-2 py-1 text-[12.5px] font-semibold uppercase text-[#a31621]">Elimina</button>
                   </td>
                 </tr>
               ))}
@@ -193,9 +193,9 @@ export default function ContabileSociPanel() {
       )}
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="border border-[#2b211a]/30 bg-[#faf5e8] p-4">
-          <h4 className="eyebrow text-[10px] text-[#566b3f]">Backup completo (passaggio di consegne)</h4>
-          <p className="mt-1 text-sm leading-relaxed text-[#574a3f]">
+        <div className="border border-[#241c16]/30 bg-[#faf5e8] p-4">
+          <h4 className="eyebrow text-[12.5px] text-[#4a5f34]">Backup completo (passaggio di consegne)</h4>
+          <p className="mt-1 text-sm leading-relaxed text-[#44392f]">
             Scarica un JSON con soci, riparti, quote e account (password solo come hash).
             Conservalo fuori dal sito e consegnalo al prossimo incaricato a fine mandato.
           </p>
@@ -203,15 +203,15 @@ export default function ContabileSociPanel() {
           <a
             href="/api/contabile/backup/export"
             download
-            className="mt-3 inline-block bg-[#2b211a] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#faf5e8]"
+            className="mt-3 inline-block bg-[#241c16] px-4 py-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#faf5e8]"
           >
             Scarica backup JSON
           </a>
         </div>
 
         <form onSubmit={ripristina} className="border border-[#a31621]/40 bg-white p-4">
-          <h4 className="eyebrow text-[10px] text-[#a31621]">Ripristina un backup (anche di Cantabile)</h4>
-          <p className="mt-1 text-sm leading-relaxed text-[#574a3f]">
+          <h4 className="eyebrow text-[12.5px] text-[#a31621]">Ripristina un backup (anche di Cantabile)</h4>
+          <p className="mt-1 text-sm leading-relaxed text-[#44392f]">
             Accetta i backup di Versilia Watt e quelli di Cantabile. <strong>Sostituisce tutti i dati attuali</strong>: scarica prima un backup di sicurezza.
           </p>
           <input
@@ -224,7 +224,7 @@ export default function ContabileSociPanel() {
             <input type="checkbox" checked={restoreConfirmed} onChange={(e) => setRestoreConfirmed(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#a31621]" />
             <span>Ho capito: il ripristino sostituisce soci, riparti e account attuali.</span>
           </label>
-          <button type="submit" disabled={restoring} className="mt-3 border border-[#a31621] bg-[#a31621] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-white disabled:opacity-50">
+          <button type="submit" disabled={restoring} className="mt-3 border border-[#a31621] bg-[#a31621] px-4 py-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-white disabled:opacity-50">
             {restoring ? "Ripristino…" : "Ripristina backup"}
           </button>
         </form>

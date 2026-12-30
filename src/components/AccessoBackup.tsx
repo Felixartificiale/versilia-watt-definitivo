@@ -10,7 +10,7 @@ export default function AccessoBackup({ passwordDaImpostare }: { passwordDaImpos
   const [aperto, setAperto] = useState(false);
 
   return (
-    <div className="mb-4 border-l-2 border-[#a31621] bg-[#a31621]/5 px-3 py-2 text-[14px] leading-snug text-[#3a2f27]">
+    <div className="mb-4 border-l-2 border-[#a31621] bg-[#a31621]/5 px-3 py-2 text-[14px] leading-snug text-[#2f251e]">
       <p>
         <strong>Questi file contengono solo i contenuti pubblici.</strong> Bozze e dati dei soci
         sono esclusi: per un backup completo entra come Redazione.
@@ -24,7 +24,7 @@ export default function AccessoBackup({ passwordDaImpostare }: { passwordDaImpos
         <button
           type="button"
           onClick={() => setAperto(true)}
-          className="mt-2 border border-[#2b211a] px-3 py-1.5 text-[10px] font-semibold tracking-[0.18em] uppercase hover:bg-[#2b211a] hover:text-[#faf5e8]"
+          className="mt-2 border border-[#241c16] px-3 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase hover:bg-[#241c16] hover:text-[#faf5e8]"
         >
           Entra come Redazione
         </button>

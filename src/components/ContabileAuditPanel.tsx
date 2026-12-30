@@ -29,7 +29,7 @@ function badgeClass(action: string) {
   ) {
     return "border-[#8a5a00]/50 bg-[#fef6e4] text-[#6b4500]";
   }
-  return "border-[#566b3f]/40 bg-[#eef3e6] text-[#2b211a]";
+  return "border-[#4a5f34]/40 bg-[#eef3e6] text-[#241c16]";
 }
 
 export default function ContabileAuditPanel() {
@@ -127,7 +127,7 @@ export default function ContabileAuditPanel() {
             .map(
               (r) => `<tr>
                 <td style="white-space:nowrap;">${escapeHtml(formatDateTime(r.createdAt))}</td>
-                <td><strong>${escapeHtml(r.actorName)}</strong><br/><span style="color:#574a3f;font-size:11px;">@${escapeHtml(r.actorUsername)} · ${escapeHtml(AUDIT_ACTOR_ROLE_LABELS[r.actorRole] ?? r.actorRole)}</span></td>
+                <td><strong>${escapeHtml(r.actorName)}</strong><br/><span style="color:#44392f;font-size:11px;">@${escapeHtml(r.actorUsername)} · ${escapeHtml(AUDIT_ACTOR_ROLE_LABELS[r.actorRole] ?? r.actorRole)}</span></td>
                 <td><strong>${escapeHtml(AUDIT_ACTION_LABELS[r.action] ?? r.action)}</strong></td>
                 <td>${escapeHtml(r.targetLabel ?? "—")}</td>
                 <td>${escapeHtml(r.details ?? "—")}</td>
@@ -141,18 +141,18 @@ export default function ContabileAuditPanel() {
   <meta charset="utf-8" />
   <title>Report Registro Operazioni Contabile — CER Camaiore</title>
   <style>
-    body { font-family: Georgia, "Times New Roman", serif; color: #2b211a; margin: 28px; font-size: 13px; }
-    header { border-bottom: 2px solid #2b211a; padding-bottom: 12px; margin-bottom: 16px; }
-    .eyebrow { font-family: system-ui, sans-serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #566b3f; margin: 0; }
+    body { font-family: Georgia, "Times New Roman", serif; color: #241c16; margin: 28px; font-size: 13px; }
+    header { border-bottom: 2px solid #241c16; padding-bottom: 12px; margin-bottom: 16px; }
+    .eyebrow { font-family: system-ui, sans-serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #4a5f34; margin: 0; }
     h1 { margin: 4px 0 6px; font-size: 22px; }
-    .meta { font-family: system-ui, sans-serif; font-size: 12px; color: #574a3f; margin: 2px 0; }
+    .meta { font-family: system-ui, sans-serif; font-size: 12px; color: #44392f; margin: 2px 0; }
     table { width: 100%; border-collapse: collapse; margin-top: 12px; font-family: system-ui, sans-serif; font-size: 12px; }
     th, td { border: 1px solid #c9bea6; padding: 6px 8px; text-align: left; vertical-align: top; }
-    th { background: #f2ead6; text-transform: uppercase; font-size: 10px; letter-spacing: 0.1em; color: #574a3f; }
+    th { background: #f2ead6; text-transform: uppercase; font-size: 10px; letter-spacing: 0.1em; color: #44392f; }
     tr:nth-child(even) td { background: #faf7f0; }
-    footer { margin-top: 28px; padding-top: 12px; border-top: 1px solid #2b211a; font-family: system-ui, sans-serif; font-size: 11px; color: #574a3f; display: flex; justify-content: space-between; }
+    footer { margin-top: 28px; padding-top: 12px; border-top: 1px solid #241c16; font-family: system-ui, sans-serif; font-size: 11px; color: #44392f; display: flex; justify-content: space-between; }
     .firma { margin-top: 32px; display: flex; justify-content: space-between; gap: 40px; font-family: system-ui, sans-serif; font-size: 12px; }
-    .firma div { flex: 1; border-top: 1px solid #2b211a; padding-top: 6px; }
+    .firma div { flex: 1; border-top: 1px solid #241c16; padding-top: 6px; }
     @media print { body { margin: 12mm; } button { display: none; } }
   </style>
 </head>
@@ -196,7 +196,7 @@ export default function ContabileAuditPanel() {
           <h3 className="headline text-base font-semibold uppercase tracking-[0.08em]">
             Contabile · Registro operazioni (Report per il Consiglio)
           </h3>
-          <p className="mt-1 max-w-3xl text-sm leading-relaxed text-[#574a3f]">
+          <p className="mt-1 max-w-3xl text-sm leading-relaxed text-[#44392f]">
             Registro cronologico <strong>non cancellabile dagli operatori</strong>: annota accessi, cambi password,
             inserimenti e modifiche ai soci, riparti salvati/eliminati ed esportazioni CSV dei bonifici.
             Usa i filtri per preparare il report da stampare o consegnare al Consiglio Direttivo.
@@ -209,21 +209,21 @@ export default function ContabileAuditPanel() {
               setLoading(true);
               load();
             }}
-            className="border border-[#2b211a]/40 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em]"
+            className="border border-[#241c16]/40 px-3 py-1.5 text-[12.5px] font-semibold uppercase tracking-[0.14em]"
           >
             Aggiorna
           </button>
           <button
             type="button"
             onClick={scaricaCsv}
-            className="border border-[#2b211a]/40 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em]"
+            className="border border-[#241c16]/40 px-3 py-1.5 text-[12.5px] font-semibold uppercase tracking-[0.14em]"
           >
             Esporta CSV
           </button>
           <button
             type="button"
             onClick={stampaReport}
-            className="border border-[#2b211a] bg-[#2b211a] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#faf5e8]"
+            className="border border-[#241c16] bg-[#241c16] px-3 py-1.5 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#faf5e8]"
           >
             Stampa report Consiglio
           </button>
@@ -236,8 +236,8 @@ export default function ContabileAuditPanel() {
         </p>
       )}
 
-      <div className="grid gap-3 border border-[#2b211a]/25 bg-[#faf5e8] p-3 sm:grid-cols-2 lg:grid-cols-4">
-        <label className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#574a3f]">
+      <div className="grid gap-3 border border-[#241c16]/25 bg-[#faf5e8] p-3 sm:grid-cols-2 lg:grid-cols-4">
+        <label className="block text-[12.5px] font-semibold uppercase tracking-[0.06em] text-[#44392f]">
           Operatore
           <select
             value={actorFilter}
@@ -245,7 +245,7 @@ export default function ContabileAuditPanel() {
               setLoading(true);
               setActorFilter(e.target.value);
             }}
-            className="mt-1 w-full border border-[#2b211a]/35 bg-white px-2 py-1.5 text-sm font-normal normal-case tracking-normal text-[#2b211a]"
+            className="mt-1 w-full border border-[#241c16]/35 bg-white px-2 py-1.5 text-sm font-normal normal-case tracking-normal text-[#241c16]"
           >
             <option value="">Tutti gli operatori</option>
             {actors.map(([username, label]) => (
@@ -255,7 +255,7 @@ export default function ContabileAuditPanel() {
             ))}
           </select>
         </label>
-        <label className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#574a3f]">
+        <label className="block text-[12.5px] font-semibold uppercase tracking-[0.06em] text-[#44392f]">
           Operazione
           <select
             value={actionFilter}
@@ -263,7 +263,7 @@ export default function ContabileAuditPanel() {
               setLoading(true);
               setActionFilter(e.target.value);
             }}
-            className="mt-1 w-full border border-[#2b211a]/35 bg-white px-2 py-1.5 text-sm font-normal normal-case tracking-normal text-[#2b211a]"
+            className="mt-1 w-full border border-[#241c16]/35 bg-white px-2 py-1.5 text-sm font-normal normal-case tracking-normal text-[#241c16]"
           >
             <option value="">Tutte le operazioni</option>
             {Object.entries(AUDIT_ACTION_LABELS).map(([key, label]) => (
@@ -273,7 +273,7 @@ export default function ContabileAuditPanel() {
             ))}
           </select>
         </label>
-        <label className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#574a3f]">
+        <label className="block text-[12.5px] font-semibold uppercase tracking-[0.06em] text-[#44392f]">
           Dal
           <input
             type="date"
@@ -282,10 +282,10 @@ export default function ContabileAuditPanel() {
               setLoading(true);
               setFromDate(e.target.value);
             }}
-            className="mt-1 w-full border border-[#2b211a]/35 bg-white px-2 py-1.5 text-sm font-normal normal-case tracking-normal text-[#2b211a]"
+            className="mt-1 w-full border border-[#241c16]/35 bg-white px-2 py-1.5 text-sm font-normal normal-case tracking-normal text-[#241c16]"
           />
         </label>
-        <label className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#574a3f]">
+        <label className="block text-[12.5px] font-semibold uppercase tracking-[0.06em] text-[#44392f]">
           Al
           <input
             type="date"
@@ -294,22 +294,22 @@ export default function ContabileAuditPanel() {
               setLoading(true);
               setToDate(e.target.value);
             }}
-            className="mt-1 w-full border border-[#2b211a]/35 bg-white px-2 py-1.5 text-sm font-normal normal-case tracking-normal text-[#2b211a]"
+            className="mt-1 w-full border border-[#241c16]/35 bg-white px-2 py-1.5 text-sm font-normal normal-case tracking-normal text-[#241c16]"
           />
         </label>
       </div>
 
       {loading ? (
-        <p className="text-sm italic text-[#574a3f]">Caricamento registro operazioni…</p>
+        <p className="text-sm italic text-[#44392f]">Caricamento registro operazioni…</p>
       ) : entries.length === 0 ? (
-        <p className="border border-dashed border-[#2b211a]/30 bg-[#faf5e8]/60 p-4 text-sm italic text-[#574a3f]">
+        <p className="border border-dashed border-[#241c16]/30 bg-[#faf5e8]/60 p-4 text-sm italic text-[#44392f]">
           Nessuna operazione registrata con i filtri attuali. Le prossime azioni in Contabile e in cassaforte appariranno automaticamente qui.
         </p>
       ) : (
-        <div className="max-h-[420px] overflow-auto border border-[#2b211a]/30 bg-white">
+        <div className="max-h-[420px] overflow-auto border border-[#241c16]/30 bg-white">
           <table className="w-full min-w-[880px] border-collapse text-left text-sm">
             <thead className="sticky top-0 bg-[#f2ead6]">
-              <tr className="border-b border-[#2b211a]/30 text-[11px] uppercase tracking-wide text-[#574a3f]">
+              <tr className="border-b border-[#241c16]/30 text-[13px] uppercase tracking-wide text-[#44392f]">
                 <th className="px-3 py-2.5 font-semibold">Data e ora</th>
                 <th className="px-3 py-2.5 font-semibold">Operatore</th>
                 <th className="px-3 py-2.5 font-semibold">Operazione</th>
@@ -319,25 +319,25 @@ export default function ContabileAuditPanel() {
             </thead>
             <tbody>
               {entries.map((r) => (
-                <tr key={r.id} className="border-b border-[#2b211a]/10 hover:bg-[#faf5e8]">
-                  <td className="whitespace-nowrap px-3 py-2.5 text-[12px] text-[#574a3f]">
+                <tr key={r.id} className="border-b border-[#241c16]/10 hover:bg-[#faf5e8]">
+                  <td className="whitespace-nowrap px-3 py-2.5 text-[12px] text-[#44392f]">
                     {formatDateTime(r.createdAt)}
                   </td>
                   <td className="px-3 py-2.5">
                     <p className="font-medium">{r.actorName}</p>
-                    <p className="text-[11px] text-[#574a3f]">
+                    <p className="text-[13px] text-[#44392f]">
                       @{r.actorUsername} · {AUDIT_ACTOR_ROLE_LABELS[r.actorRole] ?? r.actorRole}
                     </p>
                   </td>
                   <td className="px-3 py-2.5">
                     <span
-                      className={`inline-block border px-2 py-0.5 text-[11px] font-semibold ${badgeClass(r.action)}`}
+                      className={`inline-block border px-2 py-0.5 text-[13px] font-semibold ${badgeClass(r.action)}`}
                     >
                       {AUDIT_ACTION_LABELS[r.action] ?? r.action}
                     </span>
                   </td>
                   <td className="px-3 py-2.5 font-medium">{r.targetLabel ?? "—"}</td>
-                  <td className="px-3 py-2.5 text-[12px] text-[#3a2f27]">{r.details ?? "—"}</td>
+                  <td className="px-3 py-2.5 text-[12px] text-[#2f251e]">{r.details ?? "—"}</td>
                 </tr>
               ))}
             </tbody>

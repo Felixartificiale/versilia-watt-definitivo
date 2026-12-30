@@ -15,7 +15,7 @@ const paragrafi = (testo: string) =>
 
 function Firma({ a }: { a: Article }) {
   return (
-    <p className="eyebrow [font-size:1.15cqw] text-[#574a3f]">
+    <p className="eyebrow [font-size:12px] text-[#44392f]">
       di {a.author} · {readingTime(a.content)}′
     </p>
   );
@@ -25,20 +25,20 @@ function Firma({ a }: { a: Article }) {
 // come un quotidiano, con i testi su colonne che riempiono il foglio.
 export default function PaginaCer({ apertura, spalla, onOpenArticle }: Props) {
   return (
-    <div className="mt-[1.3cqw] flex min-h-0 flex-1 flex-col overflow-hidden">
+    <div className="mt-5 flex flex-1 flex-col">
       <article
         className="group cursor-pointer"
         data-articolo={apertura.id}
         onClick={() => onOpenArticle(apertura)}
       >
         <div className="text-center">
-          <h2 className="headline [font-size:4.9cqw] leading-[1.02] font-semibold text-balance group-hover:underline">
+          <h2 className="headline [font-size:28px] leading-[1.02] font-semibold text-balance group-hover:underline">
             {apertura.title}
           </h2>
-          <p className="mx-auto mt-[0.7cqw] max-w-[88%] [font-size:2.1cqw] leading-snug italic text-balance text-[#3a2f27]">
+          <p className="mx-auto mt-[0.7cqw] max-w-[88%] [font-size:17px] leading-snug italic text-balance text-[#2f251e]">
             {apertura.subtitle}
           </p>
-          <div className="mt-[0.8cqw] border-y border-[#2b211a]/40 py-[0.4cqw]">
+          <div className="mt-[0.8cqw] border-y border-[#241c16]/40 py-[0.4cqw]">
             <Firma a={apertura} />
           </div>
         </div>
@@ -46,10 +46,10 @@ export default function PaginaCer({ apertura, spalla, onOpenArticle }: Props) {
           <img
             src={apertura.imageUrl}
             alt={apertura.title}
-            className="np-photo mt-[1.1cqw] h-[37cqw] w-full object-cover object-[50%_65%]"
+            className="np-photo mt-[1.1cqw] aspect-[16/7] max-h-[260px] w-full object-cover object-[50%_65%]"
           />
         )}
-        <div className="np-colonne mt-[1.9cqw] columns-3 [font-size:1.72cqw] leading-[1.36]">
+        <div className="np-colonne mt-[1.9cqw] columns-3 [font-size:15px] leading-[1.36]">
           {paragrafi(apertura.content).map((p, i) => (
             <p key={i} className={i === 0 ? "drop-cap" : "indent-[1.4em]"}>
               {p}
@@ -65,13 +65,13 @@ export default function PaginaCer({ apertura, spalla, onOpenArticle }: Props) {
         data-articolo={spalla.id}
         onClick={() => onOpenArticle(spalla)}
       >
-        <h3 className="headline [font-size:3.1cqw] leading-tight font-semibold group-hover:underline">
+        <h3 className="headline [font-size:21px] leading-tight font-semibold group-hover:underline">
           {spalla.title}
         </h3>
-        <p className="mt-[0.3cqw] [font-size:1.75cqw] leading-snug italic text-[#3a2f27]">
+        <p className="mt-[0.3cqw] [font-size:15px] leading-snug italic text-[#2f251e]">
           {spalla.subtitle}
         </p>
-        <div className="np-colonne mt-[0.8cqw] columns-2 [font-size:1.72cqw] leading-[1.36]">
+        <div className="np-colonne mt-[0.8cqw] columns-2 [font-size:15px] leading-[1.36]">
           {paragrafi(spalla.content).map((p, i) => (
             <p key={i} className={i === 0 ? "" : "indent-[1.4em]"}>
               {p}

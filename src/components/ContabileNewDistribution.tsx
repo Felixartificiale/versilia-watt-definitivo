@@ -247,7 +247,7 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
   };
 
   const inputClass =
-    "mt-1 w-full border border-[#2b211a]/40 bg-white px-2.5 py-1.5 text-sm text-[#2b211a] outline-none focus:border-[#2b211a]";
+    "mt-1 w-full border border-[#241c16]/40 bg-white px-2.5 py-1.5 text-sm text-[#241c16] outline-none focus:border-[#241c16]";
 
   const gseControllo = parseLocalizedNumber(grossAmount || "0");
   const diffCelleCents =
@@ -264,16 +264,16 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
     <form onSubmit={salva} className="space-y-5">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <label className="block">
-          <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]">Titolo *</span>
+          <span className="text-[12.5px] font-semibold tracking-[0.07em] uppercase text-[#44392f]">Titolo *</span>
           <input value={title} onChange={(e) => setTitle(e.target.value)} required placeholder="Riparto GSE — trimestre" className={inputClass} />
         </label>
         <label className="block">
-          <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]">Periodo di competenza *</span>
+          <span className="text-[12.5px] font-semibold tracking-[0.07em] uppercase text-[#44392f]">Periodo di competenza *</span>
           <input value={referencePeriod} onChange={(e) => setReferencePeriod(e.target.value)} required placeholder="Gen–Mar 2026" className={inputClass} />
         </label>
         {isCells ? (
           <label className="block sm:col-span-2">
-            <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]">
+            <span className="text-[12.5px] font-semibold tracking-[0.07em] uppercase text-[#44392f]">
               Totale GSE complessivo di controllo (€, facoltativo)
             </span>
             <input
@@ -287,11 +287,11 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
         ) : (
           <>
             <label className="block">
-              <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]">Importo GSE (€) *</span>
+              <span className="text-[12.5px] font-semibold tracking-[0.07em] uppercase text-[#44392f]">Importo GSE (€) *</span>
               <input inputMode="decimal" value={grossAmount} onChange={(e) => setGrossAmount(e.target.value)} required placeholder="1.000,00" className={inputClass} />
             </label>
             <label className="block">
-              <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]">Accantonamento (%)</span>
+              <span className="text-[12.5px] font-semibold tracking-[0.07em] uppercase text-[#44392f]">Accantonamento (%)</span>
               <input inputMode="decimal" value={reservePercent} onChange={(e) => setReservePercent(e.target.value)} className={inputClass} />
             </label>
           </>
@@ -300,7 +300,7 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
 
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="block">
-          <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]">Criterio di riparto</span>
+          <span className="text-[12.5px] font-semibold tracking-[0.07em] uppercase text-[#44392f]">Criterio di riparto</span>
           <select value={method} onChange={(e) => setMethod(e.target.value as DistributionMethod)} className={inputClass}>
             {(Object.keys(METHOD_LABELS) as DistributionMethod[]).map((m) => (
               <option key={m} value={m}>{METHOD_LABELS[m]}</option>
@@ -308,24 +308,24 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
           </select>
         </label>
         <label className="block">
-          <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]">Data di erogazione (facoltativa)</span>
+          <span className="text-[12.5px] font-semibold tracking-[0.07em] uppercase text-[#44392f]">Data di erogazione (facoltativa)</span>
           <input type="date" value={paymentDate} onChange={(e) => setPaymentDate(e.target.value)} className={inputClass} />
         </label>
       </div>
 
       {isSplit6040 && (
-        <label className="flex cursor-pointer items-start gap-3 border border-[#566b3f]/40 bg-[#eef3e6]/70 p-3">
+        <label className="flex cursor-pointer items-start gap-3 border border-[#4a5f34]/40 bg-[#eef3e6]/70 p-3">
           <input
             type="checkbox"
             checked={prosumerAlsoConsumer}
             onChange={(e) => setProsumerAlsoConsumer(e.target.checked)}
-            className="mt-0.5 h-4 w-4 accent-[#566b3f]"
+            className="mt-0.5 h-4 w-4 accent-[#4a5f34]"
           />
           <span>
-            <span className="block text-sm font-medium text-[#2b211a]">
+            <span className="block text-sm font-medium text-[#241c16]">
               Includi i Prosumer anche nella quota Consumatori (40%)
             </span>
-            <span className="mt-0.5 block text-[12px] leading-relaxed text-[#3a2f27]">
+            <span className="mt-0.5 block text-[12px] leading-relaxed text-[#2f251e]">
               Di default il <strong>Prosumer</strong> partecipa solo alla quota Produttori (<strong>60%</strong>), perché immette in rete l&apos;esubero al netto del proprio autoconsumo in bolletta. Spunta questa casella solo se il regolamento CER prevede che il Prosumer riceva anche una quota del 40%.
             </span>
           </span>
@@ -333,7 +333,7 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
       )}
 
       <label className="block">
-        <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]">Note</span>
+        <span className="text-[12.5px] font-semibold tracking-[0.07em] uppercase text-[#44392f]">Note</span>
         <textarea rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} className={`${inputClass} resize-none`} />
       </label>
 
@@ -344,21 +344,21 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
               <h3 className="headline text-sm font-semibold uppercase tracking-[0.08em]">
                 Celle di autoconsumo ({cells.length})
               </h3>
-              <p className="mt-0.5 text-[12px] text-[#574a3f]">
+              <p className="mt-0.5 text-[12px] text-[#44392f]">
                 Per ogni cella inserisci il totale pagato dal GSE, la percentuale spettante (es. 100%), spunta <strong>60 e 40</strong> e collega il produttore ai consumatori di quella cella.
               </p>
             </div>
             <button
               type="button"
               onClick={addCell}
-              className="border border-[#3f5a2c] bg-[#4c6b36] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white"
+              className="border border-[#3f5a2c] bg-[#4c6b36] px-3 py-1.5 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-white"
             >
               + Aggiungi cella
             </button>
           </div>
 
           {attivi.length === 0 ? (
-            <p className="border border-dashed border-[#2b211a]/30 bg-[#faf5e8]/60 p-4 text-sm italic text-[#574a3f]">
+            <p className="border border-dashed border-[#241c16]/30 bg-[#faf5e8]/60 p-4 text-sm italic text-[#44392f]">
               Nessun socio attivo: aggiungi i soci dalla scheda Soci (o dalla cassaforte in Redazione).
             </p>
           ) : (
@@ -369,19 +369,19 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
                 const candidatiConsumatori = attivi.filter((m) => m.id !== cell.producerId);
 
                 return (
-                  <div key={cell.id} className="border border-[#2b211a]/35 bg-white p-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2b211a]/15 pb-3">
+                  <div key={cell.id} className="border border-[#241c16]/35 bg-white p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#241c16]/15 pb-3">
                       <input
                         value={cell.name}
                         onChange={(e) => updateCell(cell.id, { name: e.target.value })}
                         placeholder={`Cella ${idx + 1}`}
-                        className="headline border-b border-transparent bg-transparent text-base font-semibold text-[#2b211a] outline-none focus:border-[#2b211a]"
+                        className="headline border-b border-transparent bg-transparent text-base font-semibold text-[#241c16] outline-none focus:border-[#241c16]"
                       />
                       {cells.length > 1 && (
                         <button
                           type="button"
                           onClick={() => removeCell(cell.id)}
-                          className="border border-[#a31621]/50 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a31621]"
+                          className="border border-[#a31621]/50 px-2 py-1 text-[12.5px] font-semibold uppercase tracking-[0.12em] text-[#a31621]"
                         >
                           Rimuovi cella
                         </button>
@@ -390,7 +390,7 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
 
                     <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                       <label className="block">
-                        <span className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#574a3f]">
+                        <span className="text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#44392f]">
                           Totale ricevuto dal GSE (€) *
                         </span>
                         <input
@@ -402,7 +402,7 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
                         />
                       </label>
                       <label className="block">
-                        <span className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#574a3f]">
+                        <span className="text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#44392f]">
                           Percentuale spettante (%) *
                         </span>
                         <input
@@ -414,7 +414,7 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
                         />
                       </label>
                       <label className="block">
-                        <span className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#574a3f]">
+                        <span className="text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#44392f]">
                           Quota consumatori
                         </span>
                         <select
@@ -430,21 +430,21 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
                           <option value="energy">Proporzionale ai kWh</option>
                         </select>
                       </label>
-                      <label className="flex cursor-pointer items-center gap-2.5 self-end border border-[#566b3f]/50 bg-[#eef3e6] px-3 py-2">
+                      <label className="flex cursor-pointer items-center gap-2.5 self-end border border-[#4a5f34]/50 bg-[#eef3e6] px-3 py-2">
                         <input
                           type="checkbox"
                           checked={cell.useSplit6040}
                           onChange={(e) => updateCell(cell.id, { useSplit6040: e.target.checked })}
-                          className="h-4 w-4 accent-[#566b3f]"
+                          className="h-4 w-4 accent-[#4a5f34]"
                         />
-                        <span className="text-sm font-semibold text-[#2b211a]">60 e 40</span>
+                        <span className="text-sm font-semibold text-[#241c16]">60 e 40</span>
                       </label>
                     </div>
 
                     <div className="mt-4 grid gap-4 lg:grid-cols-2">
                       <div>
                         <label className="block">
-                          <span className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#574a3f]">
+                          <span className="text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#44392f]">
                             Produttore / Prosumer della cella {cell.useSplit6040 ? "*" : "(facoltativo)"}
                           </span>
                           <select
@@ -477,7 +477,7 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
 
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#574a3f]">
+                          <span className="text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#44392f]">
                             Consumatori agganciati ({cell.consumerIds.length})
                           </span>
                           {candidatiConsumatori.length > 0 && (
@@ -493,15 +493,15 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
                                           .map((m) => m.id),
                                 })
                               }
-                              className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#566b3f] underline"
+                              className="text-[12.5px] font-semibold uppercase tracking-[0.12em] text-[#4a5f34] underline"
                             >
                               {cell.consumerIds.length > 0 ? "Deseleziona" : "Tutti i consumatori"}
                             </button>
                           )}
                         </div>
-                        <div className="mt-1 max-h-[160px] overflow-y-auto border border-[#2b211a]/25 bg-[#faf5e8]/60 p-2">
+                        <div className="mt-1 max-h-[160px] overflow-y-auto border border-[#241c16]/25 bg-[#faf5e8]/60 p-2">
                           {candidatiConsumatori.length === 0 ? (
-                            <p className="text-xs italic text-[#574a3f]">Nessun altro socio disponibile.</p>
+                            <p className="text-xs italic text-[#44392f]">Nessun altro socio disponibile.</p>
                           ) : (
                             <div className="grid gap-1 sm:grid-cols-2">
                               {candidatiConsumatori.map((m) => {
@@ -511,19 +511,19 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
                                     key={m.id}
                                     className={`flex cursor-pointer items-center gap-2 border px-2 py-1 text-xs ${
                                       checked
-                                        ? "border-[#566b3f] bg-[#eef3e6]"
-                                        : "border-transparent bg-white hover:border-[#2b211a]/25"
+                                        ? "border-[#4a5f34] bg-[#eef3e6]"
+                                        : "border-transparent bg-white hover:border-[#241c16]/25"
                                     }`}
                                   >
                                     <input
                                       type="checkbox"
                                       checked={checked}
                                       onChange={() => toggleCellConsumer(cell.id, m.id)}
-                                      className="h-3.5 w-3.5 accent-[#566b3f]"
+                                      className="h-3.5 w-3.5 accent-[#4a5f34]"
                                     />
                                     <span className="truncate">
                                       <strong>{m.name}</strong>{" "}
-                                      <span className="text-[#574a3f]">({ROLE_LABELS[m.role]})</span>
+                                      <span className="text-[#44392f]">({ROLE_LABELS[m.role]})</span>
                                     </span>
                                   </label>
                                 );
@@ -539,19 +539,19 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
                         {cellErr.reason}
                       </p>
                     ) : summary ? (
-                      <div className="mt-3 border-t border-[#566b3f]/25 bg-[#eef3e6]/70 px-3 py-2 text-xs text-[#2b211a]">
+                      <div className="mt-3 border-t border-[#4a5f34]/25 bg-[#eef3e6]/70 px-3 py-2 text-xs text-[#241c16]">
                         <span>
                           Spettante cella ({formatNumber(summary.sharePercent)}% di{" "}
                           {formatCurrency(summary.gseAmount)}):{" "}
                           <strong>{formatCurrency(summary.netAmount)}</strong>
                           {summary.reserveAmount > 0 && (
-                            <span className="text-[#574a3f]">
+                            <span className="text-[#44392f]">
                               {" "}
                               (trattenuto CER: {formatCurrency(summary.reserveAmount)})
                             </span>
                           )}
                         </span>
-                        <span className="mx-2 text-[#566b3f]">·</span>
+                        <span className="mx-2 text-[#4a5f34]">·</span>
                         {summary.producerName && (
                           <span>
                             {summary.useSplit6040 ? "Produttore 60%" : "Produttore"} (
@@ -578,7 +578,7 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
           )}
 
           {cellsPreview && (
-            <div className="border border-[#566b3f]/50 bg-[#eef3e6] p-4">
+            <div className="border border-[#4a5f34]/50 bg-[#eef3e6] p-4">
               <h3 className="headline text-sm font-semibold uppercase tracking-[0.08em]">
                 Anteprima riparto a celle
               </h3>
@@ -592,7 +592,7 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
                 <p
                   className={`mt-2 border-l-2 px-2.5 py-1 text-xs ${
                     diffCelleCents === 0
-                      ? "border-[#566b3f] bg-white/70 text-[#2b211a]"
+                      ? "border-[#4a5f34] bg-white/70 text-[#241c16]"
                       : "border-[#8a5a00] bg-[#fef6e4] text-[#6b4500]"
                   }`}
                 >
@@ -605,24 +605,24 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
               )}
               {cellsPreview.allocations.length > 0 && (
                 <div className="mt-3 max-h-[260px] overflow-y-auto">
-                  <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#574a3f]">
+                  <p className="mb-1 text-[12.5px] font-semibold uppercase tracking-[0.06em] text-[#44392f]">
                     Riepilogo bonifici per socio (consolidato tra tutte le celle)
                   </p>
                   {cellsPreview.allocations.map((a) => (
-                    <div key={a.memberId} className="flex items-center justify-between gap-3 border-t border-[#566b3f]/20 py-1.5 text-sm">
+                    <div key={a.memberId} className="flex items-center justify-between gap-3 border-t border-[#4a5f34]/20 py-1.5 text-sm">
                       <span>
                         {a.name}{" "}
-                        <span className="ml-1 border border-[#2b211a]/25 bg-white/70 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-[#574a3f]">
+                        <span className="ml-1 border border-[#241c16]/25 bg-white/70 px-1.5 py-0.5 text-[12.5px] uppercase tracking-wide text-[#44392f]">
                           {ROLE_LABELS[a.role]}
                         </span>
                       </span>
-                      <span className="text-[#574a3f]">{formatNumber(a.percentage)}%</span>
+                      <span className="text-[#44392f]">{formatNumber(a.percentage)}%</span>
                       <strong>{formatCurrency(a.amount)}</strong>
                     </div>
                   ))}
                 </div>
               )}
-              <p className="mt-2 text-[12px] text-[#574a3f]">
+              <p className="mt-2 text-[12px] text-[#44392f]">
                 La somma di ogni cella e il totale dei bonifici quadrano al centesimo. Se un socio partecipa a più celle, il suo bonifico somma tutte le sue quote.
               </p>
             </div>
@@ -635,44 +635,44 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
               <h3 className="headline text-sm font-semibold uppercase tracking-[0.08em]">
                 Soci beneficiari ({selezionati.length} selezionati)
               </h3>
-              <button type="button" onClick={selezionaTutti} className="border border-[#2b211a]/40 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em]">
+              <button type="button" onClick={selezionaTutti} className="border border-[#241c16]/40 px-2.5 py-1 text-[12.5px] font-semibold uppercase tracking-[0.14em]">
                 Seleziona tutti gli attivi
               </button>
             </div>
             {attivi.length === 0 ? (
-              <p className="border border-dashed border-[#2b211a]/30 bg-[#faf5e8]/60 p-4 text-sm italic text-[#574a3f]">
+              <p className="border border-dashed border-[#241c16]/30 bg-[#faf5e8]/60 p-4 text-sm italic text-[#44392f]">
                 Nessun socio attivo: aggiungi i soci dalla scheda Soci.
               </p>
             ) : (
-              <div className="max-h-[320px] overflow-y-auto border border-[#2b211a]/30 bg-white">
+              <div className="max-h-[320px] overflow-y-auto border border-[#241c16]/30 bg-white">
                 {attivi.map((m) => {
                   const scelta = scelte[m.id];
                   return (
-                    <div key={m.id} className="flex flex-wrap items-center gap-3 border-b border-[#2b211a]/10 px-3 py-2">
+                    <div key={m.id} className="flex flex-wrap items-center gap-3 border-b border-[#241c16]/10 px-3 py-2">
                       <label className="flex min-w-[220px] flex-1 cursor-pointer items-center gap-2.5">
-                        <input type="checkbox" checked={Boolean(scelta)} onChange={() => toggle(m)} className="h-4 w-4 accent-[#566b3f]" />
+                        <input type="checkbox" checked={Boolean(scelta)} onChange={() => toggle(m)} className="h-4 w-4 accent-[#4a5f34]" />
                         <span>
                           <span className="block text-sm font-medium">{m.name}</span>
-                          <span className="block text-[11px] text-[#574a3f]">{ROLE_LABELS[m.role]}{m.pod ? ` · POD ${m.pod}` : ""}</span>
+                          <span className="block text-[13px] text-[#44392f]">{ROLE_LABELS[m.role]}{m.pod ? ` · POD ${m.pod}` : ""}</span>
                         </span>
                       </label>
                       {scelta && (
                         <>
-                          <label className="text-[11px] uppercase tracking-wide text-[#574a3f]">
+                          <label className="text-[13px] uppercase tracking-wide text-[#44392f]">
                             kWh
                             <input
                               value={scelta.energyKwh}
                               onChange={(e) => setScelte((p) => ({ ...p, [m.id]: { ...p[m.id], energyKwh: e.target.value } }))}
-                              className="ml-1 w-24 border border-[#2b211a]/30 bg-white px-2 py-1 text-sm normal-case tracking-normal"
+                              className="ml-1 w-24 border border-[#241c16]/30 bg-white px-2 py-1 text-sm normal-case tracking-normal"
                             />
                           </label>
                           {method === "custom" && (
-                            <label className="text-[11px] uppercase tracking-wide text-[#574a3f]">
+                            <label className="text-[13px] uppercase tracking-wide text-[#44392f]">
                               Peso
                               <input
                                 value={scelta.customWeight}
                                 onChange={(e) => setScelte((p) => ({ ...p, [m.id]: { ...p[m.id], customWeight: e.target.value } }))}
-                                className="ml-1 w-20 border border-[#2b211a]/30 bg-white px-2 py-1 text-sm normal-case tracking-normal"
+                                className="ml-1 w-20 border border-[#241c16]/30 bg-white px-2 py-1 text-sm normal-case tracking-normal"
                               />
                             </label>
                           )}
@@ -686,7 +686,7 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
           </div>
 
           {preview && (
-            <div className="border border-[#566b3f]/50 bg-[#eef3e6] p-4">
+            <div className="border border-[#4a5f34]/50 bg-[#eef3e6] p-4">
               <h3 className="headline text-sm font-semibold uppercase tracking-[0.08em]">Anteprima</h3>
               <div className="mt-2 grid gap-2 text-sm sm:grid-cols-4">
                 <p>Lordo: <strong>{formatCurrency(preview.grossCents / 100)}</strong></p>
@@ -695,7 +695,7 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
                 <p>Beneficiari: <strong>{selezionati.length}</strong></p>
               </div>
               {isSplit6040 && (
-                <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1 border-t border-[#566b3f]/25 pt-2 text-[13px] text-[#3a2f27]">
+                <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1 border-t border-[#4a5f34]/25 pt-2 text-[13px] text-[#2f251e]">
                   <p>
                     Quota Produttori (60%): <strong>{formatCurrency(preview.producerPoolCents / 100)}</strong> ({preview.producerCount}{" "}
                     {preview.producerCount === 1 ? "socio" : "soci"})
@@ -715,19 +715,19 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
               )}
               <div className="mt-3 max-h-[240px] overflow-y-auto">
                 {preview.allocations.map((a) => (
-                  <div key={a.memberId} className="flex items-center justify-between gap-3 border-t border-[#566b3f]/20 py-1.5 text-sm">
+                  <div key={a.memberId} className="flex items-center justify-between gap-3 border-t border-[#4a5f34]/20 py-1.5 text-sm">
                     <span>
                       {a.name}{" "}
-                      <span className="ml-1 border border-[#2b211a]/25 bg-white/70 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-[#574a3f]">
+                      <span className="ml-1 border border-[#241c16]/25 bg-white/70 px-1.5 py-0.5 text-[12.5px] uppercase tracking-wide text-[#44392f]">
                         {ROLE_LABELS[a.role]}
                       </span>
                     </span>
-                    <span className="text-[#574a3f]">{formatNumber(a.percentage)}%</span>
+                    <span className="text-[#44392f]">{formatNumber(a.percentage)}%</span>
                     <strong>{formatCurrency(a.amount)}</strong>
                   </div>
                 ))}
               </div>
-              <p className="mt-2 text-[12px] text-[#574a3f]">
+              <p className="mt-2 text-[12px] text-[#44392f]">
                 La somma delle quote quadra al centesimo. Controlla IBAN e importi prima di salvare: lo storico conserva la fotografia dei dati al momento del riparto.
               </p>
             </div>
@@ -744,7 +744,7 @@ export default function ContabileNewDistribution({ members, onSaved, onNotify }:
       <button
         type="submit"
         disabled={saving || !canSave}
-        className="w-full bg-[#2b211a] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#faf5e8] disabled:opacity-50"
+        className="w-full bg-[#241c16] px-4 py-3 text-[13px] font-semibold uppercase tracking-[0.07em] text-[#faf5e8] disabled:opacity-50"
       >
         {saving ? "Salvataggio…" : "Salva riparto nello storico"}
       </button>

@@ -101,43 +101,43 @@ export default function ArticleLens({ articles, enabled, onOpen }: Props) {
       style={{ left, top, width: larghezza, maxHeight: altezza }}
       onMouseEnter={() => window.dispatchEvent(new Event("vw-lente-entra"))}
       onClick={() => { setStato(null); onOpen(articolo); }}
-      className="pointer-events-auto fixed z-[90] flex cursor-pointer flex-col overflow-hidden border-2 border-[#2b211a] bg-[#faf5e8] shadow-[0_26px_60px_rgba(20,15,10,0.45)]"
+      className="pointer-events-auto fixed z-[90] flex cursor-pointer flex-col overflow-hidden border-2 border-[#241c16] bg-[#faf5e8] shadow-[0_26px_60px_rgba(20,15,10,0.45)]"
     >
-      <div className="border-b border-[#2b211a]/25 px-4 pt-3 pb-2">
+      <div className="border-b border-[#241c16]/25 px-4 pt-3 pb-2">
         <div className="flex items-baseline justify-between gap-3">
-          <span className="eyebrow text-[9px] text-[#566b3f]">
+          <span className="eyebrow text-[12px] text-[#4a5f34]">
             {articolo.category} · pagina {articolo.pageNumber}
           </span>
-          <span className="text-[9px] font-semibold tracking-[0.16em] uppercase text-[#574a3f]">
+          <span className="text-[12px] font-semibold tracking-[0.06em] uppercase text-[#44392f]">
             Anteprima ingrandita
           </span>
         </div>
         <h3 className="headline mt-1 text-[22px] leading-[1.12] font-semibold">{articolo.title}</h3>
         {articolo.subtitle ? (
-          <p className="mt-1 text-[14px] leading-snug italic text-[#3a2f27]">{articolo.subtitle}</p>
+          <p className="mt-1 text-[14px] leading-snug italic text-[#2f251e]">{articolo.subtitle}</p>
         ) : null}
-        <p className="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-[#574a3f]">
+        <p className="mt-1.5 text-[12.5px] uppercase tracking-[0.14em] text-[#44392f]">
           {articolo.author} · {readingTime(articolo.content)}′ di lettura
         </p>
       </div>
 
-      <div className="overflow-hidden px-4 py-3 text-[15.5px] leading-[1.65] text-[#2b211a]">
+      <div className="overflow-hidden px-4 py-3 text-[15.5px] leading-[1.65] text-[#241c16]">
         {paragrafi.slice(0, 3).map((p, i) => (
           <p key={i} className={i > 0 ? "mt-2" : ""}>
             {p.length > 430 ? `${p.slice(0, 430)}…` : p}
           </p>
         ))}
-        <p className="mt-2 text-[12px] italic text-[#574a3f]">
+        <p className="mt-2 text-[12px] italic text-[#44392f]">
           Clicca l&apos;articolo per il testo completo.
         </p>
       </div>
 
       <div className="mt-auto px-3 pb-3">
-        <span className="flex w-full items-center justify-between gap-2 bg-[#566b3f] px-3 py-2.5 text-[11px] font-semibold tracking-[0.14em] uppercase text-[#faf5e8]">
+        <span className="flex w-full items-center justify-between gap-2 bg-[#4a5f34] px-3 py-2.5 text-[13px] font-semibold tracking-[0.14em] uppercase text-[#faf5e8]">
           Apri l&apos;articolo completo
           <span aria-hidden className="text-[14px]">→</span>
         </span>
-        <p className="mt-1 text-center text-[10px] text-[#574a3f] italic">
+        <p className="mt-1 text-center text-[12.5px] text-[#44392f] italic">
           clicca in un punto qualsiasi di questa scheda
         </p>
       </div>

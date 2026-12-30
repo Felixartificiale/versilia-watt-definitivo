@@ -17,7 +17,7 @@ interface Props {
 }
 
 const inputClass =
-  "mt-1 w-full border border-[#2b211a]/40 bg-white px-2.5 py-1.5 text-sm text-[#2b211a] outline-none focus:border-[#2b211a]";
+  "mt-1 w-full border border-[#241c16]/40 bg-white px-2.5 py-1.5 text-sm text-[#241c16] outline-none focus:border-[#241c16]";
 
 /**
  * La modale si monta già con i valori giusti: chi la usa passa una `key`
@@ -82,21 +82,21 @@ export default function ContabileMemberModal({
 
   return (
     <div
-      className="fixed inset-0 z-[120] flex items-center justify-center bg-[#2b211a]/75 p-3 sm:p-4"
+      className="fixed inset-0 z-[120] flex items-center justify-center bg-[#241c16]/75 p-3 sm:p-4"
       onClick={onClose}
     >
       <div
         className="paper-texture max-h-[92vh] w-full max-w-[640px] overflow-y-auto shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-[#2b211a]/25 px-5 py-3">
-          <p className="masthead text-[16px] text-[#2b211a]">
+        <div className="flex items-center justify-between border-b border-[#241c16]/25 px-5 py-3">
+          <p className="masthead text-[16px] text-[#241c16]">
             {member ? "Modifica socio" : "Nuovo socio"}
           </p>
           <button
             onClick={onClose}
             aria-label="Chiudi"
-            className="flex h-8 w-8 items-center justify-center border border-[#2b211a] bg-[#2b211a] text-base text-[#faf5e8]"
+            className="flex h-8 w-8 items-center justify-center border border-[#241c16] bg-[#241c16] text-base text-[#faf5e8]"
           >
             ×
           </button>
@@ -104,7 +104,7 @@ export default function ContabileMemberModal({
 
         <form onSubmit={salva} className="space-y-4 px-5 py-5">
           <label className="block">
-            <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]">
+            <span className="text-[12.5px] font-semibold tracking-[0.07em] uppercase text-[#44392f]">
               Nome e cognome *
             </span>
             <input value={name} onChange={(e) => setName(e.target.value)} required className={inputClass} />
@@ -112,18 +112,18 @@ export default function ContabileMemberModal({
 
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block">
-              <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]">Email</span>
+              <span className="text-[12.5px] font-semibold tracking-[0.07em] uppercase text-[#44392f]">Email</span>
               <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} />
             </label>
             <label className="block">
-              <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]">Codice POD</span>
+              <span className="text-[12.5px] font-semibold tracking-[0.07em] uppercase text-[#44392f]">Codice POD</span>
               <input value={pod} onChange={(e) => setPod(e.target.value)} placeholder="IT001E00000000" className={inputClass} />
             </label>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block">
-              <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]">IBAN (per bonifico)</span>
+              <span className="text-[12.5px] font-semibold tracking-[0.07em] uppercase text-[#44392f]">IBAN (per bonifico)</span>
               <input
                 value={iban}
                 onChange={(e) => setIban(e.target.value)}
@@ -133,7 +133,7 @@ export default function ContabileMemberModal({
               />
             </label>
             <label className="block">
-              <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]">Codice fiscale</span>
+              <span className="text-[12.5px] font-semibold tracking-[0.07em] uppercase text-[#44392f]">Codice fiscale</span>
               <input
                 value={codiceFiscale}
                 onChange={(e) => setCodiceFiscale(e.target.value)}
@@ -144,13 +144,13 @@ export default function ContabileMemberModal({
             </label>
           </div>
           {!puoDatiSensibili && (
-            <p className="border-l-2 border-[#566b3f] bg-[#566b3f]/5 px-2 py-1.5 text-[12px] text-[#3a2f27]">
+            <p className="border-l-2 border-[#4a5f34] bg-[#4a5f34]/5 px-2 py-1.5 text-[12px] text-[#2f251e]">
               IBAN e codice fiscale sono nella cassaforte della Redazione: qui li vedi, ma per modificarli serve la Redazione o un amministratore del Contabile.
             </p>
           )}
 
           <fieldset>
-            <legend className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]">
+            <legend className="text-[12.5px] font-semibold tracking-[0.07em] uppercase text-[#44392f]">
               Tipologia *
             </legend>
             <div className="mt-1.5 grid gap-2 sm:grid-cols-3">
@@ -161,8 +161,8 @@ export default function ContabileMemberModal({
                     key={r}
                     className={`flex cursor-pointer items-start gap-2.5 border px-3 py-2.5 transition-colors ${
                       selected
-                        ? "border-[#566b3f] bg-[#eef3e6]"
-                        : "border-[#2b211a]/30 bg-white hover:border-[#2b211a]/60"
+                        ? "border-[#4a5f34] bg-[#eef3e6]"
+                        : "border-[#241c16]/30 bg-white hover:border-[#241c16]/60"
                     }`}
                   >
                     <input
@@ -171,11 +171,11 @@ export default function ContabileMemberModal({
                       value={r}
                       checked={selected}
                       onChange={() => setRole(r)}
-                      className="mt-0.5 h-4 w-4 accent-[#566b3f]"
+                      className="mt-0.5 h-4 w-4 accent-[#4a5f34]"
                     />
                     <span>
                       <span className="block text-sm font-medium">{ROLE_LABELS[r]}</span>
-                      <span className="mt-0.5 block text-[11px] leading-snug text-[#574a3f]">
+                      <span className="mt-0.5 block text-[13px] leading-snug text-[#44392f]">
                         {ROLE_DESCRIPTIONS[r]}
                       </span>
                     </span>
@@ -186,22 +186,22 @@ export default function ContabileMemberModal({
           </fieldset>
 
           <label className="block">
-            <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]">
+            <span className="text-[12.5px] font-semibold tracking-[0.07em] uppercase text-[#44392f]">
               Energia condivisa abituale (kWh)
             </span>
             <input inputMode="decimal" value={energy} onChange={(e) => setEnergy(e.target.value)} placeholder="0,000" className={inputClass} />
           </label>
 
           <label className="block">
-            <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]">Note interne</span>
+            <span className="text-[12.5px] font-semibold tracking-[0.07em] uppercase text-[#44392f]">Note interne</span>
             <textarea rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} className={`${inputClass} resize-none`} />
           </label>
 
-          <label className="flex cursor-pointer items-start gap-3 border border-[#2b211a]/30 bg-white p-3">
-            <input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#566b3f]" />
+          <label className="flex cursor-pointer items-start gap-3 border border-[#241c16]/30 bg-white p-3">
+            <input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#4a5f34]" />
             <span>
               <span className="block text-sm font-medium">Socio attivo</span>
-              <span className="block text-[12px] text-[#574a3f]">I soci attivi vengono preselezionati nei nuovi riparti.</span>
+              <span className="block text-[12px] text-[#44392f]">I soci attivi vengono preselezionati nei nuovi riparti.</span>
             </span>
           </label>
 
@@ -211,11 +211,11 @@ export default function ContabileMemberModal({
             </p>
           )}
 
-          <div className="flex flex-col-reverse gap-2 border-t border-[#2b211a]/20 pt-4 sm:flex-row sm:justify-end">
-            <button type="button" onClick={onClose} className="border border-[#2b211a]/40 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em]">
+          <div className="flex flex-col-reverse gap-2 border-t border-[#241c16]/20 pt-4 sm:flex-row sm:justify-end">
+            <button type="button" onClick={onClose} className="border border-[#241c16]/40 px-4 py-2 text-[13px] font-semibold uppercase tracking-[0.14em]">
               Annulla
             </button>
-            <button type="submit" disabled={saving} className="bg-[#566b3f] px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#faf5e8] disabled:opacity-50">
+            <button type="submit" disabled={saving} className="bg-[#4a5f34] px-5 py-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#faf5e8] disabled:opacity-50">
               {saving ? "Salvataggio…" : member ? "Salva modifiche" : "Aggiungi socio"}
             </button>
           </div>

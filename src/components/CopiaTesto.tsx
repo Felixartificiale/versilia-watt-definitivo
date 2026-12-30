@@ -64,20 +64,20 @@ export default function CopiaTesto({ testo, nomeFile }: Props) {
         <button
           type="button"
           onClick={copia}
-          className="bg-[#566b3f] px-4 py-2.5 text-[10px] font-semibold tracking-[0.18em] uppercase text-[#faf5e8] hover:bg-[#3d4d2c]"
+          className="bg-[#4a5f34] px-4 py-2.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#faf5e8] hover:bg-[#3d4d2c]"
         >
           Copia tutto
         </button>
         <button
           type="button"
           onClick={scarica}
-          className="border border-[#2b211a]/50 px-4 py-2.5 text-[10px] font-semibold tracking-[0.18em] uppercase hover:border-[#2b211a]"
+          className="border border-[#241c16]/50 px-4 py-2.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase hover:border-[#241c16]"
         >
           Prova il download
         </button>
       </div>
       {esito && (
-        <p role="status" className="mt-2 border-l-2 border-[#566b3f] bg-[#566b3f]/5 px-2 py-1.5 text-[12px] text-[#3a2f27]">
+        <p role="status" className="mt-2 border-l-2 border-[#4a5f34] bg-[#4a5f34]/5 px-2 py-1.5 text-[12px] text-[#2f251e]">
           {esito}
         </p>
       )}
@@ -88,7 +88,7 @@ export default function CopiaTesto({ testo, nomeFile }: Props) {
         rows={16}
         spellCheck={false}
         onFocus={(e) => e.currentTarget.select()}
-        className="mt-3 w-full border border-[#2b211a]/40 bg-white/70 p-2 font-mono text-[11px] leading-snug text-[#2b211a]"
+        className="mt-3 w-full border border-[#241c16]/40 bg-white/70 p-2 font-mono text-[13px] leading-snug text-[#241c16]"
       />
     </div>
   );

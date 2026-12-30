@@ -111,12 +111,12 @@ export default function DepositoFile() {
   };
 
   if (accesso === null) {
-    return <p className="text-[14px] italic text-[#574a3f]">Verifica dell&apos;accesso…</p>;
+    return <p className="text-[14px] italic text-[#44392f]">Verifica dell&apos;accesso…</p>;
   }
 
   if (!accesso) {
     return (
-      <div className="border-l-2 border-[#a31621] bg-[#a31621]/5 px-3 py-3 text-[14px] leading-snug text-[#3a2f27]">
+      <div className="border-l-2 border-[#a31621] bg-[#a31621]/5 px-3 py-3 text-[14px] leading-snug text-[#2f251e]">
         <p>
           <strong>Deposito riservato alla Redazione.</strong> Entra con la password per vedere,
           caricare o eliminare i file.
@@ -124,7 +124,7 @@ export default function DepositoFile() {
         <button
           type="button"
           onClick={() => setLoginAperto(true)}
-          className="mt-2 border border-[#2b211a] px-3 py-1.5 text-[10px] font-semibold tracking-[0.18em] uppercase hover:bg-[#2b211a] hover:text-[#faf5e8]"
+          className="mt-2 border border-[#241c16] px-3 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase hover:bg-[#241c16] hover:text-[#faf5e8]"
         >
           Entra come Redazione
         </button>
@@ -156,13 +156,13 @@ export default function DepositoFile() {
           invia(e.dataTransfer.files[0]);
         }}
         className={`border-2 border-dashed px-4 py-8 text-center transition-colors ${
-          trascinando ? "border-[#566b3f] bg-[#566b3f]/10" : "border-[#2b211a]/40 bg-[#2b211a]/[0.02]"
+          trascinando ? "border-[#4a5f34] bg-[#4a5f34]/10" : "border-[#241c16]/40 bg-[#241c16]/[0.02]"
         }`}
       >
         <p className="headline text-[19px] font-semibold">
           {caricamento ? "Caricamento in corso…" : "Trascina qui un archivio"}
         </p>
-        <p className="mt-1 text-[13px] leading-snug text-[#3a2f27]">
+        <p className="mt-1 text-[13px] leading-snug text-[#2f251e]">
           oppure scegli un file dal computer. Ammessi: ZIP, TXT, JSON, MD, SQL, CSV, PNG, JPG, PDF —
           fino a 80 MB.
         </p>
@@ -171,7 +171,7 @@ export default function DepositoFile() {
             type="button"
             onClick={() => input.current?.click()}
             disabled={caricamento}
-            className="bg-[#566b3f] px-4 py-2.5 text-[10px] font-semibold tracking-[0.18em] uppercase text-[#faf5e8] hover:bg-[#3d4d2c] disabled:opacity-60"
+            className="bg-[#4a5f34] px-4 py-2.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#faf5e8] hover:bg-[#3d4d2c] disabled:opacity-60"
           >
             Scegli il file
           </button>
@@ -186,7 +186,7 @@ export default function DepositoFile() {
       </div>
 
       {messaggio && (
-        <p role="status" className="mt-3 border-l-2 border-[#566b3f] bg-[#566b3f]/5 px-3 py-2 text-[13px] text-[#3d4d2c]">
+        <p role="status" className="mt-3 border-l-2 border-[#4a5f34] bg-[#4a5f34]/5 px-3 py-2 text-[13px] text-[#3d4d2c]">
           {messaggio}
         </p>
       )}
@@ -198,16 +198,16 @@ export default function DepositoFile() {
 
       <h2 className="headline mt-7 text-[20px] font-semibold">File nel deposito ({file.length})</h2>
       {file.length === 0 ? (
-        <p className="mt-2 text-[14px] italic text-[#574a3f]">
+        <p className="mt-2 text-[14px] italic text-[#44392f]">
           Ancora nessun file caricato.
         </p>
       ) : (
-        <ul className="mt-3 divide-y divide-[#2b211a]/15 border-y border-[#2b211a]/25">
+        <ul className="mt-3 divide-y divide-[#241c16]/15 border-y border-[#241c16]/25">
           {file.map((f) => (
             <li key={f.nome} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
               <div className="min-w-0">
-                <p className="truncate font-mono text-[12px] text-[#2b211a]">{f.nome}</p>
-                <p className="text-[11px] text-[#574a3f]">
+                <p className="truncate font-mono text-[12px] text-[#241c16]">{f.nome}</p>
+                <p className="text-[13px] text-[#44392f]">
                   {peso(f.byte)} · caricato il {quando(f.data)}
                 </p>
               </div>
@@ -215,14 +215,14 @@ export default function DepositoFile() {
                 <button
                   type="button"
                   onClick={() => scarica(f.nome)}
-                  className="border border-[#2b211a]/45 px-2.5 py-1 text-[9px] font-semibold tracking-[0.14em] uppercase hover:border-[#2b211a]"
+                  className="border border-[#241c16]/45 px-2.5 py-1 text-[12px] font-semibold tracking-[0.14em] uppercase hover:border-[#241c16]"
                 >
                   Scarica
                 </button>
                 <button
                   type="button"
                   onClick={() => elimina(f.nome)}
-                  className="px-2 py-1 text-[9px] font-semibold tracking-[0.14em] uppercase text-[#a31621] underline underline-offset-4"
+                  className="px-2 py-1 text-[12px] font-semibold tracking-[0.14em] uppercase text-[#a31621] underline underline-offset-4"
                 >
                   Elimina
                 </button>
@@ -233,14 +233,14 @@ export default function DepositoFile() {
       )}
 
       <div className="mt-4 flex items-center justify-between gap-3">
-        <p className="text-[11px] leading-snug text-[#574a3f]">
-          I file finiscono in <code className="bg-[#2b211a]/10 px-1">uploads/</code> dentro il
+        <p className="text-[13px] leading-snug text-[#44392f]">
+          I file finiscono in <code className="bg-[#241c16]/10 px-1">uploads/</code> dentro il
           progetto, non su servizi esterni.
         </p>
         <button
           type="button"
           onClick={aggiorna}
-          className="shrink-0 text-[9px] font-semibold tracking-[0.14em] uppercase text-[#574a3f] underline underline-offset-4 hover:text-[#2b211a]"
+          className="shrink-0 text-[12px] font-semibold tracking-[0.14em] uppercase text-[#44392f] underline underline-offset-4 hover:text-[#241c16]"
         >
           Aggiorna elenco
         </button>

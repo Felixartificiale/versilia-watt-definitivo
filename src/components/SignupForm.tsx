@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 
 const FIELD =
-  "mt-1 w-full border border-[#2b211a]/40 bg-transparent px-3 py-2 text-[15px] outline-none placeholder:text-[#574a3f]/55 focus:border-[#2b211a]";
-const LABEL = "text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]";
+  "mt-1 w-full border border-[#241c16]/40 bg-transparent px-3 py-2 text-[15px] outline-none placeholder:text-[#44392f]/55 focus:border-[#241c16]";
+const LABEL = "text-[12.5px] font-semibold tracking-[0.07em] uppercase text-[#44392f]";
 
 export default function SignupForm() {
   const [name, setName] = useState("");
@@ -40,26 +40,26 @@ export default function SignupForm() {
 
   if (done) {
     return (
-      <div className="border border-[#2b211a]/40 p-6">
+      <div className="border border-[#241c16]/40 p-6">
         <p className="headline text-2xl font-semibold">Iscrizione completata</p>
-        <p className="mt-2 text-[15px] leading-relaxed text-[#3a2f27]">
+        <p className="mt-2 text-[15px] leading-relaxed text-[#2f251e]">
           Benvenuto nella Comunità Ecologica di Camaiore, {name.split(" ")[0]}.
           Riceverai il bollettino del sole e potrai partecipare alle assemblee.
         </p>
-        <p className="mt-2 text-[14px] text-[#574a3f] italic">
+        <p className="mt-2 text-[14px] text-[#44392f] italic">
           Il prossimo passo è portare una bolletta allo sportello: verificheremo
           insieme la tua utenza e l&apos;eventuale impianto.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           <Link
             href="/"
-            className="bg-[#566b3f] px-4 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#faf5e8] hover:bg-[#3d4d2c]"
+            className="bg-[#4a5f34] px-4 py-2.5 text-[12.5px] font-semibold tracking-[0.07em] uppercase text-[#faf5e8] hover:bg-[#3d4d2c]"
           >
             Torna al gazzettino
           </Link>
           <Link
             href="/attivita"
-            className="border border-[#2b211a]/50 px-4 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase hover:border-[#2b211a]"
+            className="border border-[#241c16]/50 px-4 py-2.5 text-[12.5px] font-semibold tracking-[0.07em] uppercase hover:border-[#241c16]"
           >
             Scopri le attività
           </Link>
@@ -118,11 +118,11 @@ export default function SignupForm() {
       <button
         type="submit"
         disabled={busy}
-        className="w-full bg-[#566b3f] px-4 py-3 text-[11px] font-semibold tracking-[0.2em] uppercase text-[#faf5e8] transition-colors hover:bg-[#3d4d2c] disabled:opacity-50"
+        className="w-full bg-[#4a5f34] px-4 py-3 text-[13px] font-semibold tracking-[0.07em] uppercase text-[#faf5e8] transition-colors hover:bg-[#3d4d2c] disabled:opacity-50"
       >
         {busy ? "Attendi..." : "Area riservata"}
       </button>
-      <p className="text-[11px] leading-snug text-[#574a3f]">
+      <p className="text-[13px] leading-snug text-[#44392f]">
         Iscrizione gratuita: non c&apos;è alcun costo annuale. Dati usati solo
         per la comunità, nessuna cessione a terzi.
       </p>

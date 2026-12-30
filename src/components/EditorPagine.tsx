@@ -74,8 +74,8 @@ export default function EditorPagine() {
   };
 
   const campo =
-    "mt-1 w-full border border-[#2b211a]/40 bg-white/70 px-3 py-2 text-[14px] outline-none focus:border-[#2b211a]";
-  const etichetta = "text-[10px] font-semibold tracking-[0.18em] uppercase text-[#574a3f]";
+    "mt-1 w-full border border-[#241c16]/40 bg-white/70 px-3 py-2 text-[14px] outline-none focus:border-[#241c16]";
+  const etichetta = "text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#44392f]";
 
   return (
     <div className="mt-4">
@@ -106,18 +106,18 @@ export default function EditorPagine() {
               className={campo}
             />
           </label>
-          <div className="mt-4 border-t border-[#2b211a]/20 pt-3">
-            <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#574a3f]">
+          <div className="mt-4 border-t border-[#241c16]/20 pt-3">
+            <p className="text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#44392f]">
               Sezioni della pagina ({sezioni.length})
             </p>
             {sezioni.length === 0 && (
-              <p className="mt-1 text-[12px] italic text-[#574a3f]">
+              <p className="mt-1 text-[12px] italic text-[#44392f]">
                 Questa pagina non ha sezioni interne: si modificano solo titolo e introduzione.
               </p>
             )}
             <div className="mt-2 space-y-3">
               {sezioni.map((sez, i) => (
-                <div key={i} className="border border-[#2b211a]/25 bg-white/50 p-3">
+                <div key={i} className="border border-[#241c16]/25 bg-white/50 p-3">
                   <div className="flex items-start justify-between gap-2">
                     <input
                       value={sez.h}
@@ -126,12 +126,12 @@ export default function EditorPagine() {
                         copia[i] = { ...copia[i], h: e.target.value };
                         setSezioni(copia);
                       }}
-                      className="w-full border border-[#2b211a]/30 bg-white px-2 py-1.5 text-[13px] font-semibold outline-none focus:border-[#2b211a]"
+                      className="w-full border border-[#241c16]/30 bg-white px-2 py-1.5 text-[13px] font-semibold outline-none focus:border-[#241c16]"
                     />
                     <button
                       type="button"
                       onClick={() => setSezioni(sezioni.filter((_, k) => k !== i))}
-                      className="shrink-0 text-[10px] font-semibold uppercase text-[#a31621] underline underline-offset-4"
+                      className="shrink-0 text-[12.5px] font-semibold uppercase text-[#a31621] underline underline-offset-4"
                     >
                       togli
                     </button>
@@ -146,7 +146,7 @@ export default function EditorPagine() {
                         copia[i].p[k] = e.target.value;
                         setSezioni(copia);
                       }}
-                      className="mt-2 w-full border border-[#2b211a]/25 bg-white px-2 py-1.5 text-[13px] leading-snug outline-none focus:border-[#2b211a]"
+                      className="mt-2 w-full border border-[#241c16]/25 bg-white px-2 py-1.5 text-[13px] leading-snug outline-none focus:border-[#241c16]"
                     />
                   ))}
                   <div className="mt-1 flex gap-3">
@@ -157,7 +157,7 @@ export default function EditorPagine() {
                         copia[i].p.push("");
                         setSezioni(copia);
                       }}
-                      className="text-[10px] font-semibold uppercase text-[#566b3f] underline underline-offset-4"
+                      className="text-[12.5px] font-semibold uppercase text-[#4a5f34] underline underline-offset-4"
                     >
                       + paragrafo
                     </button>
@@ -169,7 +169,7 @@ export default function EditorPagine() {
                           copia[i].p.pop();
                           setSezioni(copia);
                         }}
-                        className="text-[10px] font-semibold uppercase text-[#574a3f] underline underline-offset-4"
+                        className="text-[12.5px] font-semibold uppercase text-[#44392f] underline underline-offset-4"
                       >
                         − ultimo
                       </button>
@@ -181,7 +181,7 @@ export default function EditorPagine() {
             <button
               type="button"
               onClick={() => setSezioni([...sezioni, { h: "Nuova sezione", p: [""] }])}
-              className="mt-2 border border-[#1B4B8F]/50 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#1B4B8F] hover:border-[#1B4B8F]"
+              className="mt-2 border border-[#1B4B8F]/50 px-3 py-1.5 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#1B4B8F] hover:border-[#1B4B8F]"
             >
               + aggiungi sezione
             </button>
@@ -197,7 +197,7 @@ export default function EditorPagine() {
               type="button"
               onClick={salva}
               disabled={busy}
-              className="bg-[#1B4B8F] px-4 py-2.5 text-[10px] font-semibold tracking-[0.18em] uppercase text-white hover:bg-[#153a70] disabled:opacity-50"
+              className="bg-[#1B4B8F] px-4 py-2.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-white hover:bg-[#153a70] disabled:opacity-50"
             >
               {busy ? "Salvataggio…" : "Salva modifiche"}
             </button>
@@ -205,7 +205,7 @@ export default function EditorPagine() {
               href={`/${scelta}`}
               target="_blank"
               rel="noreferrer"
-              className="border border-[#2b211a]/40 px-3 py-2.5 text-[10px] font-semibold tracking-[0.16em] uppercase hover:border-[#2b211a]"
+              className="border border-[#241c16]/40 px-3 py-2.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase hover:border-[#241c16]"
             >
               Vedi la pagina
             </a>
@@ -214,7 +214,7 @@ export default function EditorPagine() {
       )}
 
       {msg && (
-        <p role="status" className="mt-3 border-l-2 border-[#566b3f] bg-[#566b3f]/5 px-3 py-2 text-[12px] text-[#3d4d2c]">
+        <p role="status" className="mt-3 border-l-2 border-[#4a5f34] bg-[#4a5f34]/5 px-3 py-2 text-[12px] text-[#3d4d2c]">
           {msg}
         </p>
       )}
@@ -224,7 +224,7 @@ export default function EditorPagine() {
         </p>
       )}
 
-      <p className="mt-3 text-[11px] leading-snug text-[#574a3f]">
+      <p className="mt-3 text-[13px] leading-snug text-[#44392f]">
         Si modificano <strong>titolo, introduzione, sezioni interne e riga di chiusura</strong>.
         Le modifiche vengono salvate nel database e sono visibili subito, anche online, senza
         dover ricaricare il progetto.

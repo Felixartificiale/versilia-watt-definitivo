@@ -94,14 +94,14 @@ export default function ContabileUsersPanel() {
     }
   };
 
-  const inputClass = "mt-1 w-full border border-[#2b211a]/40 bg-white px-2.5 py-1.5 text-sm outline-none focus:border-[#2b211a]";
+  const inputClass = "mt-1 w-full border border-[#241c16]/40 bg-white px-2.5 py-1.5 text-sm outline-none focus:border-[#241c16]";
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 className="headline text-base font-semibold uppercase tracking-[0.08em]">Contabile · Accessi (cassaforte)</h3>
-          <p className="mt-1 max-w-3xl text-sm leading-relaxed text-[#574a3f]">
+          <p className="mt-1 max-w-3xl text-sm leading-relaxed text-[#44392f]">
             Qui la Redazione crea gli account dei contabili: nome utente + password per entrare in <strong>/contabile</strong>.
             Quando una persona lascia l&apos;associazione, <strong>disattiva</strong> l&apos;account invece di eliminarlo: i suoi riparti restano nello storico.
             La password si comunica in un messaggio separato dal nome utente.
@@ -111,54 +111,54 @@ export default function ContabileUsersPanel() {
           href="/contabile"
           target="_blank"
           rel="noreferrer"
-          className="shrink-0 border border-[#2b211a] bg-[#2b211a] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#faf5e8]"
+          className="shrink-0 border border-[#241c16] bg-[#241c16] px-3 py-1.5 text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#faf5e8]"
         >
           Apri il Contabile ↗
         </a>
       </div>
 
       {error && <p role="alert" className="border-l-2 border-[#a31621] bg-[#a31621]/5 px-2 py-1.5 text-[13px] text-[#a31621]">{error}</p>}
-      {msg && <p role="status" className="border-l-2 border-[#566b3f] bg-[#eef3e6] px-2 py-1.5 text-[13px]">{msg}</p>}
+      {msg && <p role="status" className="border-l-2 border-[#4a5f34] bg-[#eef3e6] px-2 py-1.5 text-[13px]">{msg}</p>}
 
-      <form onSubmit={crea} className="border border-[#2b211a]/30 bg-[#faf5e8] p-4">
-        <h4 className="eyebrow text-[10px] text-[#566b3f]">Nuovo account contabile</h4>
+      <form onSubmit={crea} className="border border-[#241c16]/30 bg-[#faf5e8] p-4">
+        <h4 className="eyebrow text-[12.5px] text-[#4a5f34]">Nuovo account contabile</h4>
         <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <label className="block">
-            <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]">Nome utente *</span>
+            <span className="text-[12.5px] font-semibold tracking-[0.07em] uppercase text-[#44392f]">Nome utente *</span>
             <input value={username} onChange={(e) => setUsername(e.target.value)} required placeholder="es. marco.contabile" className={inputClass} />
           </label>
           <label className="block">
-            <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]">Nome della persona *</span>
+            <span className="text-[12.5px] font-semibold tracking-[0.07em] uppercase text-[#44392f]">Nome della persona *</span>
             <input value={displayName} onChange={(e) => setDisplayName(e.target.value)} required placeholder="Marco Rossi" className={inputClass} />
           </label>
           <label className="block">
-            <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]">Password *</span>
+            <span className="text-[12.5px] font-semibold tracking-[0.07em] uppercase text-[#44392f]">Password *</span>
             <input type="text" value={password} onChange={(e) => setPassword(e.target.value)} required placeholder="min. 10 caratteri" className={inputClass} />
           </label>
           <label className="block">
-            <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]">Ruolo</span>
+            <span className="text-[12.5px] font-semibold tracking-[0.07em] uppercase text-[#44392f]">Ruolo</span>
             <select value={role} onChange={(e) => setRole(e.target.value as "admin" | "operator")} className={inputClass}>
               <option value="operator">Operatore (contabile)</option>
               <option value="admin">Amministratore</option>
             </select>
           </label>
         </div>
-        <button type="submit" disabled={creating} className="mt-3 bg-[#2b211a] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#faf5e8] disabled:opacity-50">
+        <button type="submit" disabled={creating} className="mt-3 bg-[#241c16] px-4 py-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#faf5e8] disabled:opacity-50">
           {creating ? "Creazione…" : "Crea account"}
         </button>
       </form>
 
       {loading ? (
-        <p className="text-sm italic text-[#574a3f]">Caricamento account…</p>
+        <p className="text-sm italic text-[#44392f]">Caricamento account…</p>
       ) : users.length === 0 ? (
-        <p className="border border-dashed border-[#2b211a]/30 bg-[#faf5e8]/60 p-4 text-sm italic text-[#574a3f]">
+        <p className="border border-dashed border-[#241c16]/30 bg-[#faf5e8]/60 p-4 text-sm italic text-[#44392f]">
           Nessun account contabile ancora: crea il primo qui sopra, poi il contabile potrà entrare in /contabile.
         </p>
       ) : (
-        <div className="overflow-x-auto border border-[#2b211a]/30 bg-white">
+        <div className="overflow-x-auto border border-[#241c16]/30 bg-white">
           <table className="w-full min-w-[760px] border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-[#2b211a]/30 bg-[#f2ead6] text-[11px] uppercase tracking-wide text-[#574a3f]">
+              <tr className="border-b border-[#241c16]/30 bg-[#f2ead6] text-[13px] uppercase tracking-wide text-[#44392f]">
                 <th className="px-4 py-2.5 font-semibold">Persona</th>
                 <th className="px-4 py-2.5 font-semibold">Ruolo</th>
                 <th className="px-4 py-2.5 font-semibold">Stato</th>
@@ -167,15 +167,15 @@ export default function ContabileUsersPanel() {
             </thead>
             <tbody>
               {users.map((u) => (
-                <tr key={u.id} className="border-b border-[#2b211a]/10">
+                <tr key={u.id} className="border-b border-[#241c16]/10">
                   <td className="px-4 py-3">
                     <p className="font-medium">{u.displayName}</p>
-                    <p className="text-[11px] text-[#574a3f]">@{u.username}</p>
+                    <p className="text-[13px] text-[#44392f]">@{u.username}</p>
                   </td>
                   <td className="px-4 py-3">{USER_ROLE_LABELS[u.role]}</td>
                   <td className="px-4 py-3">{u.active ? "Attivo" : "Disattivato"}</td>
                   <td className="px-4 py-3 text-right">
-                    <button onClick={() => modifica(u, { active: !u.active })} className="mr-2 border border-[#2b211a]/40 px-2 py-1 text-[10px] font-semibold uppercase">
+                    <button onClick={() => modifica(u, { active: !u.active })} className="mr-2 border border-[#241c16]/40 px-2 py-1 text-[12.5px] font-semibold uppercase">
                       {u.active ? "Disattiva" : "Riattiva"}
                     </button>
                     <button
@@ -183,11 +183,11 @@ export default function ContabileUsersPanel() {
                         const nuova = window.prompt(`Nuova password per ${u.displayName} (min. 10 caratteri, lettera + numero):`);
                         if (nuova) void modifica(u, { password: nuova });
                       }}
-                      className="mr-2 border border-[#2b211a]/40 px-2 py-1 text-[10px] font-semibold uppercase"
+                      className="mr-2 border border-[#241c16]/40 px-2 py-1 text-[12.5px] font-semibold uppercase"
                     >
                       Reimposta password
                     </button>
-                    <button onClick={() => elimina(u)} className="border border-[#a31621]/50 px-2 py-1 text-[10px] font-semibold uppercase text-[#a31621]">
+                    <button onClick={() => elimina(u)} className="border border-[#a31621]/50 px-2 py-1 text-[12.5px] font-semibold uppercase text-[#a31621]">
                       Elimina
                     </button>
                   </td>

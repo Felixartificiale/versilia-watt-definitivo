@@ -14,8 +14,8 @@ interface Props {
 }
 
 const FIELD =
-  "mt-1 w-full border border-[#2b211a]/40 bg-transparent px-3 py-2 text-[15px] outline-none placeholder:text-[#574a3f]/55 focus:border-[#2b211a]";
-const LABEL = "text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]";
+  "mt-1 w-full border border-[#241c16]/40 bg-transparent px-3 py-2 text-[15px] outline-none placeholder:text-[#44392f]/55 focus:border-[#241c16]";
+const LABEL = "text-[12.5px] font-semibold tracking-[0.07em] uppercase text-[#44392f]";
 
 export default function AuthModal({ initialTab, member, onAuthenticated, onLogout, onClose }: Props) {
   const [tab, setTab] = useState<Tab>(initialTab);
@@ -72,19 +72,19 @@ export default function AuthModal({ initialTab, member, onAuthenticated, onLogou
 
   return (
     <div
-      className="fixed inset-0 z-[110] flex items-center justify-center bg-[#2b211a]/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[110] flex items-center justify-center bg-[#241c16]/75 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
         className="animate-modal-in paper-texture w-full max-w-md shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-[#2b211a]/25 px-5 py-3">
-          <p className="masthead text-[17px] text-[#2b211a]">CER Camaiore</p>
+        <div className="flex items-center justify-between border-b border-[#241c16]/25 px-5 py-3">
+          <p className="masthead text-[17px] text-[#241c16]">CER Camaiore</p>
           <button
             onClick={onClose}
             aria-label="Chiudi"
-            className="flex h-8 w-8 items-center justify-center border border-[#2b211a] bg-[#2b211a] text-base text-[#faf5e8]"
+            className="flex h-8 w-8 items-center justify-center border border-[#241c16] bg-[#241c16] text-base text-[#faf5e8]"
           >
             ×
           </button>
@@ -92,23 +92,23 @@ export default function AuthModal({ initialTab, member, onAuthenticated, onLogou
 
         {member ? (
           <div className="px-6 py-7 text-center">
-            <p className="eyebrow text-[10px] text-[#574a3f]">Sei già dei nostri</p>
+            <p className="eyebrow text-[12.5px] text-[#44392f]">Sei già dei nostri</p>
             <p className="headline mt-2 text-2xl font-semibold">Ciao, {member.name}</p>
-            <p className="mt-1 text-[14px] text-[#574a3f]">{member.email}</p>
-            <p className="mt-4 text-[13px] leading-relaxed text-[#3a2f27] italic">
+            <p className="mt-1 text-[14px] text-[#44392f]">{member.email}</p>
+            <p className="mt-4 text-[13px] leading-relaxed text-[#2f251e] italic">
               Fai parte della comunità ecologica di Camaiore. Produci, condividi,
               risparmia.
             </p>
             <button
               onClick={logout}
-              className="mt-5 w-full border border-[#2b211a]/50 px-4 py-2.5 text-[10px] font-semibold tracking-[0.2em] uppercase transition-colors hover:border-[#2b211a]"
+              className="mt-5 w-full border border-[#241c16]/50 px-4 py-2.5 text-[12.5px] font-semibold tracking-[0.07em] uppercase transition-colors hover:border-[#241c16]"
             >
               Esci dal profilo
             </button>
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-2 border-b border-[#2b211a]/25">
+            <div className="grid grid-cols-2 border-b border-[#241c16]/25">
               {(
                 [
                   ["signup", "Iscriviti"],
@@ -121,10 +121,10 @@ export default function AuthModal({ initialTab, member, onAuthenticated, onLogou
                     setTab(key);
                     setError("");
                   }}
-                  className={`py-3 text-[11px] font-semibold tracking-[0.2em] uppercase transition-colors ${
+                  className={`py-3 text-[13px] font-semibold tracking-[0.07em] uppercase transition-colors ${
                     tab === key
-                      ? "bg-[#2b211a] text-[#faf5e8]"
-                      : "text-[#574a3f] hover:bg-[#2b211a]/5"
+                      ? "bg-[#241c16] text-[#faf5e8]"
+                      : "text-[#44392f] hover:bg-[#241c16]/5"
                   }`}
                 >
                   {label}
@@ -133,7 +133,7 @@ export default function AuthModal({ initialTab, member, onAuthenticated, onLogou
             </div>
 
             <form onSubmit={submit} className="space-y-3 px-6 py-5">
-              <p className="text-[13px] leading-snug text-[#3a2f27] italic">
+              <p className="text-[13px] leading-snug text-[#2f251e] italic">
                 {tab === "signup"
                   ? "Diventa socio: ricevi il bollettino del sole e partecipa alle assemblee della comunità energetica."
                   : "Entra nel tuo profilo per gestire segnalibri e commenti come socio della comunità."}
@@ -188,7 +188,7 @@ export default function AuthModal({ initialTab, member, onAuthenticated, onLogou
                 </p>
               )}
               {done && (
-                <p className="border-l-2 border-[#566b3f] bg-[#566b3f]/5 px-2 py-1.5 text-[13px] text-[#3d4d2c]">
+                <p className="border-l-2 border-[#4a5f34] bg-[#4a5f34]/5 px-2 py-1.5 text-[13px] text-[#3d4d2c]">
                   Iscrizione completata: benvenuto nella comunità.
                 </p>
               )}
@@ -196,7 +196,7 @@ export default function AuthModal({ initialTab, member, onAuthenticated, onLogou
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full bg-[#566b3f] px-4 py-3 text-[11px] font-semibold tracking-[0.2em] uppercase text-[#faf5e8] transition-colors hover:bg-[#3d4d2c] disabled:opacity-50"
+                className="w-full bg-[#4a5f34] px-4 py-3 text-[13px] font-semibold tracking-[0.07em] uppercase text-[#faf5e8] transition-colors hover:bg-[#3d4d2c] disabled:opacity-50"
               >
                 {busy
                   ? "Attendi..."
@@ -211,14 +211,14 @@ export default function AuthModal({ initialTab, member, onAuthenticated, onLogou
                   setTab(tab === "signup" ? "login" : "signup");
                   setError("");
                 }}
-                className="block w-full text-center text-[11px] tracking-[0.08em] text-[#574a3f] underline underline-offset-4 hover:text-[#2b211a]"
+                className="block w-full text-center text-[13px] tracking-[0.08em] text-[#44392f] underline underline-offset-4 hover:text-[#241c16]"
               >
                 {tab === "signup"
                   ? "Hai già un account? Accedi"
                   : "Non sei ancora socio? Iscriviti"}
               </button>
 
-              <p className="pt-1 text-center text-[10px] leading-snug text-[#574a3f]/80">
+              <p className="pt-1 text-center text-[12.5px] leading-snug text-[#44392f]/80">
                 Dati usati solo per la comunità energetica. Nessuna cessione a terzi.
               </p>
             </form>

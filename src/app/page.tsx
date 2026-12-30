@@ -143,9 +143,9 @@ export default function Home() {
   );
 
   return (
-    <div className="min-h-screen bg-[#e6ddc6]">
+    <div className="min-h-screen bg-[#ece4d0]">
       <div
-        className="pointer-events-none fixed inset-0 opacity-50"
+        className="pointer-events-none fixed inset-0 opacity-15"
         style={{
           backgroundImage:
             "radial-gradient(ellipse at 50% 0%, rgba(250,245,232,0.9), transparent 65%), repeating-linear-gradient(90deg, rgba(43,33,26,0.02) 0 1px, transparent 1px 90px)",
@@ -153,13 +153,13 @@ export default function Home() {
       />
 
       {/* Top bar */}
-      <div className="relative z-20 border-b border-[#2b211a] bg-[#f2ead6]">
+      <div className="relative z-20 border-b border-[#241c16] bg-[#f2ead6]">
         <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-2 px-4 py-2">
           <div className="flex items-baseline gap-3">
-            <span className="masthead text-[15px] tracking-[0.16em] text-[#2b211a]">
+            <span className="masthead text-[16px] tracking-[0.04em] text-[#241c16]">
               CER Camaiore
             </span>
-            <span className="hidden text-[10px] tracking-[0.2em] uppercase text-[#574a3f] sm:inline">
+            <span className="hidden text-[12.5px] tracking-[0.06em] uppercase text-[#44392f] sm:inline">
               {formatDateIt(editionDate)} · N. {editionNumber}
             </span>
           </div>
@@ -172,11 +172,11 @@ export default function Home() {
                   if (!e.target.value.trim()) setResults(null);
                 }}
                 placeholder="Cerca nel gazzettino..."
-                className="w-full border border-[#2b211a]/40 bg-transparent py-1 pr-7 pl-2 text-[11px] tracking-wider outline-none placeholder:text-[#574a3f]/60 focus:border-[#2b211a] md:w-52"
+                className="w-full border border-[#241c16]/40 bg-transparent py-1 pr-7 pl-2 text-[13px] tracking-normal outline-none placeholder:text-[#44392f]/80 focus:border-[#241c16] md:w-52"
               />
               <button
                 type="submit"
-                className="absolute top-1/2 right-2 -translate-y-1/2 text-[#574a3f] hover:text-[#2b211a]"
+                className="absolute top-1/2 right-2 -translate-y-1/2 text-[#44392f] hover:text-[#241c16]"
                 aria-label="Cerca"
               >
                 ⌕
@@ -184,10 +184,10 @@ export default function Home() {
             </form>
             <button
               onClick={() => setShowBookmarks((v) => !v)}
-              className={`border px-2.5 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors ${
+              className={`border px-2.5 py-1 text-[12.5px] font-semibold tracking-[0.06em] uppercase transition-colors ${
                 showBookmarks
-                  ? "border-[#2b211a] bg-[#2b211a] text-[#faf5e8]"
-                  : "border-[#2b211a]/40 text-[#2b211a] hover:border-[#2b211a]"
+                  ? "border-[#241c16] bg-[#241c16] text-[#faf5e8]"
+                  : "border-[#241c16]/40 text-[#241c16] hover:border-[#241c16]"
               }`}
             >
               ★ {bookmarks.length}
@@ -195,7 +195,7 @@ export default function Home() {
             {member ? (
               <button
                 onClick={() => setAuthTab("signup")}
-                className="max-w-[130px] truncate border border-[#566b3f] bg-[#566b3f] px-2.5 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#faf5e8]"
+                className="max-w-[130px] truncate border border-[#4a5f34] bg-[#4a5f34] px-2.5 py-1 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#faf5e8]"
                 title={member.email}
               >
                 {member.name.split(" ")[0]}
@@ -204,13 +204,13 @@ export default function Home() {
               <>
                 <button
                   onClick={() => setAuthTab("login")}
-                  className="border border-[#2b211a]/40 px-2.5 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#2b211a] transition-colors hover:border-[#2b211a]"
+                  className="border border-[#241c16]/40 px-2.5 py-1 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#241c16] transition-colors hover:border-[#241c16]"
                 >
                   Accedi
                 </button>
                 <Link
                   href="/iscriviti"
-                  className="border border-[#566b3f] bg-[#566b3f] px-2.5 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#faf5e8] transition-colors hover:bg-[#3d4d2c]"
+                  className="border border-[#4a5f34] bg-[#4a5f34] px-2.5 py-1 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#faf5e8] transition-colors hover:bg-[#3d4d2c]"
                 >
                   Iscriviti
                 </Link>
@@ -218,19 +218,19 @@ export default function Home() {
             )}
             <Link
               href="/carica"
-              className="border border-[#2b211a]/40 px-2.5 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#2b211a] transition-colors hover:border-[#2b211a]"
+              className="border border-[#241c16]/40 px-2.5 py-1 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#241c16] transition-colors hover:border-[#241c16]"
             >
               ⇧ Carica
             </Link>
             <Link
               href="/contabile"
-              className="border border-[#566b3f] px-2.5 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#566b3f] transition-colors hover:bg-[#566b3f] hover:text-[#faf5e8]"
+              className="border border-[#4a5f34] px-2.5 py-1 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#4a5f34] transition-colors hover:bg-[#4a5f34] hover:text-[#faf5e8]"
             >
               € Contabile
             </Link>
             <button
               onClick={() => setChiediPassword(true)}
-              className="border border-[#2b211a]/40 px-2.5 py-1 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#2b211a] transition-colors hover:border-[#2b211a]"
+              className="border border-[#241c16]/40 px-2.5 py-1 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#241c16] transition-colors hover:border-[#241c16]"
             >
               ✎ Redazione
             </button>
@@ -241,10 +241,10 @@ export default function Home() {
 
       {/* Masthead */}
       <header className="relative z-10 px-4 pt-7 pb-3 text-center">
-        <h1 className="masthead text-[clamp(38px,8.2vw,86px)] text-[#2b211a]">
+        <h1 className="masthead text-[clamp(32px,4.6vw,54px)] text-[#241c16]">
           CER Camaiore
         </h1>
-        <p className="mt-3 text-[clamp(15px,2vw,22px)] leading-tight text-[#2b211a]">
+        <p className="mt-3 text-[clamp(15px,1.6vw,19px)] leading-tight text-[#241c16]">
           Il gazzettino della transizione energetica del Comune di Camaiore
         </p>
         <div className="mx-auto mt-4 max-w-[1240px] px-2">
@@ -252,14 +252,14 @@ export default function Home() {
           <div className="flex items-center justify-between px-[4%] py-2">
             {["Produci", "Condividi", "Risparmia"].map((t, i) => (
               <span key={t} className="flex items-center gap-3">
-                {i > 0 && <span className="text-[10px]">●</span>}
-                <span className="eyebrow text-[clamp(9px,1.2vw,13px)] text-[#2b211a]">
+                {i > 0 && <span className="text-[12px]">●</span>}
+                <span className="eyebrow text-[13px] text-[#241c16]">
                   {t}
                 </span>
               </span>
             ))}
           </div>
-          <div className="h-px bg-[#2b211a]" />
+          <div className="h-px bg-[#241c16]" />
         </div>
       </header>
 
@@ -267,10 +267,10 @@ export default function Home() {
       <main id="giornale" className="relative z-10 px-2 pt-4 pb-8 sm:px-4">
         {loading ? (
           <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3">
-            <div className="masthead animate-pulse text-4xl text-[#2b211a]">
+            <div className="masthead animate-pulse text-4xl text-[#241c16]">
               CER Camaiore
             </div>
-            <p className="text-sm text-[#574a3f] italic">
+            <p className="text-sm text-[#44392f] italic">
               La redazione sta preparando il bollettino...
             </p>
           </div>
@@ -294,7 +294,7 @@ export default function Home() {
         )}
 
         {!showBookmarks && (
-          <p className="mt-6 text-center text-[10px] tracking-[0.22em] uppercase text-[#574a3f]">
+          <p className="mt-6 text-center text-[12.5px] tracking-[0.06em] uppercase text-[#44392f]">
             Usa le frecce ← → · scorri con il dito · tocca i bordi delle pagine
           </p>
         )}
@@ -303,21 +303,21 @@ export default function Home() {
       {/* Dal Comune di Camaiore */}
       <section className="relative z-10 px-4 pb-2">
         <div className="mx-auto max-w-[1180px]">
-          <div className="border-2 border-[#2b211a] bg-[#f2ead6] p-4 sm:p-5">
+          <div className="border-2 border-[#241c16] bg-[#f2ead6] p-4 sm:p-5">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
               <img
                 src="/images/cer-camaiore-logo.jpg"
                 alt="Logo della CER Camaiore"
-                className="h-24 w-24 shrink-0 border border-[#2b211a]/25 object-cover"
+                className="h-24 w-24 shrink-0 border border-[#241c16]/25 object-cover"
               />
               <div className="min-w-0 flex-1">
-                <p className="eyebrow text-[9px] text-[#566b3f]">
+                <p className="eyebrow text-[12px] text-[#4a5f34]">
                   Dal Comune di Camaiore · 7 novembre 2025
                 </p>
-                <h2 className="headline mt-1 text-[22px] leading-tight font-semibold">
+                <h2 className="headline mt-1 text-[24px] leading-tight font-semibold">
                   Nasce ufficialmente la Comunità Energetica Rinnovabile di Camaiore
                 </h2>
-                <p className="mt-1 text-[14px] leading-snug text-[#3a2f27]">
+                <p className="mt-1 text-[15px] leading-relaxed text-[#2f251e]">
                   Sottoscritto l&apos;atto dai soci fondatori. Restano aperte le adesioni
                   gratuite: già oltre 50 domande protocollate.
                 </p>
@@ -325,13 +325,13 @@ export default function Home() {
               <div className="flex shrink-0 flex-col gap-2 self-start sm:self-auto">
                 <Link
                   href="/nasce-la-cer"
-                  className="border border-[#2b211a] bg-[#2b211a] px-4 py-2.5 text-center text-[10px] font-semibold tracking-[0.18em] uppercase text-[#faf5e8] transition-colors hover:bg-[#566b3f]"
+                  className="border border-[#241c16] bg-[#241c16] px-4 py-2.5 text-center text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#faf5e8] transition-colors hover:bg-[#4a5f34]"
                 >
                   Leggi il comunicato
                 </Link>
                 <Link
                   href="/fotovoltaico"
-                  className="border border-[#2b211a]/50 px-4 py-2.5 text-center text-[10px] font-semibold tracking-[0.18em] uppercase text-[#2b211a] transition-colors hover:border-[#2b211a]"
+                  className="border border-[#241c16]/50 px-4 py-2.5 text-center text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#241c16] transition-colors hover:border-[#241c16]"
                 >
                   Guida al fotovoltaico
                 </Link>
@@ -366,11 +366,11 @@ export default function Home() {
                 page: 10,
               },
             ].map((c) => (
-              <div key={c.title} className="border border-[#2b211a]/50 p-4">
-                <h3 className="headline text-[19px] leading-tight font-semibold uppercase">
+              <div key={c.title} className="border border-[#241c16]/50 p-4">
+                <h3 className="headline text-[20px] leading-tight font-semibold">
                   {c.title}
                 </h3>
-                <p className="mt-2 text-[14px] leading-snug text-[#574a3f]">
+                <p className="mt-2 text-[15px] leading-relaxed text-[#44392f]">
                   {c.text}
                 </p>
                 <a
@@ -379,14 +379,14 @@ export default function Home() {
                     const el = document.getElementById("giornale");
                     el?.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className="mt-3 inline-block text-[11px] font-semibold tracking-[0.2em] uppercase underline underline-offset-4 hover:opacity-60"
+                  className="mt-3 inline-block text-[12.5px] font-semibold tracking-[0.06em] uppercase underline underline-offset-4 hover:opacity-60"
                 >
                   {c.cta}
                 </a>
               </div>
             ))}
           </div>
-          <p className="mt-5 text-center text-[13px] text-[#574a3f] italic">
+          <p className="mt-5 text-center text-[13.5px] text-[#44392f] italic">
             Associazione senza scopo di lucro · cercamaiore@gmail.com ·{" "}
             {articles.length} articoli · {totalViews.toLocaleString("it-IT")}{" "}
             letture
@@ -396,19 +396,19 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-[#2b211a] bg-[#f2ead6] px-4 py-6 text-center">
-        <p className="masthead text-[22px] text-[#2b211a]">CER Camaiore</p>
-        <p className="mt-2 text-[12px] tracking-[0.14em] uppercase text-[#574a3f]">
+      <footer className="relative z-10 border-t border-[#241c16] bg-[#f2ead6] px-4 py-6 text-center">
+        <p className="masthead text-[22px] text-[#241c16]">CER Camaiore</p>
+        <p className="mt-2 text-[13px] tracking-[0.06em] uppercase text-[#44392f]">
           Comunità Ecologica di Camaiore · {formatDateShort(editionDate)}
         </p>
-        <p className="mt-1 text-[12px] text-[#574a3f] italic">
+        <p className="mt-1 text-[14px] text-[#44392f] italic">
           Produci, condividi, risparmia. Nessuna promessa di guadagno: energia
           condivisa, misurata e rendicontata.
         </p>
         <div>
           <ContatoreVisite variant="footer" />
         </div>
-        <p className="mt-2 text-[11px] font-semibold tracking-[0.2em] uppercase text-[#566b3f]">
+        <p className="mt-2 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#4a5f34]">
           versione 6
         </p>
       </footer>
@@ -416,20 +416,20 @@ export default function Home() {
       {/* Search results */}
       {results !== null && (
         <div
-          className="fixed inset-0 z-[90] flex items-start justify-center bg-[#2b211a]/75 p-4 pt-16 backdrop-blur-sm"
+          className="fixed inset-0 z-[90] flex items-start justify-center bg-[#241c16]/75 p-4 pt-16 backdrop-blur-sm"
           onClick={() => setResults(null)}
         >
           <div
             className="animate-modal-in paper-texture max-h-[70vh] w-full max-w-xl overflow-y-auto shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="sticky top-0 flex items-center justify-between border-b border-[#2b211a]/30 bg-[#faf5e8] px-5 py-3">
+            <div className="sticky top-0 flex items-center justify-between border-b border-[#241c16]/30 bg-[#faf5e8] px-5 py-3">
               <h3 className="headline text-xl font-semibold">
                 Risultati per «{query}»
               </h3>
               <button
                 onClick={() => setResults(null)}
-                className="border border-[#2b211a] px-2 py-0.5 text-sm"
+                className="border border-[#241c16] px-2 py-0.5 text-sm"
                 aria-label="Chiudi ricerca"
               >
                 ×
@@ -437,9 +437,9 @@ export default function Home() {
             </div>
             <div className="px-5 py-4">
               {searching ? (
-                <p className="text-sm text-[#574a3f] italic">Ricerca in corso...</p>
+                <p className="text-sm text-[#44392f] italic">Ricerca in corso...</p>
               ) : results.length === 0 ? (
-                <p className="text-sm text-[#574a3f] italic">
+                <p className="text-sm text-[#44392f] italic">
                   Nessun articolo trovato. Prova con un&apos;altra parola.
                 </p>
               ) : (
@@ -451,15 +451,15 @@ export default function Home() {
                         setResults(null);
                         openArticleHandler(a);
                       }}
-                      className="group block w-full border-b border-[#2b211a]/15 pb-3 text-left"
+                      className="group block w-full border-b border-[#241c16]/15 pb-3 text-left"
                     >
-                      <span className="eyebrow text-[9px] text-[#574a3f]">
+                      <span className="eyebrow text-[12px] text-[#44392f]">
                         {a.category} · Pag. {a.pageNumber}
                       </span>
                       <span className="headline block text-lg leading-tight font-semibold group-hover:underline">
                         {a.title}
                       </span>
-                      <span className="mt-0.5 block text-[13px] text-[#574a3f]">
+                      <span className="mt-0.5 block text-[14px] text-[#44392f]">
                         {a.subtitle}
                       </span>
                     </button>
@@ -529,7 +529,7 @@ function BookmarksView({
         <h2 className="headline text-3xl font-semibold">I tuoi segnalibri</h2>
         <button
           onClick={onBack}
-          className="border border-[#2b211a]/50 px-4 py-1.5 text-[10px] font-semibold tracking-[0.18em] uppercase transition-colors hover:border-[#2b211a]"
+          className="border border-[#241c16]/50 px-4 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase transition-colors hover:border-[#241c16]"
         >
           ← Torna al gazzettino
         </button>
@@ -539,7 +539,7 @@ function BookmarksView({
           <p className="headline text-xl font-semibold italic">
             Nessun segnalibro ancora
           </p>
-          <p className="mt-2 text-sm text-[#574a3f]">
+          <p className="mt-2 text-sm text-[#44392f]">
             Apri un articolo e tocca «Segnalibro» per salvarlo qui.
           </p>
         </div>
@@ -558,19 +558,19 @@ function BookmarksView({
                 />
               )}
               <button onClick={() => onOpen(a)} className="flex-1 text-left">
-                <span className="eyebrow text-[9px] text-[#574a3f]">
+                <span className="eyebrow text-[12px] text-[#44392f]">
                   {a.category} · Pag. {a.pageNumber}
                 </span>
                 <span className="headline block text-xl leading-tight font-semibold group-hover:underline">
                   {a.title}
                 </span>
-                <span className="mt-1 block text-[13px] text-[#574a3f]">
+                <span className="mt-1 block text-[14px] text-[#44392f]">
                   {a.subtitle}
                 </span>
               </button>
               <button
                 onClick={() => onRemove(a.id)}
-                className="shrink-0 text-xs text-[#574a3f] transition-colors hover:text-[#2b211a]"
+                className="shrink-0 text-xs text-[#44392f] transition-colors hover:text-[#241c16]"
                 aria-label="Rimuovi segnalibro"
               >
                 ✕

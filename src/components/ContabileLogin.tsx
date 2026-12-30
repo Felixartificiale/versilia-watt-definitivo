@@ -47,20 +47,20 @@ export default function ContabileLogin({ onAutenticato, onClose }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-[115] flex items-center justify-center bg-[#2b211a]/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[115] flex items-center justify-center bg-[#241c16]/75 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
         className="animate-modal-in paper-texture w-full max-w-sm shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-[#2b211a]/25 px-5 py-3">
-          <p className="masthead text-[16px] text-[#2b211a]">Contabile</p>
+        <div className="flex items-center justify-between border-b border-[#241c16]/25 px-5 py-3">
+          <p className="masthead text-[16px] text-[#241c16]">Contabile</p>
           {onClose && (
             <button
               onClick={onClose}
               aria-label="Chiudi"
-              className="flex h-8 w-8 items-center justify-center border border-[#2b211a] bg-[#2b211a] text-base text-[#faf5e8]"
+              className="flex h-8 w-8 items-center justify-center border border-[#241c16] bg-[#241c16] text-base text-[#faf5e8]"
             >
               ×
             </button>
@@ -68,12 +68,12 @@ export default function ContabileLogin({ onAutenticato, onClose }: Props) {
         </div>
 
         <form onSubmit={entra} className="px-5 py-6">
-          <p className="text-[13.5px] leading-snug text-[#3a2f27] italic">
+          <p className="text-[13.5px] leading-snug text-[#2f251e] italic">
             Area riservata ai contabili della CER: soci, riparti GSE e bonifici.
             Gli account si creano dalla Redazione.
           </p>
           <label className="mt-4 block">
-            <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]">
+            <span className="text-[12.5px] font-semibold tracking-[0.07em] uppercase text-[#44392f]">
               Nome utente
             </span>
             <input
@@ -83,11 +83,11 @@ export default function ContabileLogin({ onAutenticato, onClose }: Props) {
               autoFocus
               required
               autoComplete="username"
-              className="mt-1 w-full border border-[#2b211a]/40 bg-transparent px-3 py-2 text-[15px] outline-none focus:border-[#2b211a]"
+              className="mt-1 w-full border border-[#241c16]/40 bg-transparent px-3 py-2 text-[15px] outline-none focus:border-[#241c16]"
             />
           </label>
           <label className="mt-3 block">
-            <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#574a3f]">
+            <span className="text-[12.5px] font-semibold tracking-[0.07em] uppercase text-[#44392f]">
               Password
             </span>
             <input
@@ -96,7 +96,7 @@ export default function ContabileLogin({ onAutenticato, onClose }: Props) {
               onChange={(e) => setPassword(e.target.value)}
               required
               autoComplete="current-password"
-              className="mt-1 w-full border border-[#2b211a]/40 bg-transparent px-3 py-2 text-[15px] outline-none focus:border-[#2b211a]"
+              className="mt-1 w-full border border-[#241c16]/40 bg-transparent px-3 py-2 text-[15px] outline-none focus:border-[#241c16]"
             />
           </label>
 
@@ -109,11 +109,11 @@ export default function ContabileLogin({ onAutenticato, onClose }: Props) {
           <button
             type="submit"
             disabled={busy}
-            className="mt-4 w-full bg-[#566b3f] px-4 py-3 text-[11px] font-semibold tracking-[0.2em] uppercase text-[#faf5e8] transition-colors hover:bg-[#3d4d2c] disabled:opacity-50"
+            className="mt-4 w-full bg-[#4a5f34] px-4 py-3 text-[13px] font-semibold tracking-[0.07em] uppercase text-[#faf5e8] transition-colors hover:bg-[#3d4d2c] disabled:opacity-50"
           >
             {busy ? "Verifica…" : "Entra nel Contabile"}
           </button>
-          <p className="mt-3 text-center text-[11px] text-[#574a3f]">
+          <p className="mt-3 text-center text-[13px] text-[#44392f]">
             Password dimenticata? Chiedi alla Redazione di impostarne una nuova.
           </p>
         </form>

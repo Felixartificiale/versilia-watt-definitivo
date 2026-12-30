@@ -118,9 +118,9 @@ export default function ScaricaPacchetto({ pacchetto }: Props) {
   };
 
   const bottone =
-    "inline-flex items-center justify-center px-4 py-2.5 text-[10px] font-semibold tracking-[0.18em] uppercase transition-colors disabled:cursor-wait disabled:opacity-60";
-  const primario = `${bottone} bg-[#566b3f] text-[#faf5e8] hover:bg-[#3d4d2c]`;
-  const secondario = `${bottone} border border-[#2b211a]/50 text-[#2b211a] hover:border-[#2b211a]`;
+    "inline-flex items-center justify-center px-4 py-2.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase transition-colors disabled:cursor-wait disabled:opacity-60";
+  const primario = `${bottone} bg-[#4a5f34] text-[#faf5e8] hover:bg-[#3d4d2c]`;
+  const secondario = `${bottone} border border-[#241c16]/50 text-[#241c16] hover:border-[#241c16]`;
 
   return (
     <div>
@@ -132,8 +132,8 @@ export default function ScaricaPacchetto({ pacchetto }: Props) {
             stato === "errore"
               ? "border-[#a31621] bg-[#a31621]/5 text-[#a31621]"
               : stato === "loading"
-                ? "border-[#574a3f] bg-[#574a3f]/5 text-[#3a2f27]"
-                : "border-[#566b3f] bg-[#566b3f]/5 text-[#3d4d2c]"
+                ? "border-[#44392f] bg-[#44392f]/5 text-[#2f251e]"
+                : "border-[#4a5f34] bg-[#4a5f34]/5 text-[#3d4d2c]"
           }`}
         >
           {messaggio}
@@ -165,11 +165,11 @@ export default function ScaricaPacchetto({ pacchetto }: Props) {
           }
         />
 
-        <div className="border border-[#2b211a]/35 p-4">
+        <div className="border border-[#241c16]/35 p-4">
           <h2 className="headline text-[19px] leading-tight font-semibold">
             File singoli
           </h2>
-          <p className="mt-1 text-[14px] leading-snug text-[#3a2f27]">
+          <p className="mt-1 text-[14px] leading-snug text-[#2f251e]">
             Se ti serve solo un formato: scaricalo direttamente, oppure copiane il contenuto
             negli appunti.
           </p>
@@ -190,7 +190,7 @@ export default function ScaricaPacchetto({ pacchetto }: Props) {
                 key={tipo}
                 type="button"
                 onClick={() => copia(tipo)}
-                className="text-[10px] font-semibold tracking-[0.14em] uppercase text-[#574a3f] underline underline-offset-4 hover:text-[#2b211a]"
+                className="text-[12.5px] font-semibold tracking-[0.14em] uppercase text-[#44392f] underline underline-offset-4 hover:text-[#241c16]"
               >
                 Copia {tipo}
               </button>
@@ -210,7 +210,7 @@ export default function ScaricaPacchetto({ pacchetto }: Props) {
         />
       </div>
 
-      <p className="mt-3 text-[12px] leading-snug text-[#574a3f]">
+      <p className="mt-3 text-[12px] leading-snug text-[#44392f]">
         <strong>Nessuna richiesta al server:</strong> i file vengono composti direttamente dal
         tuo browser, quindi funzionano anche in questa anteprima protetta. Se un pulsante resta
         in «Preparazione…», usa i file singoli o la copia negli appunti.
@@ -232,11 +232,11 @@ function Riga({
   azione: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-3 border border-[#2b211a]/35 p-4 sm:flex-row sm:items-start sm:justify-between">
+    <div className="flex flex-col gap-3 border border-[#241c16]/35 p-4 sm:flex-row sm:items-start sm:justify-between">
       <div className="min-w-0">
         <h2 className="headline text-[19px] leading-tight font-semibold">{titolo}</h2>
-        <p className="mt-1 text-[14px] leading-snug text-[#3a2f27]">{testo}</p>
-        <p className="eyebrow mt-1.5 text-[9px] text-[#574a3f]">{dettaglio}</p>
+        <p className="mt-1 text-[14px] leading-snug text-[#2f251e]">{testo}</p>
+        <p className="eyebrow mt-1.5 text-[12px] text-[#44392f]">{dettaglio}</p>
       </div>
       <div className="shrink-0">{azione}</div>
     </div>

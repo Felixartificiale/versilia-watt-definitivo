@@ -103,9 +103,9 @@ si caricano a parte.
 
   return (
     <div>
-      <div className="border-2 border-[#2b211a] p-4">
+      <div className="border-2 border-[#241c16] p-4">
         <p className="headline text-[20px] font-semibold">Scarica il codice</p>
-        <p className="mt-1 text-[14px] leading-snug text-[#3a2f27]">
+        <p className="mt-1 text-[14px] leading-snug text-[#2f251e]">
           {file.length} file di codice ({Math.round(totale / 1024)} KB) + {immagini.length} immagini
           vettoriali. L&apos;archivio viene composto <strong>dal tuo browser</strong>: nessuna
           richiesta al server, nessun blocco.
@@ -114,7 +114,7 @@ si caricano a parte.
           type="button"
           onClick={scaricaZip}
           disabled={stato === "lavoro"}
-          className="mt-3 w-full bg-[#566b3f] px-4 py-3 text-[11px] font-semibold tracking-[0.18em] uppercase text-[#faf5e8] transition-colors hover:bg-[#3d4d2c] disabled:opacity-60"
+          className="mt-3 w-full bg-[#4a5f34] px-4 py-3 text-[13px] font-semibold tracking-[0.06em] uppercase text-[#faf5e8] transition-colors hover:bg-[#3d4d2c] disabled:opacity-60"
         >
           {stato === "lavoro" ? "Preparazione…" : "Crea e scarica versilia-watt-codice.zip"}
         </button>
@@ -123,7 +123,7 @@ si caricano a parte.
             className={`mt-2 border-l-2 px-2 py-1.5 text-[12px] ${
               stato === "errore"
                 ? "border-[#a31621] bg-[#a31621]/5 text-[#a31621]"
-                : "border-[#566b3f] bg-[#566b3f]/5 text-[#3d4d2c]"
+                : "border-[#4a5f34] bg-[#4a5f34]/5 text-[#3d4d2c]"
             }`}
           >
             {messaggio}
@@ -133,18 +133,18 @@ si caricano a parte.
 
       <div className="mt-5">
         <label className="block">
-          <span className="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#574a3f]">
+          <span className="text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#44392f]">
             Oppure copia un singolo file ({elenco.length} trovati)
           </span>
           <input
             value={filtro}
             onChange={(e) => setFiltro(e.target.value)}
             placeholder="es. ArticleLens, redazione, types…"
-            className="mt-1 w-full border border-[#2b211a]/40 bg-white/70 px-3 py-2 text-[13px] outline-none focus:border-[#2b211a]"
+            className="mt-1 w-full border border-[#241c16]/40 bg-white/70 px-3 py-2 text-[13px] outline-none focus:border-[#241c16]"
           />
         </label>
 
-        <ul className="mt-2 max-h-[420px] divide-y divide-[#2b211a]/15 overflow-y-auto border-y border-[#2b211a]/25">
+        <ul className="mt-2 max-h-[420px] divide-y divide-[#241c16]/15 overflow-y-auto border-y border-[#241c16]/25">
           {elenco.map((f) => (
             <li key={f.percorso} className="py-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -156,17 +156,17 @@ si caricano a parte.
                   }}
                   className="min-w-0 text-left"
                 >
-                  <span className="block truncate font-mono text-[11.5px] text-[#2b211a]">
+                  <span className="block truncate font-mono text-[11.5px] text-[#241c16]">
                     {f.percorso}
                   </span>
-                  <span className="text-[10px] text-[#574a3f]">
+                  <span className="text-[12.5px] text-[#44392f]">
                     {Math.round(f.contenuto.length / 1024)} KB · tocca per vedere il testo
                   </span>
                 </button>
                 <button
                   type="button"
                   onClick={() => copiaTutto(f)}
-                  className="shrink-0 border border-[#2b211a]/45 px-2.5 py-1 text-[9px] font-semibold tracking-[0.14em] uppercase hover:border-[#2b211a]"
+                  className="shrink-0 border border-[#241c16]/45 px-2.5 py-1 text-[12px] font-semibold tracking-[0.14em] uppercase hover:border-[#241c16]"
                 >
                   Copia
                 </button>
@@ -178,7 +178,7 @@ si caricano a parte.
                   rows={12}
                   spellCheck={false}
                   onFocus={(e) => e.currentTarget.select()}
-                  className="mt-2 w-full border border-[#2b211a]/30 bg-white p-2 font-mono text-[10.5px] leading-snug"
+                  className="mt-2 w-full border border-[#241c16]/30 bg-white p-2 font-mono text-[10.5px] leading-snug"
                 />
               )}
             </li>
