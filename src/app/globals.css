@@ -150,6 +150,12 @@ body {
 /* ---------- Page container + responsive newspaper grids ---------- */
 .np-page {
   container-type: inline-size;
+  /* Foglio a altezza fissa: tutte le pagine hanno le stesse dimensioni,
+     le frecce non si spostano quando si sfoglia. Se il contenuto è più
+     lungo, scorre internamente invece di essere tagliato. */
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .np-photo {

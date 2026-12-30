@@ -206,7 +206,7 @@ export default function NewspaperPage({
   /* ---------------- Sommario ---------------- */
   if (pageNumber === 0) {
     return (
-      <div className="np-page paper-texture flex min-h-full flex-col px-[5%] py-[4%]">
+      <div className="np-page paper-texture flex h-full flex-col px-[5%] py-[4%]">
         <div className="rule-double" />
         <div className="mt-[2.5cqw] text-center">
           <h2 className="masthead [font-size:32px]">Sommario</h2>
@@ -252,7 +252,7 @@ export default function NewspaperPage({
   /* ---------------- Quarta di copertina ---------------- */
   if (pageNumber === QUARTA_PAGE) {
     return (
-      <div className="np-page paper-texture-dark flex min-h-full flex-col px-[6%] py-[4%] text-center">
+      <div className="np-page paper-texture-dark flex h-full flex-col px-[6%] py-[4%] text-center">
         <div className="rule-double" />
         <p className="eyebrow mt-[2.5cqw] [font-size:13px] text-[#44392f]">
           Versilia Watt · Edizione n. {editionNumber} · {dateStr}
@@ -308,7 +308,7 @@ export default function NewspaperPage({
     const restParas = (featured?.content ?? "").split(/\n\s*\n/).slice(4, 6);
 
     return (
-      <div className="np-page paper-texture flex min-h-full flex-col px-[4.5%] py-[3%]">
+      <div className="np-page paper-texture flex h-full flex-col px-[4.5%] py-[3%]">
         {/* Double rule top */}
         <div className="rule-double" />
 
@@ -513,7 +513,7 @@ export default function NewspaperPage({
   /* ---------------- Il Bollettino del Sole (ultima pagina) ---------------- */
   if (def.kind === "last") {
     return (
-      <div className="np-page paper-texture flex min-h-full flex-col px-[4.5%] py-[3%]">
+      <div className="np-page paper-texture flex h-full flex-col px-[4.5%] py-[3%]">
         <SectionHead name="Il Bollettino del Sole" n={BOLLETTINO_PAGE} dateStr={dateStr} />
 
         <div className="mt-[1.4cqw] text-center">
@@ -609,7 +609,7 @@ export default function NewspaperPage({
   /* ---------------- Retro / colophon ---------------- */
   if (def.kind === "back") {
     return (
-      <div className="np-page paper-texture-dark flex min-h-full flex-col px-[6%] py-[3.5%]">
+      <div className="np-page paper-texture-dark flex h-full flex-col px-[6%] py-[3.5%]">
         <SectionHead name="Retro" n={RETRO_PAGE} dateStr={dateStr} />
         <div className="mt-[2cqw] flex flex-1 flex-col items-center justify-center text-center">
           <h3 className="headline [font-size:22px] font-semibold uppercase">
@@ -672,7 +672,7 @@ export default function NewspaperPage({
   const rest = pageArticles.slice(1);
 
   return (
-    <div className="np-page paper-texture flex min-h-full flex-col px-[4.5%] py-[3%]">
+    <div className="np-page paper-texture flex h-full flex-col px-[4.5%] py-[3%]">
       <SectionHead name={def.name} n={def.n} dateStr={dateStr} />
 
       {pageArticles.length === 0 ? (

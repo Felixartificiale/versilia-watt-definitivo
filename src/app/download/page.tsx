@@ -103,22 +103,6 @@ const FILE = [
       "Le due strisce del fumetto CER Camaiore unite in un'unica immagine verticale ad alta risoluzione. Per leggere la storia o stamparla.",
     cta: "Scarica il fumetto",
   },
-  {
-    href: "/download/Manuale_Capo_Redattore.pdf",
-    nome: "Manuale_Capo_Redattore.pdf",
-    titolo: "📘 Manuale del Capo Redattore (PDF)",
-    testo:
-      "La guida operativa del Capo Redattore: Redazione, accessi, archivio soci, backup e testi. Impaginata con la nuova tipografia del sito.",
-    cta: "Scarica il manuale",
-  },
-  {
-    href: "/download/Manuale_Contabile.pdf",
-    nome: "Manuale_Contabile.pdf",
-    titolo: "📗 Manuale del Contabile (PDF)",
-    testo:
-      "La guida operativa del Contabile: riparti, esempi di calcolo, bonifici e controlli. Impaginata con la nuova tipografia del sito.",
-    cta: "Scarica il manuale",
-  },
 ];
 
 export default function DownloadPage() {

@@ -130,7 +130,7 @@ export default function Book({
       {/* Foglio con prospettiva 3D */}
       <div className="w-full overflow-x-auto px-1 pb-2">
         <div
-          className="paper-texture mx-auto min-h-[70vh] border border-[#241c16]/15 shadow-[0_12px_32px_-20px_rgba(36,28,22,0.5)]"
+          className="paper-texture mx-auto aspect-[1/1.5] border border-[#241c16]/15 shadow-[0_12px_32px_-20px_rgba(36,28,22,0.5)]"
           style={{
             width: `min(${Math.round(860 * zoom)}px, ${Math.round(96 * zoom)}vw)`,
             perspective: "1800px",
