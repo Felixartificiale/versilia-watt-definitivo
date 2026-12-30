@@ -63,6 +63,28 @@ body {
     radial-gradient(ellipse at 30% 20%, rgba(192, 138, 46, 0.05), transparent 55%);
 }
 
+/* ---------- Book (sfoglio 3D) ---------- */
+.book-scene {
+  perspective: 2200px;
+  perspective-origin: 50% 50%;
+}
+
+.flip-leaf {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+  z-index: 30;
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
 /* ---------- Newspaper typography ---------- */
 .headline {
   font-family: var(--font-serif);

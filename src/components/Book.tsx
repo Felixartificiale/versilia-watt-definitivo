@@ -16,10 +16,18 @@ interface BookProps {
   memberName: string | null;
 }
 
-// Il gazzettino parte dalla prima pagina e sfoglia una pagina alla volta:
-// foglio largo e testo in px/rem, senza riduzioni proporzionali che
-// portassero i caratteri sotto la soglia di leggibilità.
+interface FlipState {
+  dir: "fwd" | "back";
+  from: number;
+  to: number;
+  phase: "start" | "end";
+}
+
+// Il gazzettino sfoglia una pagina alla volta (foglio leggibile in px/rem),
+// ma con l'effetto visivo del giornale: il foglio ruota in 3D quando
+// si passa alla pagina successiva o precedente.
 const TOTAL = TOTAL_PAGES - 1; // 14 pagine, 1..14
+const FLIP_MS = 700;
 
 export default function Book({
   articles,
@@ -32,7 +40,18 @@ export default function Book({
 }: BookProps) {
   const [zoom, setZoom] = useState(1);
   const [page, setPage] = useState(1);
+  const [flip, setFlip] = useState<FlipState | null>(null);
   const touchX = useRef<number | null>(null);
+  const timerRef = useRef<number | null>(null);
+
+  const clearTimer = () => {
+    if (timerRef.current) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+  };
+
+  useEffect(() => clearTimer, []);
 
   // Lo zoom scelto resta memorizzato tra una visita e l'altra.
   useEffect(() => {
@@ -53,8 +72,29 @@ export default function Book({
     }
   }, [zoom]);
 
-  const next = useCallback(() => setPage((p) => Math.min(TOTAL, p + 1)), []);
-  const prev = useCallback(() => setPage((p) => Math.max(1, p - 1)), []);
+  const startFlip = useCallback(
+    (dir: "fwd" | "back") => {
+      if (flip) return;
+      const to = dir === "fwd" ? Math.min(TOTAL, page + 1) : Math.max(1, page - 1);
+      if (to === page) return;
+      setFlip({ dir, from: page, to, phase: "start" });
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setFlip((f) => (f ? { ...f, phase: "end" } : f));
+        });
+      });
+      clearTimer();
+      timerRef.current = window.setTimeout(() => {
+        setPage(to);
+        setFlip(null);
+        timerRef.current = null;
+      }, FLIP_MS + 80);
+    },
+    [flip, page]
+  );
+
+  const next = useCallback(() => startFlip("fwd"), [startFlip]);
+  const prev = useCallback(() => startFlip("back"), [startFlip]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -78,22 +118,29 @@ export default function Book({
     touchX.current = null;
   };
 
-  const currentLabel = page === 1 ? "Prima Pagina · La CER" : pageLabel(page);
-  const progress = (page - 1) / (TOTAL - 1);
+  // Pagina statica visibile durante il flip: quella in arrivo, già montata
+  // sotto il foglio che ruota.
+  const staticPage = flip ? flip.to : page;
+
+  const currentLabel = staticPage === 1 ? "Prima Pagina · La CER" : pageLabel(staticPage);
+  const progress = (staticPage - 1) / (TOTAL - 1);
 
   return (
     <div className="flex flex-col items-center">
-      {/* Foglio */}
+      {/* Foglio con prospettiva 3D */}
       <div className="w-full overflow-x-auto px-1 pb-2">
         <div
           className="paper-texture mx-auto min-h-[70vh] border border-[#241c16]/15 shadow-[0_12px_32px_-20px_rgba(36,28,22,0.5)]"
-          style={{ width: `min(${Math.round(860 * zoom)}px, ${Math.round(96 * zoom)}vw)` }}
+          style={{
+            width: `min(${Math.round(860 * zoom)}px, ${Math.round(96 * zoom)}vw)`,
+            perspective: "1800px",
+          }}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
         >
-          <div key={page} className="animate-fade-up">
+          <div key={staticPage} className="relative">
             <NewspaperPage
-              pageNumber={page}
+              pageNumber={staticPage}
               articles={articles}
               editionDate={editionDate}
               editionNumber={editionNumber}
@@ -103,6 +150,41 @@ export default function Book({
               onLogin={onLogin}
               memberName={memberName}
             />
+
+            {/* Foglio che sfoglia */}
+            {flip && (
+              <div
+                className="flip-leaf absolute inset-0"
+                style={{
+                  transformOrigin: flip.dir === "fwd" ? "left center" : "right center",
+                  transform: `rotateY(${
+                    flip.dir === "fwd"
+                      ? flip.phase === "end"
+                        ? -180
+                        : 0
+                      : flip.phase === "end"
+                        ? 180
+                        : 0
+                  }deg)`,
+                  transition:
+                    flip.phase === "end"
+                      ? `transform ${FLIP_MS}ms cubic-bezier(0.42, 0, 0.25, 1)`
+                      : "none",
+                }}
+              >
+                <div className="flip-face paper-texture absolute inset-0">
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#241c16]/12 via-transparent to-transparent" />
+                  <NewspaperPage
+                    pageNumber={flip.from}
+                    articles={articles}
+                    editionDate={editionDate}
+                    editionNumber={editionNumber}
+                    onOpenArticle={() => {}}
+                    onJumpToPage={() => {}}
+                  />
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -111,7 +193,7 @@ export default function Book({
       <div className="mt-5 flex w-full max-w-[860px] items-center gap-4 px-2">
         <button
           onClick={prev}
-          disabled={page === 1}
+          disabled={page === 1 || !!flip}
           className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#241c16]/50 text-xl text-[#241c16] transition-all hover:bg-[#241c16] hover:text-[#faf5e8] disabled:opacity-25 disabled:hover:bg-transparent disabled:hover:text-[#241c16]"
           aria-label="Pagina precedente"
         >
@@ -124,7 +206,7 @@ export default function Book({
               {currentLabel}
             </span>
             <span className="eyebrow text-[12.5px] text-[#44392f]">
-              {page} / {TOTAL}
+              {staticPage} / {TOTAL}
             </span>
           </div>
           <div className="mt-2 h-[3px] overflow-hidden bg-[#241c16]/15">
@@ -137,7 +219,7 @@ export default function Book({
 
         <button
           onClick={next}
-          disabled={page === TOTAL}
+          disabled={page === TOTAL || !!flip}
           className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#241c16]/50 text-xl text-[#241c16] transition-all hover:bg-[#241c16] hover:text-[#faf5e8] disabled:opacity-25 disabled:hover:bg-transparent disabled:hover:text-[#241c16]"
           aria-label="Pagina successiva"
         >
@@ -169,9 +251,12 @@ export default function Book({
           return (
             <button
               key={n}
-              onClick={() => setPage(n)}
+              onClick={() => {
+                if (flip) return;
+                setPage(n);
+              }}
               className={`shrink-0 border px-3 py-1.5 text-[12.5px] font-semibold tracking-[0.05em] uppercase transition-colors ${
-                n === page
+                n === staticPage
                   ? "border-[#241c16] bg-[#241c16] text-[#faf5e8]"
                   : "border-[#241c16]/35 text-[#241c16] hover:border-[#241c16]"
               }`}
