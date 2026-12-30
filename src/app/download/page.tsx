@@ -87,6 +87,38 @@ const FILE = [
     testo: "L'illustrazione della prima pagina, in alta risoluzione.",
     cta: "Scarica l'immagine",
   },
+  {
+    href: "/download/CerCamaiore-Locandina.jpg",
+    nome: "CerCamaiore-Locandina.jpg",
+    titolo: "🖼️ Locandina CER Camaiore (1,0 MB)",
+    testo:
+      "Il manifesto pubblicitario della CER Camaiore, in alta risoluzione: per la bacheca, i social o l'assemblea. Si stampa o si condivide direttamente.",
+    cta: "Scarica la locandina",
+  },
+  {
+    href: "/download/CerCamaiore-Fumetto.jpg",
+    nome: "CerCamaiore-Fumetto.jpg",
+    titolo: "📖 Fumetto CER Camaiore (0,8 MB)",
+    testo:
+      "Le due strisce del fumetto CER Camaiore unite in un'unica immagine verticale ad alta risoluzione. Per leggere la storia o stamparla.",
+    cta: "Scarica il fumetto",
+  },
+  {
+    href: "/download/Manuale_Capo_Redattore.pdf",
+    nome: "Manuale_Capo_Redattore.pdf",
+    titolo: "📘 Manuale del Capo Redattore (PDF)",
+    testo:
+      "La guida operativa del Capo Redattore: Redazione, accessi, archivio soci, backup e testi. Impaginata con la nuova tipografia del sito.",
+    cta: "Scarica il manuale",
+  },
+  {
+    href: "/download/Manuale_Contabile.pdf",
+    nome: "Manuale_Contabile.pdf",
+    titolo: "📗 Manuale del Contabile (PDF)",
+    testo:
+      "La guida operativa del Contabile: riparti, esempi di calcolo, bonifici e controlli. Impaginata con la nuova tipografia del sito.",
+    cta: "Scarica il manuale",
+  },
 ];
 
 export default function DownloadPage() {
