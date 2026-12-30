@@ -223,6 +223,12 @@ export default function Home() {
               ⇧ Carica
             </Link>
             <Link
+              href="/download"
+              className="border border-[#241c16]/40 px-2.5 py-1 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#241c16] transition-colors hover:border-[#241c16]"
+            >
+              ⬇ Scarica
+            </Link>
+            <Link
               href="/contabile"
               className="border border-[#4a5f34] px-2.5 py-1 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#4a5f34] transition-colors hover:bg-[#4a5f34] hover:text-[#faf5e8]"
             >
