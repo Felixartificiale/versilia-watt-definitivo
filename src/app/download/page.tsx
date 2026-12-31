@@ -149,25 +149,7 @@ export default function DownloadPage() {
             </div>
           </div>
 
-          <div className="mt-6 border-l-2 border-[#4a5f34] bg-[#4a5f34]/5 px-3 py-2 text-[13px] leading-snug text-[#2f251e]">
-            <strong>Se il download viene bloccato:</strong> questa anteprima protetta può
-            impedire i salvataggi. In quel caso apri{" "}
-            <Link href="/scarica" className="underline underline-offset-2">
-              la pagina Scarica
-            </Link>{" "}
-            e usa la copia del testo SQL negli appunti.
-          </div>
-
           <div className="rule-double mt-7" />
-          <div className="mt-5 border-2 border-[#4a5f34] p-3 text-center">
-            <p className="text-[13px] leading-snug text-[#2f251e]">
-              I download da questa anteprima possono essere bloccati dal token di accesso.
-              In quel caso usa la pagina che costruisce l&apos;archivio nel browser:
-            </p>
-            <Link href="/codice" className="mt-2 inline-block bg-[#4a5f34] px-4 py-2 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#faf5e8]">
-              Apri /codice
-            </Link>
-          </div>
           <p className="mt-3 text-center text-[13px] tracking-[0.06em] uppercase text-[#44392f]">
             Produci · Condividi · Risparmia
           </p>

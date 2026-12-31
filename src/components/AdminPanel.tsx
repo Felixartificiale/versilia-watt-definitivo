@@ -10,6 +10,7 @@ import EditorPagine from "./EditorPagine";
 import ContabileUsersPanel from "./ContabileUsersPanel";
 import ContabileSociPanel from "./ContabileSociPanel";
 import ContabileAuditPanel from "./ContabileAuditPanel";
+import ProgettoRedazione from "./ProgettoRedazione";
 
 interface Props {
   articles: Article[];
@@ -51,7 +52,9 @@ export default function AdminPanel({
   onChanged,
   initialEditId,
 }: Props) {
-  const [sezione, setSezione] = useState<"giornale" | "sito" | "contabile">("giornale");
+  const [sezione, setSezione] = useState<"giornale" | "sito" | "contabile" | "progetto">(
+    "giornale"
+  );
   const [paginaAttiva, setPaginaAttiva] = useState<number | "archivio" | "tutte">("tutte");
   const [form, setForm] = useState<FormState | null>(null);
   const [saving, setSaving] = useState(false);
@@ -251,6 +254,19 @@ export default function AdminPanel({
             </button>
             <button
               onClick={() => {
+                setSezione("progetto");
+                setForm(null);
+              }}
+              className={`border px-3 py-1 text-[13px] font-semibold tracking-[0.14em] uppercase transition-colors ${
+                sezione === "progetto"
+                  ? "border-[#241c16] bg-[#241c16] text-[#faf5e8]"
+                  : "border-[#241c16]/40 text-[#241c16] hover:border-[#241c16]"
+              }`}
+            >
+              Portati via
+            </button>
+            <button
+              onClick={() => {
                 setSezione("contabile");
                 setForm(null);
               }}
@@ -283,7 +299,9 @@ export default function AdminPanel({
 
         {/* Body */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-5">
-          {sezione === "contabile" ? (
+          {sezione === "progetto" ? (
+            <ProgettoRedazione />
+          ) : sezione === "contabile" ? (
             <div className="mx-auto max-w-[1280px] space-y-8">
               <ContabileUsersPanel />
               <div className="border-t border-[#241c16]/25 pt-6">
