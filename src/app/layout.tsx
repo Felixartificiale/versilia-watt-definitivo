@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="stylesheet" href={FONTS} />
       </head>
       <body>
-        <div className="sticky top-0 z-[80] flex justify-center border-b border-[#cdbf9f] bg-[#f2ead6] py-1.5">
+        <div className="sticky top-0 z-[80] flex justify-end border-b border-[#cdbf9f] bg-[#f2ead6] px-3 py-1.5">
           <ModalitaSwitch />
         </div>
         {children}

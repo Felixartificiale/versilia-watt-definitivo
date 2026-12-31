@@ -12,18 +12,20 @@ const FILE = [
   {
     href: "/download/CerCamaiore-Locandina.jpg",
     nome: "CerCamaiore-Locandina.jpg",
-    titolo: "🖼️ Locandina CER Camaiore (1,0 MB)",
+    titolo: "🖼️ Locandina CER Camaiore (0,3 MB)",
     testo:
-      "Il manifesto pubblicitario della CER Camaiore, in alta risoluzione: per la bacheca, i social o l'assemblea. Si stampa o si condivide direttamente.",
+      "Il manifesto della CER Camaiore con i personaggi ringiovaniti. Risoluzione 864 × 1152 px: ottima per telefono, social e stampa piccola; per un manifesto grande serve il file originale ad alta risoluzione.",
     cta: "Scarica la locandina",
+    classeAnteprima: "h-56 w-auto max-w-full border border-[#241c16]/30 object-contain",
   },
   {
     href: "/download/CerCamaiore-Fumetto.jpg",
     nome: "CerCamaiore-Fumetto.jpg",
-    titolo: "📖 Fumetto CER Camaiore (0,8 MB)",
+    titolo: "📖 Fumetto CER Camaiore (0,7 MB)",
     testo:
-      "Le due strisce del fumetto CER Camaiore unite in un'unica immagine verticale ad alta risoluzione. Per leggere la storia o stamparla.",
+      "Due vignette impaginate in orizzontale, come una pagina aperta con la piega al centro: a sinistra le case che si scambiano energia, a destra lo sportello dove ci si iscrive.",
     cta: "Scarica il fumetto",
+    classeAnteprima: "w-full border border-[#241c16]/30 object-contain",
   },
 ];
 
@@ -62,6 +64,7 @@ export default function DownloadPage() {
               <div key={f.href} className="border border-[#241c16]/40 p-4">
                 <h2 className="headline text-[19px] leading-tight font-semibold">{f.titolo}</h2>
                 <p className="mt-1 text-[14px] leading-snug text-[#2f251e]">{f.testo}</p>
+                <img src={f.href} alt="" className={`mt-3 bg-[#f2ead6] ${f.classeAnteprima}`} loading="lazy" />
                 <div className="mt-2 flex flex-wrap items-center gap-3">
                   <a
                     href={f.href}

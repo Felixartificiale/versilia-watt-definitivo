@@ -125,10 +125,23 @@ export default function Book({
   const currentLabel = staticPage === 1 ? "Prima Pagina · La CER" : pageLabel(staticPage);
   const progress = (staticPage - 1) / (TOTAL - 1);
 
+  const frecciaLaterale =
+    "sticky top-[36vh] z-30 hidden h-16 w-16 shrink-0 items-center justify-center self-start rounded-full border-2 border-[#241c16] bg-[#f2ead6] text-4xl leading-none text-[#241c16] shadow-[0_8px_20px_-8px_rgba(36,28,22,0.55)] transition-all hover:bg-[#241c16] hover:text-[#faf5e8] disabled:opacity-25 disabled:hover:bg-[#f2ead6] disabled:hover:text-[#241c16] lg:flex";
+
   return (
     <div className="flex flex-col items-center">
-      {/* Foglio con prospettiva 3D */}
-      <div className="w-full overflow-x-auto px-1 pb-2">
+      {/* Foglio con prospettiva 3D, affiancato dai tasti di sfogliatura:
+          grandi, ai lati, e sempre visibili mentre si scorre la pagina. */}
+      <div className="flex w-full items-start justify-center gap-2 sm:gap-3">
+        <button
+          onClick={prev}
+          disabled={page === 1 || !!flip}
+          className={frecciaLaterale}
+          aria-label="Pagina precedente"
+        >
+          ‹
+        </button>
+        <div className="min-w-0 flex-1 overflow-x-auto px-1 pb-2">
         <div
           className="paper-texture mx-auto aspect-[1/1.5] border border-[#241c16]/15 shadow-[0_12px_32px_-20px_rgba(36,28,22,0.5)]"
           style={{
@@ -187,40 +200,51 @@ export default function Book({
             )}
           </div>
         </div>
+        </div>
+        <button
+          onClick={next}
+          disabled={page === TOTAL || !!flip}
+          className={frecciaLaterale}
+          aria-label="Pagina successiva"
+        >
+          ›
+        </button>
       </div>
 
-      {/* Navigazione */}
-      <div className="mt-5 flex w-full max-w-[860px] items-center gap-4 px-2">
+      {/* Riga di progresso: resta sotto il foglio, come prima */}
+      <div className="mt-4 w-full max-w-[860px] px-2">
+        <div className="flex items-baseline justify-between gap-3">
+          <span className="font-semibold text-[13px] tracking-[0.06em] uppercase">
+            {currentLabel}
+          </span>
+          <span className="eyebrow text-[12.5px] text-[#44392f]">
+            {staticPage} / {TOTAL}
+          </span>
+        </div>
+        <div className="mt-2 h-[3px] overflow-hidden bg-[#241c16]/15">
+          <div
+            className="h-full bg-[#241c16] transition-all duration-300"
+            style={{ width: `${Math.max(4, progress * 100)}%` }}
+          />
+        </div>
+      </div>
+
+      {/* Tasti di sfogliatura sotto il foglio: solo sotto i 1024px,
+          dove i tasti laterali stringerebbero troppo il foglio. */}
+      <div className="mt-3 flex w-full max-w-[860px] items-center justify-between px-2 lg:hidden">
         <button
           onClick={prev}
           disabled={page === 1 || !!flip}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#241c16]/50 text-xl text-[#241c16] transition-all hover:bg-[#241c16] hover:text-[#faf5e8] disabled:opacity-25 disabled:hover:bg-transparent disabled:hover:text-[#241c16]"
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#241c16]/50 text-2xl text-[#241c16] transition-all hover:bg-[#241c16] hover:text-[#faf5e8] disabled:opacity-25 disabled:hover:bg-transparent disabled:hover:text-[#241c16]"
           aria-label="Pagina precedente"
         >
           ‹
         </button>
-
-        <div className="flex-1">
-          <div className="flex items-baseline justify-between gap-3">
-            <span className="font-semibold text-[13px] tracking-[0.06em] uppercase">
-              {currentLabel}
-            </span>
-            <span className="eyebrow text-[12.5px] text-[#44392f]">
-              {staticPage} / {TOTAL}
-            </span>
-          </div>
-          <div className="mt-2 h-[3px] overflow-hidden bg-[#241c16]/15">
-            <div
-              className="h-full bg-[#241c16] transition-all duration-300"
-              style={{ width: `${Math.max(4, progress * 100)}%` }}
-            />
-          </div>
-        </div>
-
+        <span className="eyebrow text-[12px] text-[#44392f]">Sfoglia le pagine</span>
         <button
           onClick={next}
           disabled={page === TOTAL || !!flip}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#241c16]/50 text-xl text-[#241c16] transition-all hover:bg-[#241c16] hover:text-[#faf5e8] disabled:opacity-25 disabled:hover:bg-transparent disabled:hover:text-[#241c16]"
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#241c16]/50 text-2xl text-[#241c16] transition-all hover:bg-[#241c16] hover:text-[#faf5e8] disabled:opacity-25 disabled:hover:bg-transparent disabled:hover:text-[#241c16]"
           aria-label="Pagina successiva"
         >
           ›

@@ -25,7 +25,7 @@ function Firma({ a }: { a: Article }) {
 // come un quotidiano, con i testi su colonne che riempiono il foglio.
 export default function PaginaCer({ apertura, spalla, onOpenArticle }: Props) {
   return (
-    <div className="mt-5 flex flex-1 flex-col">
+    <div className="mt-5 flex min-h-0 flex-1 flex-col overflow-hidden">
       <article
         className="group cursor-pointer"
         data-articolo={apertura.id}

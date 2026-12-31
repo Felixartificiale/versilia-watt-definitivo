@@ -7,8 +7,7 @@ const FV = {
     "Dai rendimenti del 22-24% delle celle TOPCon alle tegole solari per i centri storici: cosa cambia davvero, e come scegliere l'impianto giusto.",
   category: "Fotovoltaico",
   author: "Redazione Versilia Watt",
-  imageUrl:
-    "https://images.pexels.com/photos/12243093/pexels-photo-12243093.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
+  imageUrl: "/images/gazzettino/pag03.jpg",
   pageNumber: 3,
   content: `Negli ultimi anni il settore del fotovoltaico ha vissuto una vera rivoluzione tecnologica. Installare un impianto solare oggi non significa più soltanto fare una scelta ecologica, ma compiere un investimento altamente redditizio, supportato da tecnologie sempre più efficienti e integrate nell'architettura domestica. In questa guida scopriamo i benefici reali, le innovazioni nei materiali e i criteri fondamentali per scegliere l'impianto giusto.
 
@@ -59,8 +58,7 @@ const RISPARMIO = {
     "Le bollette non cambiano: il movimento economico corre su un binario parallelo, gestito dal GSE, che premia per 20 anni ogni kWh prodotto e consumato nello stesso momento. Ecco i conti, con due esempi concreti.",
   category: "Risparmio",
   author: "Redazione Versilia Watt",
-  imageUrl:
-    "https://images.pexels.com/photos/17762230/pexels-photo-17762230.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
+  imageUrl: "/images/gazzettino/pag04.jpg",
   pageNumber: 4,
   content: `Quando si parla di Comunità Energetiche Rinnovabili (CER), la domanda più frequente è sempre la stessa: "In concreto, quanto si guadagna e quanto si risparmia?". A differenza di quanto molti pensano, una CER non modifica le bollette tradizionali: ogni membro continua a pagare il proprio fornitore come ha sempre fatto. Il movimento economico avviene su un binario parallelo, gestito dal GSE (Gestore dei Servizi Energetici), che premia per 20 anni ogni singolo kilowattora (kWh) prodotto e consumato contemporaneamente all'interno della stessa cabina primaria.
 

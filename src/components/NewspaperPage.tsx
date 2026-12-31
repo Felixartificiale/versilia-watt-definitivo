@@ -168,19 +168,59 @@ function SectionHead({
   );
 }
 
-function PageFoot({ n, name }: { n: number; name: string }) {
+// Foto nuove che sostituiscono quelle in archivio per le pagine 3 e 4
+// (personaggi ringiovaniti, su richiesta della redazione).
+const PAGINA_FOTO: Record<number, string> = {
+  3: "/images/gazzettino/pag03.jpg",
+  4: "/images/gazzettino/pag04.jpg",
+};
+
+// Scorci del territorio da aggiungere in basso, centrati e sempre nello
+// stesso punto, per le pagine 8–12: solo decorazione.
+const PAGINA_DECOR: Record<number, { src: string; alt: string }> = {
+  8: {
+    src: "/images/gazzettino/decor-pag08.jpg",
+    alt: "Scorcio di Camaiore: la piazza con la chiesa e i tetti fotovoltaici, le Apuane sullo sfondo",
+  },
+  9: {
+    src: "/images/gazzettino/decor-pag09.jpg",
+    alt: "Scorcio della costa versiliese: la spiaggia, il pontile del Lido e le Apuane",
+  },
+  10: {
+    src: "/images/gazzettino/decor-pag10.jpg",
+    alt: "Scorcio di una chiesa in pietra del territorio di Camaiore",
+  },
+  11: {
+    src: "/images/gazzettino/decor-pag11.jpg",
+    alt: "Scorcio di una chiesa in pietra in collina, tra ulivi e cipressi",
+  },
+  12: {
+    src: "/images/gazzettino/decor-pag12.jpg",
+    alt: "Scorcio di un borgo collinare di Camaiore tra gli uliveti, con le Apuane sullo sfondo",
+  },
+};
+
+// Piè di pagina unico per tutte le pagine: stessa riga, stessa altezza,
+// sempre in fondo al foglio (mt-auto + shrink-0).
+function PageFoot({
+  n,
+  name,
+  left,
+  right,
+}: {
+  n: number;
+  name: string;
+  left?: string;
+  right?: string;
+}) {
   return (
-    <>
-      <div className="mt-auto pt-[0.8cqw]">
-        <div className="eyebrow flex items-baseline justify-between [font-size:12px] text-[#44392f]">
-          <span>
-            Pag. {n} — {name}
-          </span>
-          <span>Comune di Camaiore · versiliawatt.it</span>
-        </div>
-        <div className="rule-double mt-[0.5cqw]" />
+    <div className="mt-auto shrink-0 pt-[0.6cqw]">
+      <div className="eyebrow flex items-baseline justify-between gap-[1cqw] [font-size:11.5px] text-[#44392f]">
+        <span className="truncate">{left ?? `Pag. ${n} — ${name}`}</span>
+        <span className="truncate">{right ?? "Comune di Camaiore · cercamaiore.it"}</span>
       </div>
-    </>
+      <div className="rule-double mt-[0.35cqw]" />
+    </div>
   );
 }
 
@@ -275,25 +315,14 @@ export default function NewspaperPage({
           >
             cercamaiore@gmail.com
           </a>
-          <div className="grid w-[86%] grid-cols-2 divide-x divide-[#241c16]/50 [font-size:17px] leading-relaxed">
-            <p>
-              <strong className="headline block uppercase">Sportello energia</strong>
-              Municipio di Camaiore
-              <br />
-              martedì e giovedì, 15–18
-            </p>
-            <p>
-              <strong className="headline block uppercase">Gazebo in piazza</strong>
-              sabato mattina
-              <br />
-              9–12
-            </p>
-          </div>
+          <p className="[font-size:17px] leading-relaxed">
+            <strong className="headline block uppercase">Sportello energia</strong>
+            Municipio di Camaiore
+            <br />
+            martedì e giovedì, 15–18
+          </p>
         </div>
-        <p className="eyebrow [font-size:12.5px] text-[#44392f]">
-          Comunità Energetica Rinnovabile Camaiore
-        </p>
-        <div className="rule-double mt-[2cqw]" />
+        <PageFoot n={QUARTA_PAGE} name="Quarta di copertina" />
       </div>
     );
   }
@@ -497,15 +526,12 @@ export default function NewspaperPage({
           </div>
         </div>
 
-        <div className="mt-[0.9cqw]">
-          <div className="eyebrow flex items-baseline justify-between [font-size:12px] text-[#44392f]">
-            <span>
-              Anno III · N. {editionNumber} · {dateStr}
-            </span>
-            <span>Pag. 1 — Prima pagina</span>
-          </div>
-          <div className="rule-double mt-[0.5cqw]" />
-        </div>
+        <PageFoot
+          n={1}
+          name="Prima pagina"
+          left={`Anno III · N. ${editionNumber} · ${dateStr}`}
+          right="Pag. 1 — Prima pagina"
+        />
       </div>
     );
   }
@@ -601,6 +627,17 @@ export default function NewspaperPage({
           ))}
         </div>
 
+        {PAGINA_DECOR[BOLLETTINO_PAGE] && (
+          <figure className="mx-auto mt-[1cqw] w-[48%] shrink-0">
+            <img
+              src={PAGINA_DECOR[BOLLETTINO_PAGE].src}
+              alt={PAGINA_DECOR[BOLLETTINO_PAGE].alt}
+              className="np-photo aspect-[16/8] w-full border border-[#241c16]/30 object-cover"
+              loading="lazy"
+            />
+          </figure>
+        )}
+
         <PageFoot n={BOLLETTINO_PAGE} name="Il Bollettino del Sole" />
       </div>
     );
@@ -670,6 +707,8 @@ export default function NewspaperPage({
   /* ---------------- Pagine di sezione ---------------- */
   const lead = pageArticles[0];
   const rest = pageArticles.slice(1);
+  // Foto sostitutiva per la pagina (3 e 4), se prevista.
+  const fotoLead = PAGINA_FOTO[pageNumber] ?? lead?.imageUrl;
 
   return (
     <div className="np-page paper-texture flex h-full flex-col px-[4.5%] py-[3%]">
@@ -700,9 +739,9 @@ export default function NewspaperPage({
                 {pageArticles[0].subtitle}
               </p>
               <div className="mt-[0.35cqw] flex items-center gap-[0.7cqw]">
-                {pageArticles[0].imageUrl && (
+                {fotoLead && (
                   <img
-                    src={pageArticles[0].imageUrl}
+                    src={fotoLead}
                     alt={pageArticles[0].title}
                     className="np-photo h-20 w-[24%] shrink-0 object-cover"
                     loading="lazy"
@@ -786,9 +825,9 @@ export default function NewspaperPage({
               <div className="mt-[0.6cqw] border-y border-[#241c16]/25 py-[0.35cqw]">
                 <Byline a={lead} />
               </div>
-              {lead.imageUrl && (
+              {fotoLead && (
                 <img
-                  src={lead.imageUrl}
+                  src={fotoLead}
                   alt={lead.title}
                   className="np-photo mt-[0.9cqw] aspect-[1.85/1] w-full shrink-0 object-cover transition-transform duration-500 group-hover:scale-[1.01]"
                   loading="lazy"
@@ -818,9 +857,9 @@ export default function NewspaperPage({
                 {lead.subtitle}
               </p>
               <div className="mt-[1cqw] flex gap-[1.2cqw]">
-                {lead.imageUrl && (
+                {fotoLead && (
                   <img
-                    src={lead.imageUrl}
+                    src={fotoLead}
                     alt={lead.title}
                     className="np-photo aspect-[1.35/1] w-[38%] shrink-0 object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                     loading="lazy"
@@ -896,6 +935,17 @@ export default function NewspaperPage({
           </>
           )}
         </div>
+      )}
+
+      {PAGINA_DECOR[pageNumber] && (
+        <figure className="mx-auto mt-[0.9cqw] w-[54%] shrink-0">
+          <img
+            src={PAGINA_DECOR[pageNumber].src}
+            alt={PAGINA_DECOR[pageNumber].alt}
+            className="np-photo aspect-[16/8] w-full border border-[#241c16]/30 object-cover"
+            loading="lazy"
+          />
+        </figure>
       )}
 
       <div className="mt-[1cqw] border-t border-[#241c16]/40 pt-[0.7cqw]">

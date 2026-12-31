@@ -51,52 +51,47 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
         }}
       />
 
-      <header className="relative z-10 border-b border-[#241c16] bg-[#f2ead6]">
-        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-3 px-4 py-2">
-          <Link href="/" className="masthead text-[15px] tracking-[0.06em] text-[#241c16]">
-            CER Camaiore
-          </Link>
-          <Link
-            href="/#giornale"
-            className="bg-[#241c16] px-3 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#faf5e8] transition-colors hover:bg-[#4a5f34]"
-          >
-            📰 Gazzettino
-          </Link>
-        </div>
-      </header>
-
-      <nav aria-label="Sezioni del sito" className="relative z-10 border-b border-[#241c16] bg-[#faf5e8]">
-        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-center gap-x-5 gap-y-1 px-3 py-2">
-          {SITE_LINKS.map((l) => {
-            const active = l.slug === slug;
-            return (
-              <Link
-                key={l.slug}
-                href={`/${l.slug}`}
-                aria-current={active ? "page" : undefined}
-                className={`text-[11.5px] font-semibold tracking-[0.07em] uppercase transition-colors ${
-                  active
-                    ? "text-[#241c16] underline decoration-[#4a5f34] decoration-2 underline-offset-4"
-                    : "text-[#44392f] hover:text-[#241c16]"
-                }`}
+      {/*
+        Niente testata con «CER Camaiore» + tasto Gazzettino duplicato:
+        il selettore Gazzettino/Sito sta in alto a destra (layout) e le
+        sezioni stanno nella colonna di sinistra, come un indice.
+        Su mobile la colonna diventa una riga scorrevole in cima.
+      */}
+      <main className="relative z-10 px-4 py-5">
+        <div className="mx-auto max-w-[1240px]">
+          <div className="grid items-start gap-5 lg:grid-cols-[218px_minmax(0,1fr)]">
+            <aside className="border border-[#241c16]/50 bg-[#faf5e8] px-4 py-3 lg:sticky lg:top-16 lg:px-4 lg:py-4">
+              <p className="masthead text-[17px] tracking-[0.05em] text-[#241c16]">
+                CER Camaiore
+              </p>
+              <p className="eyebrow mt-1 hidden text-[10.5px] text-[#4a5f34] lg:block">
+                Produci · Condividi · Risparmia
+              </p>
+              <nav
+                aria-label="Sezioni del sito"
+                className="no-scrollbar mt-2 flex gap-x-4 overflow-x-auto lg:mt-3 lg:flex-col lg:gap-x-0 lg:overflow-visible"
               >
-                {l.label}
-              </Link>
-            );
-          })}
-        </div>
-      </nav>
+                {SITE_LINKS.map((l) => {
+                  const active = l.slug === slug;
+                  return (
+                    <Link
+                      key={l.slug}
+                      href={`/${l.slug}`}
+                      aria-current={active ? "page" : undefined}
+                      className={`py-1 whitespace-nowrap text-[11.5px] font-semibold tracking-[0.07em] uppercase transition-colors lg:border-b lg:border-[#241c16]/15 lg:py-2 ${
+                        active
+                          ? "text-[#241c16] underline decoration-[#4a5f34] decoration-2 underline-offset-4 lg:border-l-2 lg:border-l-[#4a5f34] lg:pl-2 lg:no-underline"
+                          : "text-[#44392f] hover:text-[#241c16] lg:pl-2"
+                      }`}
+                    >
+                      {l.label}
+                    </Link>
+                  );
+                })}
+              </nav>
+            </aside>
 
-      <main className="relative z-10 px-4 py-8">
-        <div className="mx-auto max-w-[1200px]">
-          <div className="mb-6 text-center">
-            <p className="masthead text-[clamp(28px,5vw,44px)] text-[#241c16]">CER Camaiore</p>
-            <p className="mt-1 text-[13px] tracking-[0.12em] uppercase text-[#44392f]">
-              Il gazzettino della transizione energetica del Comune di Camaiore
-            </p>
-          </div>
-
-          <div className="paper-texture px-5 py-8 shadow-[0_18px_40px_-24px_rgba(43,33,26,0.5)] sm:px-10 sm:py-12">
+            <div className="paper-texture min-w-0 px-5 py-7 shadow-[0_18px_40px_-24px_rgba(43,33,26,0.5)] sm:px-10 sm:py-10">
             <div className="rule-double" />
 
             <p className="eyebrow mt-5 text-[12.5px] text-[#4a5f34]">
@@ -112,6 +107,20 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
             )}
 
             <div className="rule-thin mt-6" />
+
+            {!areaRiservata && page!.fotoAngolo && (
+              <figure className="mt-5 ml-auto w-[52%] max-w-[270px]">
+                <img
+                  src={page!.fotoAngolo.src}
+                  alt={page!.fotoAngolo.alt}
+                  className="np-photo aspect-[16/10] w-full object-cover"
+                  loading="lazy"
+                />
+                <figcaption className="eyebrow mt-1.5 text-[11px] text-[#44392f]">
+                  {page!.fotoAngolo.caption}
+                </figcaption>
+              </figure>
+            )}
 
             {!areaRiservata && page!.hero && (
               <figure className="mt-6">
@@ -422,14 +431,24 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
                   </div>
                 )}
 
-                {page!.immagineFinale && (
-                  <img
-                    src={page!.immagineFinale.src}
-                    alt={page!.immagineFinale.alt}
-                    className="np-photo mt-8 aspect-[16/9] w-full object-cover"
-                    loading="lazy"
-                  />
-                )}
+                {page!.immagineFinale &&
+                  (page!.immagineFinale.align === "destra" ? (
+                    <figure className="mt-8 ml-auto w-full sm:w-[52%]">
+                      <img
+                        src={page!.immagineFinale.src}
+                        alt={page!.immagineFinale.alt}
+                        className="np-photo aspect-[16/9] w-full object-cover"
+                        loading="lazy"
+                      />
+                    </figure>
+                  ) : (
+                    <img
+                      src={page!.immagineFinale.src}
+                      alt={page!.immagineFinale.alt}
+                      className="np-photo mt-8 aspect-[16/9] w-full object-cover"
+                      loading="lazy"
+                    />
+                  ))}
               </>
             )}
 
@@ -437,6 +456,7 @@ export default async function SitoPage({ params }: { params: Promise<{ slug: str
             <p className="mt-3 text-center text-[13px] tracking-[0.06em] uppercase text-[#44392f]">
               Produci · Condividi · Risparmia
             </p>
+            </div>
           </div>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">

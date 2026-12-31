@@ -152,19 +152,45 @@ export default function Home() {
         }}
       />
 
-      {/* Top bar */}
-      <div className="relative z-20 border-b border-[#241c16] bg-[#f2ead6]">
-        <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-2 px-4 py-2">
-          <div className="flex items-baseline gap-3">
-            <span className="masthead text-[16px] tracking-[0.04em] text-[#241c16]">
-              CER Camaiore
-            </span>
-            <span className="hidden text-[12.5px] tracking-[0.06em] uppercase text-[#44392f] sm:inline">
-              {formatDateIt(editionDate)} · N. {editionNumber}
-            </span>
+      {/* Riga scorrevole: resta in alto, a tutta larghezza */}
+      <div className="relative z-20">
+        <Ticker />
+      </div>
+
+      {/*
+        Sotto la riga, a sinistra del gazzettino, sta la testata;
+        sopra la riga, a destra, stanno ricerca e pulsanti.
+        Su schermi larghi (1400px+) sono due colonne ai lati del foglio;
+        sugli altri schermi si impilano in modo compatto, per non
+        costringere a scrollare su e giù per raggiungere il giornale.
+      */}
+      <div className="relative z-10 mx-auto grid max-w-[1680px] items-start gap-4 px-3 py-3 sm:px-4 min-[1400px]:grid-cols-[232px_minmax(0,1fr)_248px]">
+        <aside className="order-1 border border-[#241c16]/50 bg-[#f2ead6]/80 px-4 py-3 text-center min-[1400px]:sticky min-[1400px]:top-16 min-[1400px]:text-left">
+          <h1 className="masthead text-[clamp(26px,3vw,36px)] text-[#241c16]">
+            CER Camaiore
+          </h1>
+          <p className="mt-2 text-[14px] leading-snug text-[#241c16]">
+            Il gazzettino della transizione energetica del Comune di Camaiore
+          </p>
+          <p className="eyebrow mt-2 text-[11px] text-[#44392f]">
+            {formatDateIt(editionDate)} · N. {editionNumber}
+          </p>
+          <div className="rule-double mt-3" />
+          <div className="flex items-center justify-between px-1 py-2">
+            {["Produci", "Condividi", "Risparmia"].map((t, i) => (
+              <span key={t} className="flex items-center gap-2">
+                {i > 0 && <span className="text-[11px]">●</span>}
+                <span className="eyebrow text-[11.5px] text-[#241c16]">{t}</span>
+              </span>
+            ))}
           </div>
-          <div className="flex w-full flex-wrap items-center gap-2 md:w-auto md:flex-nowrap">
-            <form onSubmit={doSearch} className="relative w-full md:w-auto">
+          <div className="h-px bg-[#241c16]" />
+        </aside>
+
+        <aside className="order-2 border border-[#241c16]/50 bg-[#f2ead6]/80 p-3 min-[1400px]:order-3 min-[1400px]:sticky min-[1400px]:top-16">
+          <p className="eyebrow mb-2 text-[11px] text-[#44392f]">Cerca e azioni</p>
+          <div className="flex flex-wrap items-center gap-2 min-[1400px]:flex-col min-[1400px]:items-stretch">
+            <form onSubmit={doSearch} className="relative w-full">
               <input
                 value={query}
                 onChange={(e) => {
@@ -172,7 +198,7 @@ export default function Home() {
                   if (!e.target.value.trim()) setResults(null);
                 }}
                 placeholder="Cerca nel gazzettino..."
-                className="w-full border border-[#241c16]/40 bg-transparent py-1 pr-7 pl-2 text-[13px] tracking-normal outline-none placeholder:text-[#44392f]/80 focus:border-[#241c16] md:w-52"
+                className="w-full border border-[#241c16]/40 bg-transparent py-1.5 pr-7 pl-2 text-[13px] tracking-normal outline-none placeholder:text-[#44392f]/80 focus:border-[#241c16]"
               />
               <button
                 type="submit"
@@ -184,7 +210,7 @@ export default function Home() {
             </form>
             <button
               onClick={() => setShowBookmarks((v) => !v)}
-              className={`border px-2.5 py-1 text-[12.5px] font-semibold tracking-[0.06em] uppercase transition-colors ${
+              className={`border px-2.5 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase transition-colors ${
                 showBookmarks
                   ? "border-[#241c16] bg-[#241c16] text-[#faf5e8]"
                   : "border-[#241c16]/40 text-[#241c16] hover:border-[#241c16]"
@@ -195,7 +221,7 @@ export default function Home() {
             {member ? (
               <button
                 onClick={() => setAuthTab("signup")}
-                className="max-w-[130px] truncate border border-[#4a5f34] bg-[#4a5f34] px-2.5 py-1 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#faf5e8]"
+                className="max-w-[130px] truncate border border-[#4a5f34] bg-[#4a5f34] px-2.5 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#faf5e8] min-[1400px]:max-w-none"
                 title={member.email}
               >
                 {member.name.split(" ")[0]}
@@ -204,13 +230,13 @@ export default function Home() {
               <>
                 <button
                   onClick={() => setAuthTab("login")}
-                  className="border border-[#241c16]/40 px-2.5 py-1 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#241c16] transition-colors hover:border-[#241c16]"
+                  className="border border-[#241c16]/40 px-2.5 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#241c16] transition-colors hover:border-[#241c16]"
                 >
                   Accedi
                 </button>
                 <Link
                   href="/iscriviti"
-                  className="border border-[#4a5f34] bg-[#4a5f34] px-2.5 py-1 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#faf5e8] transition-colors hover:bg-[#3d4d2c]"
+                  className="border border-[#4a5f34] bg-[#4a5f34] px-2.5 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#faf5e8] transition-colors hover:bg-[#3d4d2c]"
                 >
                   Iscriviti
                 </Link>
@@ -218,93 +244,67 @@ export default function Home() {
             )}
             <Link
               href="/carica"
-              className="border border-[#241c16]/40 px-2.5 py-1 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#241c16] transition-colors hover:border-[#241c16]"
+              className="border border-[#241c16]/40 px-2.5 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#241c16] transition-colors hover:border-[#241c16] min-[1400px]:text-center"
             >
               ⇧ Carica
             </Link>
             <Link
               href="/download"
-              className="border border-[#241c16]/40 px-2.5 py-1 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#241c16] transition-colors hover:border-[#241c16]"
+              className="border border-[#241c16]/40 px-2.5 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#241c16] transition-colors hover:border-[#241c16] min-[1400px]:text-center"
             >
               ⬇ Scarica
             </Link>
             <Link
               href="/contabile"
-              className="border border-[#4a5f34] px-2.5 py-1 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#4a5f34] transition-colors hover:bg-[#4a5f34] hover:text-[#faf5e8]"
+              className="border border-[#4a5f34] px-2.5 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#4a5f34] transition-colors hover:bg-[#4a5f34] hover:text-[#faf5e8] min-[1400px]:text-center"
             >
               € Contabile
             </Link>
             <button
               onClick={() => setChiediPassword(true)}
-              className="border border-[#241c16]/40 px-2.5 py-1 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#241c16] transition-colors hover:border-[#241c16]"
+              className="border border-[#241c16]/40 px-2.5 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#241c16] transition-colors hover:border-[#241c16]"
             >
               ✎ Redazione
             </button>
           </div>
-        </div>
-        <Ticker />
-      </div>
+        </aside>
 
-      {/* Masthead */}
-      <header className="relative z-10 px-4 pt-7 pb-3 text-center">
-        <h1 className="masthead text-[clamp(32px,4.6vw,54px)] text-[#241c16]">
-          CER Camaiore
-        </h1>
-        <p className="mt-3 text-[clamp(15px,1.6vw,19px)] leading-tight text-[#241c16]">
-          Il gazzettino della transizione energetica del Comune di Camaiore
-        </p>
-        <div className="mx-auto mt-4 max-w-[1240px] px-2">
-          <div className="rule-double" />
-          <div className="flex items-center justify-between px-[4%] py-2">
-            {["Produci", "Condividi", "Risparmia"].map((t, i) => (
-              <span key={t} className="flex items-center gap-3">
-                {i > 0 && <span className="text-[12px]">●</span>}
-                <span className="eyebrow text-[13px] text-[#241c16]">
-                  {t}
-                </span>
-              </span>
-            ))}
-          </div>
-          <div className="h-px bg-[#241c16]" />
-        </div>
-      </header>
-
-      {/* Main */}
-      <main id="giornale" className="relative z-10 px-2 pt-4 pb-8 sm:px-4">
-        {loading ? (
-          <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3">
-            <div className="masthead animate-pulse text-4xl text-[#241c16]">
-              CER Camaiore
+        <main id="giornale" className="order-3 min-w-0 px-1 pt-1 pb-2 min-[1400px]:order-2">
+          {loading ? (
+            <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3">
+              <div className="masthead animate-pulse text-4xl text-[#241c16]">
+                CER Camaiore
+              </div>
+              <p className="text-sm text-[#44392f] italic">
+                La redazione sta preparando il bollettino...
+              </p>
             </div>
-            <p className="text-sm text-[#44392f] italic">
-              La redazione sta preparando il bollettino...
-            </p>
-          </div>
-        ) : showBookmarks ? (
-          <BookmarksView
-            articles={bookmarkedArticles}
-            onOpen={openArticleHandler}
-            onBack={() => setShowBookmarks(false)}
-            onRemove={toggleBookmark}
-          />
-        ) : (
-          <Book
-            articles={articles}
-            editionDate={editionDate}
-            editionNumber={editionNumber}
-            onOpenArticle={openArticleHandler}
-            onSignup={() => setAuthTab("signup")}
-            onLogin={() => setAuthTab("login")}
-            memberName={member?.name ?? null}
-          />
-        )}
+          ) : showBookmarks ? (
+            <BookmarksView
+              articles={bookmarkedArticles}
+              onOpen={openArticleHandler}
+              onBack={() => setShowBookmarks(false)}
+              onRemove={toggleBookmark}
+            />
+          ) : (
+            <Book
+              articles={articles}
+              editionDate={editionDate}
+              editionNumber={editionNumber}
+              onOpenArticle={openArticleHandler}
+              onSignup={() => setAuthTab("signup")}
+              onLogin={() => setAuthTab("login")}
+              memberName={member?.name ?? null}
+            />
+          )}
 
-        {!showBookmarks && (
-          <p className="mt-6 text-center text-[12.5px] tracking-[0.06em] uppercase text-[#44392f]">
-            Usa le frecce ← → · scorri con il dito · tocca i bordi delle pagine
-          </p>
-        )}
-      </main>
+          {!showBookmarks && (
+            <p className="mt-4 text-center text-[12.5px] tracking-[0.06em] uppercase text-[#44392f]">
+              Usa le frecce ← → · scorri con il dito · tocca i bordi delle pagine
+            </p>
+          )}
+        </main>
+      </div>
 
       {/* Dal Comune di Camaiore */}
       <section className="relative z-10 px-4 pb-2">

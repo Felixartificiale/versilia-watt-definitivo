@@ -30,8 +30,11 @@ export type SitoPagina = {
   hero?: SitoFoto;
   /** Galleria fotografica sotto il testo. */
   gallery?: SitoFoto[];
-  /** Illustrazione che chiude la pagina, in basso. */
-  immagineFinale?: { src: string; alt: string };
+  /** Illustrazione che chiude la pagina, in basso. Con align:"destra"
+   *  sta nello spazio in basso a destra invece che a tutta larghezza. */
+  immagineFinale?: { src: string; alt: string; align?: "destra" | "intera" };
+  /** Piccola illustrazione nell'angolo in alto a destra della pagina. */
+  fotoAngolo?: SitoFoto;
   /** Documenti scaricabili (PDF) presentati come schede. */
   documenti?: { titolo: string; testo: string; etichetta: string; url: string; nota?: string }[];
   /** Caselle riservate ai loghi dei partner con accordo. */
@@ -129,8 +132,8 @@ const FOTOVOLTAICO: SitoPagina = {
   intro:
     "Negli ultimi anni il settore del fotovoltaico ha vissuto una vera rivoluzione tecnologica. Installare un impianto solare oggi non significa più soltanto fare una scelta ecologica, ma compiere un investimento altamente redditizio, supportato da tecnologie sempre più efficienti e integrate nell'architettura domestica. In questa guida scopriamo i benefici reali, le innovazioni nei materiali e i criteri fondamentali per scegliere l'impianto giusto.",
   hero: {
-    src: "https://images.pexels.com/photos/12243093/pexels-photo-12243093.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
-    alt: "Pannelli fotovoltaici sul tetto di una casa indipendente",
+    src: "/images/sito-fotovoltaico-casa.jpg",
+    alt: "Casa in pietra con tetto fotovoltaico sulle colline di Camaiore, tra ulivi e vigneti con le Alpi Apuane sullo sfondo",
     caption:
       "Un impianto residenziale su tetto a falde: la configurazione più diffusa nelle nostre zone.",
   },
@@ -170,14 +173,16 @@ const FOTOVOLTAICO: SitoPagina = {
   ],
   gallery: [
     {
-      src: "https://images.pexels.com/photos/16427010/pexels-photo-16427010.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
-      alt: "Pannelli fotovoltaici integrati su coperture residenziali",
-      caption: "Integrazione architettonica: il fotovoltaico sui tetti delle abitazioni.",
+      src: "/images/sito-fotovoltaico-pensilina.jpg",
+      alt: "Pensilina fotovoltaica per la ricarica di due auto elettriche davanti a una casa con le Apuane sullo sfondo",
+      caption:
+        "La pensilina fotovoltaica: copre l'auto, la ricarica e produce energia condivisa.",
     },
     {
-      src: "https://images.pexels.com/photos/8457868/pexels-photo-8457868.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
-      alt: "Vista dall'alto di tetti con pannelli solari",
-      caption: "Una vista dall'alto: la mappatura dei tetti che possono produrre energia.",
+      src: "/images/sito-fotovoltaico-tetti.jpg",
+      alt: "Fila di case con tetti fotovoltaici in terracotta",
+      caption:
+        "Tetti che producono: la mappatura dal basso degli impianti del territorio.",
     },
   ],
 };
@@ -270,6 +275,11 @@ export const SITO_PAGES: SitoPagina[] = [
       },
     ],
     closing: "Hai un'idea o una competenza da mettere a disposizione? Scrivici: cercamaiore@gmail.com.",
+    immagineFinale: {
+      src: "/images/sito-attivita-piazza.jpg",
+      alt: "Assemblea della CER Camaiore in piazza: un relatore al leggio, i cittadini che applaudono e lo sportello informativo",
+      align: "destra",
+    },
   },
   {
     slug: "riunioni",
@@ -278,6 +288,12 @@ export const SITO_PAGES: SitoPagina[] = [
     title: "Riunioni, assemblee e incontri pubblici",
     intro:
       "Per partecipare basta essere iscritti all'associazione: l'iscrizione è gratuita e non prevede alcun costo annuale.",
+    hero: {
+      src: "/images/sito-riunioni-tavolo.jpg",
+      alt: "Incontro pubblico della CER Camaiore intorno a un tavolo in piazza, con i cittadini seduti ad ascoltare e lo sportello informativo sullo sfondo",
+      caption:
+        "Incontri e riunioni in piazza: le domande dei soci diventano i temi del gazzettino.",
+    },
     sections: [],
   },
   {
@@ -309,8 +325,8 @@ export const SITO_PAGES: SitoPagina[] = [
       },
     ],
     immagineFinale: {
-      src: "/images/burocrazia-archivio.jpg",
-      alt: "Un'impiegata consegna un documento a un anziano in un archivio comunale; sul tavolo tre fascicoli e dalla finestra i tetti fotovoltaici",
+      src: "/images/sito-burocrazia-documenti.jpg",
+      alt: "Una volontaria consegna un modulo a un giovane socio al tavolo dello sportello; sui fascicoli legati con fiocco, dalla finestra i tetti fotovoltaici",
     },
     sections: [
       {
@@ -364,8 +380,8 @@ export const SITO_PAGES: SitoPagina[] = [
     ],
     sections: [],
     immagineFinale: {
-      src: "/images/contattaci.jpg",
-      alt: "Lo sportello della CER Camaiore in piazza: due volontari accolgono un cittadino con i moduli in mano",
+      src: "/images/sito-iscriviti-famiglie.jpg",
+      alt: "Famiglie e giovani cittadini allo sportello della CER Camaiore in piazza: i volontari consegnano i moduli di adesione",
     },
   },
   {
@@ -375,6 +391,11 @@ export const SITO_PAGES: SitoPagina[] = [
     title: "I partner della comunità",
     intro:
       "Nessuna comunità energetica cresce da sola. Collaboriamo con istituzioni, scuole, imprese e associazioni del territorio, con accordi scritti e pubblici.",
+    fotoAngolo: {
+      src: "/images/sito-partner-tecnici.jpg",
+      alt: "Due tecnici partner della CER Camaiore con strumenti di lavoro e progetti, tra case con tetti fotovoltaici e il borgo sullo sfondo",
+      caption: "I professionisti della comunità, sul territorio.",
+    },
     bullets: [
       {
         title: "Comune di Camaiore",
@@ -429,8 +450,8 @@ export const SITO_PAGES: SitoPagina[] = [
     intro:
       "Che tu voglia entrare nella CER Camaiore, verificare la tua cabina primaria o proporre un'idea per il gazzettino Versilia Watt, il nostro unico canale ufficiale è la mail.",
     hero: {
-      src: "/images/contattaci-scrivici.jpg",
-      alt: "Una donna scrive una mail dalla terrazza e un volontario le risponde dalla finestra, con il paese e i tetti fotovoltaici sullo sfondo",
+      src: "/images/sito-contattaci-email.jpg",
+      alt: "Una volontaria scrive una mail dalla terrazza fiorita e un giovane collega le risponde dalla finestra, con il paese e i tetti fotovoltaici sullo sfondo",
       caption: "Scrivici senza impegno: ti rispondiamo personalmente passo dopo passo.",
     },
     bullets: [
