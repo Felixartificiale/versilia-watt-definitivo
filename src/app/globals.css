@@ -152,8 +152,13 @@ body {
   container-type: inline-size;
   /* Foglio a altezza fissa: tutte le pagine hanno le stesse dimensioni,
      le frecce non si spostano quando si sfoglia. Se il contenuto è più
-     lungo, scorre internamente invece di essere tagliato. */
-  height: 100%;
+     lungo, scorre internamente invece di essere tagliato.
+     `flex: 1 1 auto` + `min-height: 100%` fanno sì che la pagina riempia
+     sempre tutto il foglio anche quando il testo è poco: il piè di pagina
+     (ultimo blocco, shrink-0) cade sul bordo inferiore in ogni pagina. */
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
 }
@@ -340,4 +345,80 @@ body {
 /* Il simbolo dell'euro deve avere sempre un glifo disponibile */
 .np-euro {
   font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- Fumetto a pagina aperta (sezione Scarica) ---------- */
+.fumetto-spread {
+  position: relative;
+  padding: 10px;
+  background: #f2ead6;
+  border: 5px solid #241c16;
+  box-shadow:
+    0 22px 40px -20px rgba(36, 28, 22, 0.7),
+    0 4px 10px -4px rgba(36, 28, 22, 0.35);
+}
+
+.fumetto-spread::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(36, 28, 22, 0.45);
+  pointer-events: none;
+}
+
+.fumetto-pagine {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid rgba(36, 28, 22, 0.35);
+  overflow: hidden;
+}
+
+/* Ombra della pagina aperta verso la piega centrale, sui due lati */
+.fumetto-pagine::before,
+.fumetto-pagine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fumetto-pagine::before {
+  left: 0;
+  background: linear-gradient(
+    to right,
+    transparent 68%,
+    rgba(36, 28, 22, 0.08) 88%,
+    rgba(36, 28, 22, 0.34) 100%
+  );
+}
+
+.fumetto-pagine::after {
+  left: 50%;
+  background: linear-gradient(
+    to right,
+    rgba(36, 28, 22, 0.34) 0%,
+    rgba(36, 28, 22, 0.08) 12%,
+    transparent 32%
+  );
+}
+
+.fumetto-piega {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    rgba(36, 28, 22, 0.55),
+    rgba(36, 28, 22, 0.25) 50%,
+    rgba(36, 28, 22, 0.55)
+  );
+  z-index: 3;
+  pointer-events: none;
 }

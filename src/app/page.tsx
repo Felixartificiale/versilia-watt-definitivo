@@ -158,38 +158,57 @@ export default function Home() {
       </div>
 
       {/*
-        Sotto la riga, a sinistra del gazzettino, sta la testata;
-        sopra la riga, a destra, stanno ricerca e pulsanti.
-        Su schermi larghi (1400px+) sono due colonne ai lati del foglio;
-        sugli altri schermi si impilano in modo compatto, per non
-        costringere a scrollare su e giù per raggiungere il giornale.
+        Sotto la riga, a sinistra del gazzettino, sta la testata con il logo;
+        a destra stanno ricerca e pulsanti.
+        Su schermi da 1180px in su (anche a 100% di zoom su 1366px) sono due
+        colonne ai lati del foglio; sugli schermi più stretti si impilano in
+        modo compatto, per non costringere a scrollare per raggiungere il giornale.
       */}
-      <div className="relative z-10 mx-auto grid max-w-[1680px] items-start gap-4 px-3 py-3 sm:px-4 min-[1400px]:grid-cols-[232px_minmax(0,1fr)_248px]">
-        <aside className="order-1 border border-[#241c16]/50 bg-[#f2ead6]/80 px-4 py-3 text-center min-[1400px]:sticky min-[1400px]:top-16 min-[1400px]:text-left">
-          <h1 className="masthead text-[clamp(26px,3vw,36px)] text-[#241c16]">
+      <div className="relative z-10 mx-auto grid max-w-[1680px] items-start gap-4 px-3 py-3 sm:px-4 min-[1180px]:grid-cols-[252px_minmax(0,1fr)_240px] min-[1440px]:grid-cols-[268px_minmax(0,1fr)_248px]">
+        <aside className="order-1 flex flex-col items-center border border-[#241c16]/50 bg-[#f2ead6]/80 px-3 py-4 text-center min-[1180px]:sticky min-[1180px]:top-16">
+          {/* Emblema CER Camaiore: grande e centrato, con cornice dorata */}
+          <div className="relative w-[132px] min-[1440px]:w-[156px]">
+            <img
+              src="/images/logo-cer-camaiore.svg"
+              alt="Emblema CER Camaiore — Comunità Energetica Rinnovabile"
+              className="block w-full drop-shadow-[0_6px_12px_rgba(36,28,22,0.18)]"
+            />
+          </div>
+          <h1 className="masthead mt-3 w-full text-[clamp(28px,2.8vw,40px)] leading-[1.0] tracking-[0.02em] text-balance text-[#241c16]">
             CER Camaiore
           </h1>
+          <div className="rule-double mt-3 w-full" />
           <p className="mt-2 text-[14px] leading-snug text-[#241c16]">
             Il gazzettino della transizione energetica del Comune di Camaiore
           </p>
-          <p className="eyebrow mt-2 text-[11px] text-[#44392f]">
+          <p className="eyebrow mt-2 text-[10.5px] text-[#44392f]">
             {formatDateIt(editionDate)} · N. {editionNumber}
           </p>
-          <div className="rule-double mt-3" />
-          <div className="flex items-center justify-between px-1 py-2">
+          <div className="rule-double mt-3 w-full" />
+          {/* Motto su tre voci: una per riga, con il puntino allineato a
+              sinistra della parola, come nella testata del gazzettino. */}
+          <div className="flex w-full flex-col items-center gap-1 py-2">
             {["Produci", "Condividi", "Risparmia"].map((t, i) => (
-              <span key={t} className="flex items-center gap-2">
-                {i > 0 && <span className="text-[11px]">●</span>}
-                <span className="eyebrow text-[11.5px] text-[#241c16]">{t}</span>
+              <span key={t} className="flex items-center gap-1.5">
+                {i > 0 ? (
+                  <span aria-hidden className="text-[9px] leading-none">
+                    ●
+                  </span>
+                ) : (
+                  <span aria-hidden className="w-[9px]" />
+                )}
+                <span className="eyebrow whitespace-nowrap text-[10.5px] tracking-[0.07em] text-[#241c16]">
+                  {t}
+                </span>
               </span>
             ))}
           </div>
-          <div className="h-px bg-[#241c16]" />
+          <div className="h-px w-full bg-[#241c16]" />
         </aside>
 
-        <aside className="order-2 border border-[#241c16]/50 bg-[#f2ead6]/80 p-3 min-[1400px]:order-3 min-[1400px]:sticky min-[1400px]:top-16">
+        <aside className="order-2 border border-[#241c16]/50 bg-[#f2ead6]/80 p-3 min-[1180px]:order-3 min-[1180px]:sticky min-[1180px]:top-16">
           <p className="eyebrow mb-2 text-[11px] text-[#44392f]">Cerca e azioni</p>
-          <div className="flex flex-wrap items-center gap-2 min-[1400px]:flex-col min-[1400px]:items-stretch">
+          <div className="flex flex-wrap items-center gap-2 min-[1180px]:flex-col min-[1180px]:items-stretch">
             <form onSubmit={doSearch} className="relative w-full">
               <input
                 value={query}
@@ -221,7 +240,7 @@ export default function Home() {
             {member ? (
               <button
                 onClick={() => setAuthTab("signup")}
-                className="max-w-[130px] truncate border border-[#4a5f34] bg-[#4a5f34] px-2.5 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#faf5e8] min-[1400px]:max-w-none"
+                className="max-w-[130px] truncate border border-[#4a5f34] bg-[#4a5f34] px-2.5 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#faf5e8] min-[1180px]:max-w-none"
                 title={member.email}
               >
                 {member.name.split(" ")[0]}
@@ -244,19 +263,19 @@ export default function Home() {
             )}
             <Link
               href="/carica"
-              className="border border-[#241c16]/40 px-2.5 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#241c16] transition-colors hover:border-[#241c16] min-[1400px]:text-center"
+              className="border border-[#241c16]/40 px-2.5 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#241c16] transition-colors hover:border-[#241c16] min-[1180px]:text-center"
             >
               ⇧ Carica
             </Link>
             <Link
               href="/download"
-              className="border border-[#241c16]/40 px-2.5 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#241c16] transition-colors hover:border-[#241c16] min-[1400px]:text-center"
+              className="border border-[#241c16]/40 px-2.5 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#241c16] transition-colors hover:border-[#241c16] min-[1180px]:text-center"
             >
               ⬇ Scarica
             </Link>
             <Link
               href="/contabile"
-              className="border border-[#4a5f34] px-2.5 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#4a5f34] transition-colors hover:bg-[#4a5f34] hover:text-[#faf5e8] min-[1400px]:text-center"
+              className="border border-[#4a5f34] px-2.5 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#4a5f34] transition-colors hover:bg-[#4a5f34] hover:text-[#faf5e8] min-[1180px]:text-center"
             >
               € Contabile
             </Link>
@@ -269,7 +288,7 @@ export default function Home() {
           </div>
         </aside>
 
-        <main id="giornale" className="order-3 min-w-0 px-1 pt-1 pb-2 min-[1400px]:order-2">
+        <main id="giornale" className="order-3 min-w-0 px-1 pt-1 pb-2 min-[1180px]:order-2">
           {loading ? (
             <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3">
               <div className="masthead animate-pulse text-4xl text-[#241c16]">

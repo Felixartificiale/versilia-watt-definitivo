@@ -8,26 +8,15 @@ export const metadata: Metadata = {
   description: "Scarica l'archivio completo del progetto CER Camaiore.",
 };
 
-const FILE = [
-  {
-    href: "/download/CerCamaiore-Locandina.jpg",
-    nome: "CerCamaiore-Locandina.jpg",
-    titolo: "🖼️ Locandina CER Camaiore (0,3 MB)",
-    testo:
-      "Il manifesto della CER Camaiore con i personaggi ringiovaniti. Risoluzione 864 × 1152 px: ottima per telefono, social e stampa piccola; per un manifesto grande serve il file originale ad alta risoluzione.",
-    cta: "Scarica la locandina",
-    classeAnteprima: "h-56 w-auto max-w-full border border-[#241c16]/30 object-contain",
-  },
-  {
-    href: "/download/CerCamaiore-Fumetto.jpg",
-    nome: "CerCamaiore-Fumetto.jpg",
-    titolo: "📖 Fumetto CER Camaiore (0,7 MB)",
-    testo:
-      "Due vignette impaginate in orizzontale, come una pagina aperta con la piega al centro: a sinistra le case che si scambiano energia, a destra lo sportello dove ci si iscrive.",
-    cta: "Scarica il fumetto",
-    classeAnteprima: "w-full border border-[#241c16]/30 object-contain",
-  },
-];
+const LOCANDINA = {
+  href: "/download/CerCamaiore-Locandina.jpg",
+  nome: "CerCamaiore-Locandina.jpg",
+  titolo: "🖼️ Locandina CER Camaiore (0,3 MB)",
+  testo:
+    "Il manifesto della CER Camaiore con i personaggi ringiovaniti. Risoluzione 864 × 1152 px: ottima per telefono, social e stampa piccola; per un manifesto grande serve il file originale ad alta risoluzione.",
+  cta: "Scarica la locandina",
+  classeAnteprima: "h-56 w-auto max-w-full border border-[#241c16]/30 object-contain",
+};
 
 export default function DownloadPage() {
   return (
@@ -59,32 +48,105 @@ export default function DownloadPage() {
             tasto destro e scegli «Salva link con nome».
           </p>
 
-          <div className="mt-6 space-y-3">
-            {FILE.map((f) => (
-              <div key={f.href} className="border border-[#241c16]/40 p-4">
-                <h2 className="headline text-[19px] leading-tight font-semibold">{f.titolo}</h2>
-                <p className="mt-1 text-[14px] leading-snug text-[#2f251e]">{f.testo}</p>
-                <img src={f.href} alt="" className={`mt-3 bg-[#f2ead6] ${f.classeAnteprima}`} loading="lazy" />
-                <div className="mt-2 flex flex-wrap items-center gap-3">
-                  <a
-                    href={f.href}
-                    download={f.nome}
-                    className="bg-[#4a5f34] px-4 py-2.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#faf5e8] hover:bg-[#3d4d2c]"
-                  >
-                    {f.cta}
-                  </a>
-                  <a
-                    href={f.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-[12.5px] font-semibold tracking-[0.14em] uppercase text-[#44392f] underline underline-offset-4 hover:text-[#241c16]"
-                  >
-                    Apri nel browser
-                  </a>
-                  <span className="font-mono text-[13px] text-[#44392f]">{f.nome}</span>
+          <div className="mt-6 space-y-4">
+            <div className="border border-[#241c16]/40 p-4">
+              <h2 className="headline text-[19px] leading-tight font-semibold">{LOCANDINA.titolo}</h2>
+              <p className="mt-1 text-[14px] leading-snug text-[#2f251e]">{LOCANDINA.testo}</p>
+              <img
+                src={LOCANDINA.href}
+                alt="Locandina della CER Camaiore"
+                className={`mt-3 bg-[#f2ead6] ${LOCANDINA.classeAnteprima}`}
+                loading="lazy"
+              />
+              <div className="mt-2 flex flex-wrap items-center gap-3">
+                <a
+                  href={LOCANDINA.href}
+                  download={LOCANDINA.nome}
+                  className="bg-[#4a5f34] px-4 py-2.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#faf5e8] hover:bg-[#3d4d2c]"
+                >
+                  {LOCANDINA.cta}
+                </a>
+                <a
+                  href={LOCANDINA.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[12.5px] font-semibold tracking-[0.14em] uppercase text-[#44392f] underline underline-offset-4 hover:text-[#241c16]"
+                >
+                  Apri nel browser
+                </a>
+                <span className="font-mono text-[13px] text-[#44392f]">{LOCANDINA.nome}</span>
+              </div>
+            </div>
+
+            {/* Fumetto: pagina 1 a sinistra, pagina 2 a destra, con cornice
+                e ombra al centro come un albo aperto sul tavolo. */}
+            <div className="border border-[#241c16]/40 p-4">
+              <h2 className="headline text-[19px] leading-tight font-semibold">
+                📖 Fumetto CER Camaiore — pagina aperta (0,8 MB)
+              </h2>
+              <p className="mt-1 text-[14px] leading-snug text-[#2f251e]">
+                Otto vignette in due pagine affiancate: a sinistra chi non ha pannelli scopre che
+                può aderire gratis come consumatore, a destra come funziona lo sportello e perché
+                conviene iscriversi. Cornice in stile gazzettino e ombra della piega al centro.
+              </p>
+              <div className="no-scrollbar mt-3 overflow-x-auto pb-1">
+                <div className="fumetto-spread mx-auto max-w-[860px] min-w-[520px]">
+                  <div className="fumetto-pagine">
+                    <img
+                      src="/download/CerCamaiore-Fumetto-01.jpg"
+                      alt="Fumetto CER Camaiore, pagina 1"
+                      className="block h-auto w-full"
+                      loading="lazy"
+                    />
+                    <img
+                      src="/download/CerCamaiore-Fumetto-02.jpg"
+                      alt="Fumetto CER Camaiore, pagina 2"
+                      className="block h-auto w-full"
+                      loading="lazy"
+                    />
+                    <span className="fumetto-piega" aria-hidden="true" />
+                  </div>
                 </div>
               </div>
-            ))}
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                <a
+                  href="/download/CerCamaiore-Fumetto.jpg"
+                  download="CerCamaiore-Fumetto.jpg"
+                  className="bg-[#4a5f34] px-4 py-2.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#faf5e8] hover:bg-[#3d4d2c]"
+                >
+                  Scarica il fumetto
+                </a>
+                <a
+                  href="/download/CerCamaiore-Fumetto.jpg"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[12.5px] font-semibold tracking-[0.14em] uppercase text-[#44392f] underline underline-offset-4 hover:text-[#241c16]"
+                >
+                  Apri nel browser
+                </a>
+                <span className="font-mono text-[13px] text-[#44392f]">
+                  CerCamaiore-Fumetto.jpg
+                </span>
+              </div>
+              <p className="mt-2 text-[12.5px] text-[#44392f]">
+                Pagine singole:{" "}
+                <a
+                  href="/download/CerCamaiore-Fumetto-01.jpg"
+                  download="CerCamaiore-Fumetto-01.jpg"
+                  className="underline underline-offset-2 hover:text-[#241c16]"
+                >
+                  pagina 1
+                </a>{" "}
+                ·{" "}
+                <a
+                  href="/download/CerCamaiore-Fumetto-02.jpg"
+                  download="CerCamaiore-Fumetto-02.jpg"
+                  className="underline underline-offset-2 hover:text-[#241c16]"
+                >
+                  pagina 2
+                </a>
+              </p>
+            </div>
           </div>
 
           <div className="mt-6 border-l-2 border-[#4a5f34] bg-[#4a5f34]/5 px-3 py-2 text-[13px] leading-snug text-[#2f251e]">

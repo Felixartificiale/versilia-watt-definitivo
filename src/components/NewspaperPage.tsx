@@ -6,6 +6,7 @@ import { BOLLETTINO_PAGE, PAGES, QUARTA_PAGE, RETRO_PAGE, readingTime } from "@/
 import { SITE_LINKS } from "@/lib/pagineSito";
 import { CAMPI_CONTATORI } from "@/lib/contatori";
 import { useContatori } from "@/lib/useContatori";
+import type { Contatori } from "@/lib/contatori";
 import PaginaCer from "./PaginaCer";
 import Link from "next/link";
 
@@ -202,6 +203,9 @@ const PAGINA_DECOR: Record<number, { src: string; alt: string }> = {
 
 // Piè di pagina unico per tutte le pagine: stessa riga, stessa altezza,
 // sempre in fondo al foglio (mt-auto + shrink-0).
+// Riferimento: pagina 3 («Fotovoltaico»). Tutte le altre pagine copiano
+// questa altezza: stessa spaziatura, stessa riga doppia, stessa riga di
+// contatori e stesso piè di pagina.
 function PageFoot({
   n,
   name,
@@ -214,12 +218,50 @@ function PageFoot({
   right?: string;
 }) {
   return (
-    <div className="mt-auto shrink-0 pt-[0.6cqw]">
-      <div className="eyebrow flex items-baseline justify-between gap-[1cqw] [font-size:11.5px] text-[#44392f]">
+    <div className="shrink-0 pt-[0.8cqw]">
+      <div className="rule-double" />
+      <div className="eyebrow mt-[0.55cqw] flex items-baseline justify-between gap-[1cqw] [font-size:11.5px] text-[#44392f]">
         <span className="truncate">{left ?? `Pag. ${n} — ${name}`}</span>
         <span className="truncate">{right ?? "Comune di Camaiore · cercamaiore.it"}</span>
       </div>
-      <div className="rule-double mt-[0.35cqw]" />
+    </div>
+  );
+}
+
+// Blocco di fondo unico, identico in ogni pagina del gazzettino:
+// contatori + sportello energia + piè di pagina, con la stessa altezza e
+// la stessa spaziatura della pagina 3 (assunta come riferimento).
+function BloccoFondo({
+  n,
+  name,
+  left,
+  right,
+  contatori,
+}: {
+  n: number;
+  name: string;
+  left?: string;
+  right?: string;
+  contatori: Contatori | null;
+}) {
+  return (
+    <div className="mt-[1cqw] shrink-0">
+      <div className="border-t border-[#241c16]/40 pt-[0.7cqw]">
+        <div className="np-4col [font-size:12.5px]">
+          {CAMPI_CONTATORI.map(({ chiave, etichetta }) => (
+            <div key={chiave} className="flex items-baseline justify-between gap-[0.5cqw]">
+              <span className="uppercase text-[#44392f]">{etichetta}</span>
+              <span className="headline whitespace-nowrap [font-size:13px] font-semibold">
+                {contatori?.[chiave] ?? "—"}
+              </span>
+            </div>
+          ))}
+        </div>
+        <p className="mt-[0.5cqw] text-center [font-size:12.5px] italic text-[#44392f]">
+          Sportello energia: martedì e giovedì 15–18 · sabato in piazza 9–12
+        </p>
+      </div>
+      <PageFoot n={n} name={name} left={left} right={right} />
     </div>
   );
 }
@@ -322,7 +364,11 @@ export default function NewspaperPage({
             martedì e giovedì, 15–18
           </p>
         </div>
-        <PageFoot n={QUARTA_PAGE} name="Quarta di copertina" />
+        <BloccoFondo
+          n={QUARTA_PAGE}
+          name="Quarta di copertina"
+          contatori={contatori}
+        />
       </div>
     );
   }
@@ -392,8 +438,9 @@ export default function NewspaperPage({
 
         {/* Three columns */}
         <div className="cover-grid mt-[1.4cqw] flex-1">
-          {/* Left: logo + intro + CTA */}
-          <div className="flex flex-col">
+          {/* Left: logo + intro + CTA (min-h-0 + overflow-hidden: il testo
+              non spinge mai il foglio oltre la sua altezza) */}
+          <div className="flex min-h-0 flex-col overflow-hidden">
             {/* Logo CER Camaiore: apre l'atto costitutivo in stile gazzettino */}
             <Link
               href="/statuto"
@@ -438,7 +485,7 @@ export default function NewspaperPage({
           </div>
 
           {/* Center: boxed heading + testo di apertura */}
-          <div className="flex flex-col">
+          <div className="flex min-h-0 flex-col overflow-hidden">
             <div className="border border-[#241c16] px-[0.9cqw] py-[0.7cqw] text-center">
               <p className="headline [font-size:16px] leading-tight font-semibold tracking-[0.02em] uppercase italic">
                 Perché entrare a far parte della nostra associazione
@@ -462,7 +509,7 @@ export default function NewspaperPage({
           </div>
 
           {/* Right: iscrizione + illustrazione + bollettino */}
-          <div className="flex flex-col">
+          <div className="flex min-h-0 flex-col overflow-hidden">
             {memberName ? (
               <p className="eyebrow mb-[0.6cqw] text-center [font-size:12px] text-[#44392f]">
                 Ciao, {memberName} · sei dei nostri
@@ -526,11 +573,12 @@ export default function NewspaperPage({
           </div>
         </div>
 
-        <PageFoot
+        <BloccoFondo
           n={1}
           name="Prima pagina"
           left={`Anno III · N. ${editionNumber} · ${dateStr}`}
           right="Pag. 1 — Prima pagina"
+          contatori={contatori}
         />
       </div>
     );
@@ -615,18 +663,6 @@ export default function NewspaperPage({
           </div>
         </div>
 
-        {/* Numbers strip */}
-        <div className="np-4col mt-[1.1cqw] border-t border-[#241c16]/30 pt-[0.8cqw]">
-          {CAMPI_CONTATORI.map(({ chiave, etichetta }) => (
-            <div key={chiave} className="text-center">
-              <p className="headline [font-size:21px] font-semibold">
-                {contatori?.[chiave] ?? "—"}
-              </p>
-              <p className="eyebrow [font-size:12px] text-[#44392f]">{etichetta}</p>
-            </div>
-          ))}
-        </div>
-
         {PAGINA_DECOR[BOLLETTINO_PAGE] && (
           <figure className="mx-auto mt-[1cqw] w-[48%] shrink-0">
             <img
@@ -638,7 +674,11 @@ export default function NewspaperPage({
           </figure>
         )}
 
-        <PageFoot n={BOLLETTINO_PAGE} name="Il Bollettino del Sole" />
+        <BloccoFondo
+          n={BOLLETTINO_PAGE}
+          name="Il Bollettino del Sole"
+          contatori={contatori}
+        />
       </div>
     );
   }
@@ -699,7 +739,7 @@ export default function NewspaperPage({
             Arrivederci al prossimo bollettino.
           </p>
         </div>
-        <PageFoot n={RETRO_PAGE} name="Retro" />
+        <BloccoFondo n={RETRO_PAGE} name="Retro" contatori={contatori} />
       </div>
     );
   }
@@ -948,23 +988,13 @@ export default function NewspaperPage({
         </figure>
       )}
 
-      <div className="mt-[1cqw] border-t border-[#241c16]/40 pt-[0.7cqw]">
-        <div className="np-4col [font-size:12.5px]">
-          {CAMPI_CONTATORI.map(({ chiave, etichetta }) => (
-            <div key={chiave} className="flex items-baseline justify-between gap-[0.5cqw]">
-              <span className="uppercase text-[#44392f]">{etichetta}</span>
-              <span className="headline whitespace-nowrap [font-size:13px] font-semibold">
-                {contatori?.[chiave] ?? "—"}
-              </span>
-            </div>
-          ))}
-        </div>
-        <p className="mt-[0.5cqw] text-center [font-size:12.5px] italic text-[#44392f]">
-          Sportello energia: martedì e giovedì 15–18 · sabato in piazza 9–12
-        </p>
-      </div>
-
-      <PageFoot n={def.n} name={def.name} />
+      {/* Blocco di fondo identico a tutte le pagine, ricalcando la pagina 3:
+          contatori + sportello + piè di pagina, sempre allineati in basso. */}
+      <BloccoFondo
+        n={def.n}
+        name={def.name}
+        contatori={contatori}
+      />
     </div>
   );
 }

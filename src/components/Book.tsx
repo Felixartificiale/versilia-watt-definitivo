@@ -43,6 +43,10 @@ export default function Book({
   const [flip, setFlip] = useState<FlipState | null>(null);
   const touchX = useRef<number | null>(null);
   const timerRef = useRef<number | null>(null);
+  const colonnaRef = useRef<HTMLDivElement | null>(null);
+  // Larghezza misurata della colonna centrale (px). Parte da 1280 e si
+  // aggiorna appena il contenitore è montato e a ogni cambio di misura.
+  const [colonnaPx, setColonnaPx] = useState(1280);
 
   const clearTimer = () => {
     if (timerRef.current) {
@@ -52,6 +56,28 @@ export default function Book({
   };
 
   useEffect(() => clearTimer, []);
+
+  // La larghezza della colonna centrale cambia con la finestra e con lo
+  // zoom del browser: la misuriamo sempre, così il foglio non esce mai.
+  useEffect(() => {
+    const misura = () => {
+      const elemento = colonnaRef.current;
+      const larghezza = elemento
+        ? Math.max(320, elemento.clientWidth)
+        : Math.max(320, window.innerWidth - 24);
+      setColonnaPx((precedente) =>
+        Math.abs(precedente - larghezza) > 1 ? larghezza : precedente
+      );
+    };
+    misura();
+    window.addEventListener("resize", misura);
+    const osservatore = new ResizeObserver(misura);
+    if (colonnaRef.current) osservatore.observe(colonnaRef.current);
+    return () => {
+      window.removeEventListener("resize", misura);
+      osservatore.disconnect();
+    };
+  }, []);
 
   // Lo zoom scelto resta memorizzato tra una visita e l'altra.
   useEffect(() => {
@@ -126,7 +152,12 @@ export default function Book({
   const progress = (staticPage - 1) / (TOTAL - 1);
 
   const frecciaLaterale =
-    "sticky top-[36vh] z-30 hidden h-16 w-16 shrink-0 items-center justify-center self-start rounded-full border-2 border-[#241c16] bg-[#f2ead6] text-4xl leading-none text-[#241c16] shadow-[0_8px_20px_-8px_rgba(36,28,22,0.55)] transition-all hover:bg-[#241c16] hover:text-[#faf5e8] disabled:opacity-25 disabled:hover:bg-[#f2ead6] disabled:hover:text-[#241c16] lg:flex";
+    "sticky top-[36vh] z-30 hidden h-12 w-12 shrink-0 items-center justify-center self-start rounded-full border-2 border-[#241c16] bg-[#f2ead6] text-3xl leading-none text-[#241c16] shadow-[0_8px_20px_-8px_rgba(36,28,22,0.55)] transition-all hover:bg-[#241c16] hover:text-[#faf5e8] disabled:opacity-25 disabled:hover:bg-[#f2ead6] disabled:hover:text-[#241c16] min-[1180px]:flex min-[1440px]:h-16 min-[1440px]:w-16 min-[1440px]:text-4xl";
+
+  // Larghezza del foglio: al massimo 860 px per zoom, ma sempre dentro la
+  // colonna centrale (misurata dal contenitore di riferimento), così non
+  // esce mai dal suo spazio e non viene tagliato.
+  const foglioPx = Math.min(860 * zoom, Math.round(colonnaPx * 0.98));
 
   return (
     <div className="flex flex-col items-center">
@@ -141,17 +172,27 @@ export default function Book({
         >
           ‹
         </button>
-        <div className="min-w-0 flex-1 overflow-x-auto px-1 pb-2">
         <div
-          className="paper-texture mx-auto aspect-[1/1.5] border border-[#241c16]/15 shadow-[0_12px_32px_-20px_rgba(36,28,22,0.5)]"
+          ref={colonnaRef}
+          className="min-w-0 flex-1 px-1 pb-2"
+        >
+        <div
+          className="paper-texture mx-auto flex aspect-[1/1.5] flex-col border border-[#241c16]/15 shadow-[0_12px_32px_-20px_rgba(36,28,22,0.5)]"
           style={{
-            width: `min(${Math.round(860 * zoom)}px, ${Math.round(96 * zoom)}vw)`,
+            width: `${Math.round(foglioPx)}px`,
+            maxWidth: "100%",
             perspective: "1800px",
           }}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
         >
-          <div key={staticPage} className="relative">
+          {/* Il foglio è una colonna flessibile: la pagina si allunga fino
+              al bordo inferiore, così il piè di pagina resta sempre in fondo
+              anche quando il testo è poco (stessa altezza per tutte le pagine). */}
+          <div
+            key={staticPage}
+            className="relative flex flex-1 flex-col"
+          >
             <NewspaperPage
               pageNumber={staticPage}
               articles={articles}
