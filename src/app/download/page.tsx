@@ -43,7 +43,7 @@ export default function DownloadPage() {
             Locandina e fumetto
           </h1>
           <p className="mt-2 max-w-2xl text-[15.5px] leading-relaxed text-[#2f251e] italic">
-            Gli materiali della CER Camaiore da scaricare, stampare e condividere. Il browser li
+            I materiali della CER Camaiore da scaricare, stampare e condividere. Il browser li
             salva direttamente, senza passare dal server. Se un link non parte, fai clic con il
             tasto destro e scegli «Salva link con nome».
           </p>
@@ -90,7 +90,7 @@ export default function DownloadPage() {
                 conviene iscriversi. Cornice in stile gazzettino e ombra della piega al centro.
               </p>
               <div className="no-scrollbar mt-3 overflow-x-auto pb-1">
-                <div className="fumetto-spread mx-auto max-w-[860px] min-w-[520px]">
+                <div className="fumetto-spread mx-auto w-full max-w-[860px]">
                   <div className="fumetto-pagine">
                     <img
                       src="/download/CerCamaiore-Fumetto-01.jpg"

@@ -62,9 +62,9 @@ export default function Book({
   useEffect(() => {
     const misura = () => {
       const elemento = colonnaRef.current;
-      const larghezza = elemento
-        ? Math.max(320, elemento.clientWidth)
-        : Math.max(320, window.innerWidth - 24);
+      const larghezza = elemento?.clientWidth
+        ? elemento.clientWidth
+        : Math.max(280, window.innerWidth - 24);
       setColonnaPx((precedente) =>
         Math.abs(precedente - larghezza) > 1 ? larghezza : precedente
       );
@@ -152,12 +152,16 @@ export default function Book({
   const progress = (staticPage - 1) / (TOTAL - 1);
 
   const frecciaLaterale =
-    "sticky top-[36vh] z-30 hidden h-12 w-12 shrink-0 items-center justify-center self-start rounded-full border-2 border-[#241c16] bg-[#f2ead6] text-3xl leading-none text-[#241c16] shadow-[0_8px_20px_-8px_rgba(36,28,22,0.55)] transition-all hover:bg-[#241c16] hover:text-[#faf5e8] disabled:opacity-25 disabled:hover:bg-[#f2ead6] disabled:hover:text-[#241c16] min-[1180px]:flex min-[1440px]:h-16 min-[1440px]:w-16 min-[1440px]:text-4xl";
+    "sticky top-[36vh] z-30 hidden h-12 w-12 shrink-0 items-center justify-center self-start rounded-full border-2 border-[#241c16] bg-[#f2ead6] text-3xl leading-none text-[#241c16] shadow-[0_8px_20px_-8px_rgba(36,28,22,0.55)] transition-all hover:bg-[#241c16] hover:text-[#faf5e8] disabled:opacity-25 disabled:hover:bg-[#f2ead6] disabled:hover:text-[#241c16] min-[1360px]:flex min-[1440px]:h-16 min-[1440px]:w-16 min-[1440px]:text-4xl";
 
   // Larghezza del foglio: al massimo 860 px per zoom, ma sempre dentro la
   // colonna centrale (misurata dal contenitore di riferimento), così non
   // esce mai dal suo spazio e non viene tagliato.
-  const foglioPx = Math.min(860 * zoom, Math.round(colonnaPx * 0.98));
+  const disponibilePx = colonnaPx > 0 ? colonnaPx : 1280;
+  const foglioPx = Math.max(
+    1,
+    Math.min(860 * zoom, Math.floor(disponibilePx * 0.98))
+  );
 
   return (
     <div className="flex flex-col items-center">
@@ -177,7 +181,7 @@ export default function Book({
           className="min-w-0 flex-1 px-1 pb-2"
         >
         <div
-          className="paper-texture mx-auto flex aspect-[1/1.5] flex-col border border-[#241c16]/15 shadow-[0_12px_32px_-20px_rgba(36,28,22,0.5)]"
+          className="paper-texture mx-auto flex aspect-[1/1.5] min-h-0 flex-col overflow-hidden border border-[#241c16]/15 shadow-[0_12px_32px_-20px_rgba(36,28,22,0.5)]"
           style={{
             width: `${Math.round(foglioPx)}px`,
             maxWidth: "100%",
@@ -186,12 +190,12 @@ export default function Book({
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
         >
-          {/* Il foglio è una colonna flessibile: la pagina si allunga fino
-              al bordo inferiore, così il piè di pagina resta sempre in fondo
-              anche quando il testo è poco (stessa altezza per tutte le pagine). */}
+          {/* Il contenuto occupa tutto il foglio senza modificarne il
+              rapporto 1:1,5; il piè di pagina resta in fondo quando il
+              testo è corto e scorre internamente quando è lungo. */}
           <div
             key={staticPage}
-            className="relative flex flex-1 flex-col"
+            className="relative flex min-h-0 flex-1 flex-col"
           >
             <NewspaperPage
               pageNumber={staticPage}

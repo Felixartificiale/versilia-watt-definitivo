@@ -150,15 +150,13 @@ body {
 /* ---------- Page container + responsive newspaper grids ---------- */
 .np-page {
   container-type: inline-size;
-  /* Foglio a altezza fissa: tutte le pagine hanno le stesse dimensioni,
-     le frecce non si spostano quando si sfoglia. Se il contenuto è più
-     lungo, scorre internamente invece di essere tagliato.
-     `flex: 1 1 auto` + `min-height: 100%` fanno sì che la pagina riempia
-     sempre tutto il foglio anche quando il testo è poco: il piè di pagina
-     (ultimo blocco, shrink-0) cade sul bordo inferiore in ogni pagina. */
+  /* Il foglio esterno ha il rapporto 1:1,5. La pagina deve riempire
+     esattamente quella altezza, senza lasciar spingere il contenuto dal
+     flex: se il testo è lungo scorre internamente, altrimenti il blocco
+     di fondo resta allineato al bordo inferiore. */
   flex: 1 1 auto;
-  height: auto;
-  min-height: 100%;
+  height: 100%;
+  min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
 }

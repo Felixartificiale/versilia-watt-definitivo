@@ -202,7 +202,7 @@ const PAGINA_DECOR: Record<number, { src: string; alt: string }> = {
 };
 
 // Piè di pagina unico per tutte le pagine: stessa riga, stessa altezza,
-// sempre in fondo al foglio (mt-auto + shrink-0).
+// sempre in fondo al foglio grazie al blocco mt-auto + shrink-0.
 // Riferimento: pagina 3 («Fotovoltaico»). Tutte le altre pagine copiano
 // questa altezza: stessa spaziatura, stessa riga doppia, stessa riga di
 // contatori e stesso piè di pagina.
@@ -245,7 +245,7 @@ function BloccoFondo({
   contatori: Contatori | null;
 }) {
   return (
-    <div className="mt-[1cqw] shrink-0">
+    <div className="mt-auto shrink-0 pt-[1cqw]">
       <div className="border-t border-[#241c16]/40 pt-[0.7cqw]">
         <div className="np-4col [font-size:12.5px]">
           {CAMPI_CONTATORI.map(({ chiave, etichetta }) => (
@@ -326,7 +326,11 @@ export default function NewspaperPage({
             bordi delle pagine
           </p>
         </div>
-        <PageFoot n={0} name="Sommario" />
+        <BloccoFondo
+          n={0}
+          name="Sommario"
+          contatori={contatori}
+        />
       </div>
     );
   }

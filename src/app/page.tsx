@@ -160,12 +160,12 @@ export default function Home() {
       {/*
         Sotto la riga, a sinistra del gazzettino, sta la testata con il logo;
         a destra stanno ricerca e pulsanti.
-        Su schermi da 1180px in su (anche a 100% di zoom su 1366px) sono due
+        Su schermi da 1360px in su (anche a 100% di zoom su 1366px) sono due
         colonne ai lati del foglio; sugli schermi più stretti si impilano in
         modo compatto, per non costringere a scrollare per raggiungere il giornale.
       */}
-      <div className="relative z-10 mx-auto grid max-w-[1680px] items-start gap-4 px-3 py-3 sm:px-4 min-[1180px]:grid-cols-[252px_minmax(0,1fr)_240px] min-[1440px]:grid-cols-[268px_minmax(0,1fr)_248px]">
-        <aside className="order-1 flex flex-col items-center border border-[#241c16]/50 bg-[#f2ead6]/80 px-3 py-4 text-center min-[1180px]:sticky min-[1180px]:top-16">
+      <div className="relative z-10 mx-auto grid max-w-[1680px] items-start gap-4 px-3 py-3 sm:px-4 min-[1360px]:grid-cols-[252px_minmax(0,1fr)_240px] min-[1440px]:grid-cols-[268px_minmax(0,1fr)_248px]">
+        <aside className="order-1 flex flex-col items-center border border-[#241c16]/50 bg-[#f2ead6]/80 px-3 py-4 text-center min-[1360px]:sticky min-[1360px]:top-16">
           {/* Emblema CER Camaiore: grande e centrato, con cornice dorata */}
           <div className="relative w-[132px] min-[1440px]:w-[156px]">
             <img
@@ -185,11 +185,11 @@ export default function Home() {
             {formatDateIt(editionDate)} · N. {editionNumber}
           </p>
           <div className="rule-double mt-3 w-full" />
-          {/* Motto su tre voci: una per riga, con il puntino allineato a
-              sinistra della parola, come nella testata del gazzettino. */}
-          <div className="flex w-full flex-col items-center gap-1 py-2">
+          {/* Motto dentro la testata: ogni voce resta intera e, se lo
+              spazio è ridotto, passa a capo invece di uscire dalla cornice. */}
+          <div className="flex w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 py-2">
             {["Produci", "Condividi", "Risparmia"].map((t, i) => (
-              <span key={t} className="flex items-center gap-1.5">
+              <span key={t} className="flex items-center gap-1 whitespace-nowrap">
                 {i > 0 ? (
                   <span aria-hidden className="text-[9px] leading-none">
                     ●
@@ -197,7 +197,7 @@ export default function Home() {
                 ) : (
                   <span aria-hidden className="w-[9px]" />
                 )}
-                <span className="eyebrow whitespace-nowrap text-[10.5px] tracking-[0.07em] text-[#241c16]">
+                <span className="eyebrow text-[10.5px] tracking-[0.07em] text-[#241c16]">
                   {t}
                 </span>
               </span>
@@ -206,9 +206,9 @@ export default function Home() {
           <div className="h-px w-full bg-[#241c16]" />
         </aside>
 
-        <aside className="order-2 border border-[#241c16]/50 bg-[#f2ead6]/80 p-3 min-[1180px]:order-3 min-[1180px]:sticky min-[1180px]:top-16">
+        <aside className="order-2 border border-[#241c16]/50 bg-[#f2ead6]/80 p-3 min-[1360px]:order-3 min-[1360px]:sticky min-[1360px]:top-16">
           <p className="eyebrow mb-2 text-[11px] text-[#44392f]">Cerca e azioni</p>
-          <div className="flex flex-wrap items-center gap-2 min-[1180px]:flex-col min-[1180px]:items-stretch">
+          <div className="flex flex-wrap items-center gap-2 min-[1360px]:flex-col min-[1360px]:items-stretch">
             <form onSubmit={doSearch} className="relative w-full">
               <input
                 value={query}
@@ -240,7 +240,7 @@ export default function Home() {
             {member ? (
               <button
                 onClick={() => setAuthTab("signup")}
-                className="max-w-[130px] truncate border border-[#4a5f34] bg-[#4a5f34] px-2.5 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#faf5e8] min-[1180px]:max-w-none"
+                className="max-w-[130px] truncate border border-[#4a5f34] bg-[#4a5f34] px-2.5 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#faf5e8] min-[1360px]:max-w-none"
                 title={member.email}
               >
                 {member.name.split(" ")[0]}
@@ -263,19 +263,19 @@ export default function Home() {
             )}
             <Link
               href="/carica"
-              className="border border-[#241c16]/40 px-2.5 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#241c16] transition-colors hover:border-[#241c16] min-[1180px]:text-center"
+              className="border border-[#241c16]/40 px-2.5 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#241c16] transition-colors hover:border-[#241c16] min-[1360px]:text-center"
             >
               ⇧ Carica
             </Link>
             <Link
               href="/download"
-              className="border border-[#241c16]/40 px-2.5 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#241c16] transition-colors hover:border-[#241c16] min-[1180px]:text-center"
+              className="border border-[#241c16]/40 px-2.5 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#241c16] transition-colors hover:border-[#241c16] min-[1360px]:text-center"
             >
               ⬇ Scarica
             </Link>
             <Link
               href="/contabile"
-              className="border border-[#4a5f34] px-2.5 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#4a5f34] transition-colors hover:bg-[#4a5f34] hover:text-[#faf5e8] min-[1180px]:text-center"
+              className="border border-[#4a5f34] px-2.5 py-1.5 text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#4a5f34] transition-colors hover:bg-[#4a5f34] hover:text-[#faf5e8] min-[1360px]:text-center"
             >
               € Contabile
             </Link>
@@ -288,7 +288,7 @@ export default function Home() {
           </div>
         </aside>
 
-        <main id="giornale" className="order-3 min-w-0 px-1 pt-1 pb-2 min-[1180px]:order-2">
+        <main id="giornale" className="order-3 min-w-0 px-1 pt-1 pb-2 min-[1360px]:order-2">
           {loading ? (
             <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3">
               <div className="masthead animate-pulse text-4xl text-[#241c16]">
